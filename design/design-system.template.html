@@ -13,7 +13,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Martian+Mono:wdth,wght@75..112.5,100..800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="palettes.css">
@@ -61,9 +61,9 @@
     .pal-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .pal-row .btn { padding: 8px 14px; font-size: 0.84rem; }
     .pal-chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
-    .chip { height: 30px; border-radius: 6px; border: 1px solid var(--border); }
+    .chip { height: 30px; border-radius: var(--radius-sm); border: 1px solid var(--border); }
     .chip-label { display: block; margin-top: 4px; font-family: var(--font-mono); font-size: 0.64rem; color: var(--text-muted); }
-    .ramp { display: grid; grid-template-columns: repeat(4, 1fr); height: 10px; border-radius: 999px; overflow: hidden; }
+    .ramp { display: grid; grid-template-columns: repeat(4, 1fr); height: 10px; border-radius: var(--radius-sm); overflow: hidden; }
     .ramp span:nth-child(1) { background: var(--decay-1); }
     .ramp span:nth-child(2) { background: var(--decay-2); }
     .ramp span:nth-child(3) { background: var(--decay-3); }
@@ -82,7 +82,7 @@
       align-items: center; column-gap: 14px; row-gap: 2px;
       padding: 10px 0; border-top: 1px solid var(--border); font-size: 0.86rem;
     }
-    .tok-sw { grid-area: sw; width: 34px; height: 28px; border-radius: 6px; border: 1px solid var(--border); }
+    .tok-sw { grid-area: sw; width: 34px; height: 28px; border-radius: var(--radius-sm); border: 1px solid var(--border); }
     .tok code { grid-area: name; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; }
     .tok-val { grid-area: val; font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-muted); }
     .tok-use { grid-area: use; color: var(--text-muted); line-height: 1.45; }
@@ -175,7 +175,7 @@
         <h1>The forward pass stays quiet. The backward pass carries the signal.</h1>
         <p class="lead">
           Colours, type and components for backpropagate.ai, built from that one idea.
-          Four palette directions are open. Pick one; the others get deleted.
+          Five palette directions are open. Pick one; the others get deleted.
         </p>
         <p class="ds-status">Status: <b>palette decision pending</b> · Surya Ganesh &amp; Prabakaran Chandran</p>
       </div>
@@ -186,11 +186,11 @@
       <div class="container">
         <div class="section-head">
           <p class="section-tag">01 · Palettes</p>
-          <h2>Four directions, one set of roles</h2>
+          <h2>Five directions, one set of roles</h2>
           <p class="ds-sub">
             Every palette fills the same roles (<code>--forward</code>, <code>--gradient</code>,
             <code>--loss</code> and the surfaces), so only the colours change, never the layout.
-            Each card is drawn in its own palette. Press ◐ to see all four in dark.
+            Each card is drawn in its own palette. Press ◐ to see them all in dark.
           </p>
         </div>
 
@@ -251,7 +251,7 @@
       <div class="container">
         <div class="section-head">
           <p class="section-tag">03 · Type</p>
-          <h2>Inter for reading, JetBrains Mono for labels and maths</h2>
+          <h2>Inter for reading, Martian Mono for labels and maths</h2>
         </div>
 
         <div class="type-row">
@@ -271,11 +271,11 @@
           <p class="t-body" style="margin:0">A hands-on walkthrough of formal verification, proof systems, and where they intersect with modern machine learning.</p>
         </div>
         <div class="type-row">
-          <div class="type-meta"><b>Label</b>JetBrains Mono 600 · 0.78rem · uppercase · 0.08em · --gradient</div>
+          <div class="type-meta"><b>Label</b>Martian Mono 600 · condensed (wdth 75) · 0.78rem · uppercase · 0.08em · --gradient</div>
           <div class="t-label">Sessions · monthly</div>
         </div>
         <div class="type-row">
-          <div class="type-meta"><b>Maths &amp; metadata</b>JetBrains Mono 400–600 · 11–15px</div>
+          <div class="type-meta"><b>Maths &amp; metadata</b>Martian Mono 400–600 · condensed · 11–15px</div>
           <div class="t-math">∂L/∂w = Σₖ ∂L/∂ŷₖ · ∂ŷₖ/∂h₂ · ∂h₂/∂w</div>
         </div>
         <div class="type-row">
@@ -431,6 +431,7 @@
               <tr><td>Ember</td><td>The error signal as heat</td><td>Distinctive; one colour with one meaning; warm</td><td>Orange can read as "warning"; needs care in dark mode</td></tr>
               <tr><td>Notebook</td><td>Shared lab notebook: pen blue + red pencil</td><td>Two colours map to the story (what clicked / what broke); suits notes</td><td>Blue is the most common web accent; two colours need discipline</td></tr>
               <tr><td>Chalk</td><td>The seminar blackboard</td><td>Matches the sessions; unusual for an ML site</td><td>Dark-first: the light "whiteboard" version has less character</td></tr>
+              <tr><td>Tomato</td><td>Tomato red on charcoal</td><td>Bold and confident; charcoal is softer than black, and the dark mode has a character of its own</td><td>Red reads as "error" in most interfaces; close in spirit to Ember, so probably keep one of the two</td></tr>
             </tbody>
           </table>
         </div>

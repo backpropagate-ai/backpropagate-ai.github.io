@@ -29,6 +29,9 @@ META = {
     "chalk": ("Chalk", "dark-first",
               "The seminar blackboard. Chalk white on slate, chalk yellow for gradients, chalk "
               "pink for the loss. Light mode becomes a whiteboard with amber marker."),
+    "tomato": ("Tomato", "charcoal · one accent",
+               "Tomato red on charcoal. Softer than black ink, with a red that reads as signal. "
+               "Dark mode is true charcoal grey, not near-black."),
 }
 
 CHIPS = ["bg", "surface", "text", "gradient", "loss"]

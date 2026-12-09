@@ -51,8 +51,9 @@ Components use roles, never raw hex.
 | **Ember** | The error signal as heat | `#c2410c` / `#ff7a45` | same as text |
 | **Notebook** | Shared lab notebook: pen blue, red pencil, graph paper | `#2347d0` / `#86a1ff` | `#c0352b` / `#ff8a7a` |
 | **Chalk** | The seminar blackboard; whiteboard in light mode | `#a15800` / `#f2c94c` | `#b3261e` / `#f4978e` |
+| **Tomato** | Tomato red on charcoal; dark mode is charcoal grey, not near-black | `#cc3820` / `#ff6347` | same as text |
 
-All eight variants (four palettes × light/dark) were checked against WCAG AA (4.5:1): `--text`,
+All ten variants (five palettes × light/dark) were checked against WCAG AA (4.5:1): `--text`,
 `--text-muted` and `--gradient` pass on both `--bg` and `--surface`. `--decay-2` does not pass
 in the coloured palettes (2.8–4.5:1), so decay steps are for lines and fills only.
 
@@ -62,8 +63,8 @@ Trade-offs are listed on `design-system.html` under "07 · Decision".
 
 - Run `python3 -m http.server 8000` and open `http://127.0.0.1:8000`. A switcher at the bottom
   right changes palettes. It only appears on localhost.
-- Any page takes `?palette=carbon|ember|notebook|chalk`, which is saved for later visits.
-- `design-system.html` shows all four side by side. Toggle ◐ for dark.
+- Any page takes `?palette=carbon|ember|notebook|chalk|tomato`, which is saved for later visits.
+- `design-system.html` shows them all side by side. Toggle ◐ for dark.
 
 ### When a palette is chosen
 
@@ -75,7 +76,11 @@ Trade-offs are listed on `design-system.html` under "07 · Decision".
 
 - **Inter** for everything people read: display 700 at `clamp(2rem, 4.2vw, 3.1rem)` with −0.035em
   tracking, section headings 700, body 400 at 16px / 1.6.
-- **JetBrains Mono** for labels (600, 0.78rem, uppercase, 0.08em, in `--gradient`), metadata and maths.
+- **Martian Mono**, condensed (width axis at 75%), for the wordmark, labels (600, 0.78rem, uppercase,
+  0.08em, in `--gradient`), metadata and maths. Google Fonts serves no mono with ∂, subscripts or
+  arrows, so those glyphs fall back to the system mono.
+- **Corners:** `--radius` 6px for cards and panels, `--radius-sm` 3px for buttons, pills and chips.
+  Only dots and diagram nodes are round.
 - Open: a reading face (likely a serif) for long notes. Decide when the first note ships.
 
 ## Motifs

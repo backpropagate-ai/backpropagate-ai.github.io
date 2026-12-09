@@ -9,7 +9,7 @@
 //   the real page. It never appears on the live site.
 (function () {
   var root = document.documentElement;
-  var PALETTES = ["carbon", "ember", "notebook", "chalk"];
+  var PALETTES = ["carbon", "ember", "notebook", "chalk", "tomato"];
 
   function read(key) {
     try { return localStorage.getItem(key); } catch (e) { return null; }
