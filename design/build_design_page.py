@@ -1,9 +1,13 @@
-"""Build design-system.html from its template.
+"""Build design-system.html, and inline the computed figures into both pages.
 
-Run from the repo root:  python3 design/palettes.py && python3 design/build_design_page.py
+Run from the repo root, after design/palettes.py and design/figures.py:
 
-The logo mark and the backprop diagram are copied from index.html, so the
-design page always shows what the site ships.
+    python3 design/build_design_page.py
+
+- Figures: the SVGs in design/figures/ are inlined between <!-- fig:NAME --> and <!-- /fig -->
+  markers in index.html, and into the design page's Figures section.
+- The logo mark and the hero diagram are copied from index.html, so the design page always
+  shows what the site ships.
 """
 
 import importlib.util
@@ -11,29 +15,25 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
+FIGS = HERE / "figures"
 
 spec = importlib.util.spec_from_file_location("palettes", HERE / "palettes.py")
 palettes = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(palettes)
 
 META = {
-    "carbon": ("Carbon", "current",
-               "Ink on paper. The gradient is ink too, told apart only by the decay ramp. "
-               "Quiet and typographic."),
-    "ember": ("Ember", "warm · one accent",
-              "The error signal as heat. One ember orange flows back through warm paper and ink; "
-              "the only colour on the page is the backward pass."),
-    "notebook": ("Notebook", "two-colour",
-                 "A shared lab notebook. Fountain-pen blue for what we learned, red pencil for "
-                 "what broke (the loss). Graph-paper background."),
-    "chalk": ("Chalk", "dark-first",
-              "The seminar blackboard. Chalk white on slate, chalk yellow for gradients, chalk "
-              "pink for the loss. Light mode becomes a whiteboard with amber marker."),
     "tomato": ("Tomato", "chosen · charcoal",
                "Tomato red on charcoal. Softer than black ink, with a red that reads as signal. "
                "Dark mode is true charcoal grey, not near-black."),
+    "carbon": ("Carbon", "previous default",
+               "Ink on paper. The gradient is ink too, told apart only by the decay ramp."),
+    "ember": ("Ember", "warm · one accent",
+              "The error signal as heat: one ember orange on warm paper and ink."),
+    "notebook": ("Notebook", "two-colour",
+                 "Fountain-pen blue for what we learned, red pencil for what broke (the loss)."),
+    "chalk": ("Chalk", "dark-first",
+              "Chalk white on slate, chalk yellow for gradients, chalk pink for the loss."),
 }
-
 CHIPS = ["bg", "surface", "text", "gradient", "loss"]
 
 
@@ -43,6 +43,22 @@ def between(s: str, start_marker: str, end_marker: str, include: bool) -> str:
     if not include:
         i = s.index(">", i) + 1
     return s[i:j]
+
+
+def inline_figures(html: str) -> str:
+    """Replace the content between <!-- fig:NAME --> and <!-- /fig --> with design/figures/fig-NAME.svg."""
+    out, pos = [], 0
+    while True:
+        i = html.find("<!-- fig:", pos)
+        if i < 0:
+            out.append(html[pos:])
+            return "".join(out)
+        name = html[i + len("<!-- fig:"): html.index(" -->", i)]
+        start = html.index("-->", i) + 3
+        end = html.index("<!-- /fig -->", start)
+        svg = (FIGS / f"fig-{name}.svg").read_text()
+        out.append(html[pos:start] + svg)
+        pos = end
 
 
 def card(key: str) -> str:
@@ -60,9 +76,8 @@ def card(key: str) -> str:
             <p class="pal-idea">{idea}</p>
             <div class="pal-figure" data-diagram></div>
             <div class="pal-sample">
-              <span class="section-tag">Sessions · monthly</span>
-              <p class="pal-h">Everyone shares the forward pass. <span class="accent">We share the gradients.</span></p>
-              <span class="pill">Seminar + discussion · Dec 2026</span>
+              <span class="sec-n">2</span>
+              <p class="pal-h">We share the <em class="classic">gradients.</em></p>
               <div class="pal-row">
                 <a class="btn btn-primary" href="#palettes">Primary</a>
                 <a class="btn btn-secondary" href="#palettes">Secondary &rarr;</a>
@@ -82,82 +97,26 @@ def card(key: str) -> str:
           </article>"""
 
 
-ON_HOMEPAGE = {"llull-figura-a", "leibniz-iching-1701", "lovelace-note-g-1843", "kepler-solids-1596", "shannon-1956"}
-
-
-def plate_figure(p: dict) -> str:
-    import html
-    pid = p["id"]
-    ar = p["aspect"].replace(":", " / ")
-    layers = [f'<span class="plate-ink" style="--m: url(assets/plates/{pid}-ink.png)"></span>']
-    if (ROOT / "assets" / "plates" / f"{pid}-accent.png").exists():
-        layers.append(f'<span class="plate-accent" style="--m: url(assets/plates/{pid}-accent.png)"></span>')
-    src = ""
-    if p.get("commons"):
-        url = "https://commons.wikimedia.org/wiki/" + p["commons"].replace(" ", "_")
-        src = f' · <a href="{url}" target="_blank" rel="noopener noreferrer">{p["license"]}, Wikimedia Commons</a>'
-    tags = [p["treatment"].replace("generated-", "computed · "), p["aspect"]]
-    tag_html = "".join(f'<span class="plate-tag">{html.escape(t)}</span>' for t in tags)
-    if pid in ON_HOMEPAGE:
-        tag_html = '<span class="plate-tag on">on homepage</span>' + tag_html
-    return f"""          <figure class="plate">
-            <div class="plate-art" style="--ar: {ar}" role="img" aria-label="{html.escape(p['title'])}">
-              {''.join(layers)}
-            </div>
-            <figcaption class="plate-cap"><b>{html.escape(p['title'])}</b> · {html.escape(p['credit'])}{src}</figcaption>
-            <div class="plate-meta">{tag_html}</div>
-            <p class="plate-idea">{html.escape(p['idea'])}</p>
-          </figure>"""
-
-
-def layers_html(pid: str) -> str:
-    out = [f'<span class="plate-ink" style="--m: url(assets/plates/{pid}-ink.png)"></span>']
-    if (ROOT / "assets" / "plates" / f"{pid}-accent.png").exists():
-        out.append(f'<span class="plate-accent" style="--m: url(assets/plates/{pid}-accent.png)"></span>')
-    return "".join(out)
-
-
-def commons_link(p: dict) -> str:
-    if not p.get("commons"):
-        return ""
-    url = "https://commons.wikimedia.org/wiki/" + p["commons"].replace(" ", "_")
-    return f' · <a href="{url}" target="_blank" rel="noopener noreferrer">{p["license"]}, Wikimedia Commons</a>'
-
-
-def notes_plate(plates: list) -> str:
-    import html
-    p = next(x for x in plates if x["id"] == "lovelace-note-g-1843")
-    return f"""          <figure class="plate">
-            <div class="plate-art" style="--ar: 2 / 1" role="img" aria-label="{html.escape(p['title'])}">{layers_html(p['id'])}</div>
-            <figcaption class="plate-cap"><b>{html.escape(p['title'])}</b> · {html.escape(p['credit'])}{commons_link(p)}</figcaption>
-            <p class="plate-why">{html.escape(p.get('why', ''))}</p>
-          </figure>"""
-
-
 def main() -> None:
-    import json
-    index = (ROOT / "index.html").read_text()
+    index_path = ROOT / "index.html"
+    index = inline_figures(index_path.read_text())
+    index_path.write_text(index)
+
     brand = between(index, '<svg class="brand-mark"', "</svg>", include=False).strip("\n")
     diagram = between(index, '<svg class="hero-graph"', "</svg>", include=True)
-    order = ["tomato"] + [k for k in palettes.PALETTES if k != "tomato"]  # chosen palette first
-    cards = "\n".join(card(k) for k in order)
+    order = ["tomato"] + [k for k in palettes.PALETTES if k != "tomato"]
     assert set(META) == set(palettes.PALETTES), "META and PALETTES disagree"
 
-    plates = json.loads((HERE / "plates.json").read_text())
-    gallery = "\n".join(plate_figure(p) for p in plates)
-
     tpl = (HERE / "design-system.template.html").read_text()
-    tpl = tpl.replace("{{NOTES_PLATE}}", notes_plate(plates))
     out = (
         tpl.replace("{{BRAND}}", brand)
-        .replace("{{PLATE_GALLERY}}", gallery)
         .replace("{{DIAGRAM}}", "    " + diagram)
-        .replace("{{PALETTE_CARDS}}", cards)
+        .replace("{{PALETTE_CARDS}}", "\n".join(card(k) for k in order))
     )
+    out = inline_figures(out)
     assert "{{" not in out
     (ROOT / "design-system.html").write_text(out)
-
-    print(f"wrote design-system.html ({len(out.splitlines())} lines)")
+    print(f"inlined figures into index.html; wrote design-system.html ({len(out.splitlines())} lines)")
 
 
 if __name__ == "__main__":

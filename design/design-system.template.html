@@ -13,22 +13,21 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Martian+Mono:wdth,wght@75..112.5,100..800&family=EB+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Martian+Mono:wdth,wght@75..112.5,100..800&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="palettes.css">
   <script src="theme.js"></script>
 
   <style>
-    .ds-hero { padding: 64px 0 20px; }
-    .ds-hero h1 { max-width: 22ch; }
-    .ds-hero .lead { max-width: 64ch; }
-    .ds-status {
-      display: inline-flex; gap: 8px; align-items: center;
-      font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted);
-    }
+    .ds-hero { padding: 64px 0 24px; }
+    .ds-hero h1 { max-width: 20ch; }
+    .ds-hero .lead { max-width: 62ch; }
+    .ds-status { font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); }
     .ds-status b { color: var(--text); font-weight: 600; }
-    .ds-sub { margin: 10px 0 0; color: var(--text-muted); max-width: 68ch; }
+    .ds-sub { margin: 10px 0 0; color: var(--text-muted); max-width: 64ch; }
+    .ds-h3 { margin: 44px 0 14px; font-size: 1.3rem; }
+    .ds-note { margin: 0 0 18px; font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); }
 
     /* Palette cards: each card carries its own data-palette, so its
        descendants resolve every role in that palette. */
@@ -87,80 +86,37 @@
     .tok-val { grid-area: val; font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-muted); }
     .tok-use { grid-area: use; color: var(--text-muted); line-height: 1.45; }
 
-    /* Type */
-    .type-row {
-      display: grid; grid-template-columns: 15rem 1fr; gap: 24px; align-items: baseline;
-      padding: 18px 0; border-top: 1px solid var(--border);
-    }
+
+    /* Type specimen */
+    .type-row { display: grid; grid-template-columns: 15rem 1fr; gap: 24px; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--border); }
     .type-meta { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); line-height: 1.5; }
     .type-meta b { display: block; color: var(--text); font-weight: 600; }
-    .t-display { font-family: var(--font-serif); font-size: clamp(2.2rem, 4.2vw, 3.05rem); font-weight: 500; letter-spacing: -0.012em; line-height: 1.12; font-stretch: 100%; }
-    .t-h2 { font-family: var(--font-serif); font-size: clamp(1.6rem, 2.8vw, 2.15rem); font-weight: 500; letter-spacing: -0.01em; line-height: 1.12; font-stretch: 100%; }
-    .t-h3 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.025em; }
-    .t-body { max-width: 60ch; }
-    .t-label { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gradient); }
-    .t-math { font-family: var(--font-mono); font-size: 0.95rem; font-weight: 600; }
+    .scale-demo { display: flex; align-items: baseline; gap: 24px; flex-wrap: wrap; font-size: 2.6rem; line-height: 1.1;
+      background: linear-gradient(transparent calc(50% - 1px), var(--border-strong) calc(50% - 1px), var(--border-strong) 50%, transparent 50%); }
 
-    /* Motifs */
-    .motif-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-    .motif { padding: 20px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); }
-    .motif h3 { margin: 14px 0 6px; font-size: 1rem; }
-    .motif p { margin: 0; font-size: 0.88rem; color: var(--text-muted); }
-    .motif-art { height: 64px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-sm); background: var(--surface-subtle); }
-    .motif-art .ramp { width: 80%; height: 14px; }
-    .motif-dots { width: 100%; height: 100%; border-radius: var(--radius-sm); background-image: radial-gradient(var(--grid-dot) 1.4px, transparent 1.4px); background-size: 14px 14px; }
-    :root[data-palette="notebook"] .motif-dots {
-      background-image: linear-gradient(var(--grid-dot) 1px, transparent 1px), linear-gradient(90deg, var(--grid-dot) 1px, transparent 1px);
-    }
-
-    /* Components */
-    .comp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-    .comp { padding: 20px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); }
-    .comp > .type-meta { margin-bottom: 14px; }
-    .comp .pal-row { gap: 10px; }
-    .comp .info-card { background: var(--bg); }
-    .comp .next-up { margin: 0; }
-
-    /* Rules + decision */
-    .rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    /* Two-column rule lists */
+    .rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+    .rules h3 { margin: 0 0 10px; font-size: 1.2rem; }
     .rules ul { margin: 0; padding-left: 1.1rem; }
     .rules li { margin: 0 0 10px; color: var(--text-muted); }
     .rules li b { color: var(--text); font-weight: 600; }
-    .rules h3 { margin: 0 0 12px; font-size: 1rem; }
-    .decision { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .comp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; }
+    .comp > .type-meta { margin-bottom: 12px; }
+    .decision { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
     .decision th, .decision td { text-align: left; vertical-align: top; padding: 12px 14px; border-top: 1px solid var(--border); }
     .decision th { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); font-weight: 600; }
-    .decision td:first-child { font-weight: 600; white-space: nowrap; }
     .decision td { color: var(--text-muted); }
-    .decision td:first-child { color: var(--text); }
-    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
-
-    /* Plates section */
-    .ds-h3 { margin: 40px 0 14px; font-size: 1.1rem; letter-spacing: -0.02em; }
-    .plate-rules { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-    .plate-rules h3 { margin: 0 0 6px; }
-    .annotated-demo { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 36px; align-items: center; }
-    .annotated-notes p { margin: 0 0 12px; font-size: 0.92rem; color: var(--text-muted); }
-    .annotated-notes b { color: var(--text); }
-    .plate-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 28px; }
-    .plate-meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
-    .plate-tag { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; padding: 2px 6px; border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text-muted); }
-    .plate-tag.on { border-color: var(--gradient); color: var(--gradient); }
-    .plate-idea { margin: 4px 0 0; font-size: 0.88rem; color: var(--text-muted); }
+    .decision td:first-child { color: var(--text); font-weight: 600; white-space: nowrap; }
+    .table-wrap { overflow-x: auto; }
 
     @media (max-width: 860px) {
-      .plate-rules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .annotated-demo, .plate-gallery { grid-template-columns: 1fr; }
       .pal-grid, .tok-groups, .comp-grid, .rules { grid-template-columns: 1fr; }
-      .motif-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .type-row { grid-template-columns: 1fr; gap: 6px; }
       .tok { grid-template-columns: 34px 1fr; grid-template-areas: "sw name" "sw val" ". use"; }
     }
   </style>
 </head>
 <body data-no-switcher>
-  <div class="bg-grid" aria-hidden="true"></div>
-
   <header class="site-header">
     <div class="container header-inner">
       <a href="index.html" class="brand" aria-label="backpropagate.ai home">
@@ -172,9 +128,8 @@
       <nav class="nav" aria-label="Design system">
         <a href="#structure">Structure</a>
         <a href="#palettes">Palettes</a>
-        <a href="#tokens">Tokens</a>
         <a href="#type">Type</a>
-        <a href="#plates">Plates</a>
+        <a href="#figures">Figures</a>
         <a href="#components">Components</a>
         <a href="#rules">Rules</a>
         <a href="index.html">&larr; Site</a>
@@ -188,110 +143,75 @@
   <main>
     <section class="ds-hero">
       <div class="container">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Design system · v0 draft</p>
-        <h1>The forward pass stays quiet. The backward pass carries the signal.</h1>
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Design system · v0, draft</p>
+        <h1>The forward pass stays quiet. The backward pass carries the <em class="classic">signal.</em></h1>
         <p class="lead">
-          Colours, type and components for backpropagate.ai, built from that one idea.
-          The palette is Tomato: charcoal ink with a tomato-red gradient. The other options stay below for review and get deleted before merge.
+          Colours, type, figures and components for backpropagate.ai. The page reads like a short
+          technical document: numbered sections, serif text, and figures computed from real models.
+          Everything is neutral except what stands for the gradient.
         </p>
         <p class="ds-status">Status: <b>draft, open to critique</b> · palette: Tomato</p>
-        <p class="ds-sub" style="margin-top:6px">Everything here is a first proposal. Critique and improvements are welcome:
-          <a href="https://github.com/backpropagate-ai/backpropagate-ai.github.io/pull/1" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;text-underline-offset:3px">comment on PR #1</a>
-          or open an issue on GitHub.</p>
+        <p class="ds-sub">Comment on the pull request or open an issue on GitHub with anything you would change.</p>
       </div>
     </section>
 
-    <!-- 01 Structure -->
+    <!-- 1 Structure -->
     <section id="structure" class="section">
       <div class="container">
-        <div class="section-head">
-          <p class="section-tag">01 · Structure</p>
-          <h2>Every section answers <em class="classic">one visitor question</em></h2>
-          <p class="ds-sub">
-            The page is built around what someone who builds or studies ML needs to do: decide whether
-            this is for them, get to the next session, read what we learned, and find work to pick up.
-            Plates sit beside the content as quiet visuals; the content always comes first.
-          </p>
-        </div>
-
-        <h3 class="ds-h3">Page anatomy</h3>
+        <p class="sec-n">1</p>
+        <h2>A short document in five numbered sections</h2>
+        <p class="ds-sub">
+          The homepage is written like the front matter of a paper. Each section has a number in the
+          left gutter, a single reading column of about 64 characters, and at most one marginal note.
+          Figures are numbered and captioned, and they are computed rather than drawn.
+        </p>
+        <h3 class="ds-h3">Anatomy</h3>
         <ol class="contents">
-          <li><span class="c-num">Hero</span><span class="c-name">What is this? When is the next one?</span><span class="c-dots"></span><span class="c-what">one-line description, the annotated backprop diagram, next session</span></li>
-          <li><span class="c-num">How</span><span class="c-name">What happens?</span><span class="c-dots"></span><span class="c-what">session → note → open experiment, with specifics</span></li>
-          <li><span class="c-num">I</span><span class="c-name">How do I attend?</span><span class="c-dots"></span><span class="c-what">the session card, next topic, propose or lead one</span></li>
-          <li><span class="c-num">II</span><span class="c-name">What can I read?</span><span class="c-dots"></span><span class="c-what">notes, and the four questions every note answers</span></li>
-          <li><span class="c-num">III</span><span class="c-name">What can I work on?</span><span class="c-dots"></span><span class="c-what">open experiments and three steps to contribute</span></li>
-          <li><span class="c-num">Join</span><span class="c-name">How do I get involved?</span><span class="c-dots"></span><span class="c-what">four ways in, each linking somewhere real</span></li>
-          <li><span class="c-num">Footer</span><span class="c-name">Who made this?</span><span class="c-dots"></span><span class="c-what">colophon and links</span></li>
+          <li><span class="c-num">Hero</span><span class="c-name">Title, abstract, Figure 1</span><span class="c-dots"></span><span class="c-what">what this is and when the next session is</span></li>
+          <li><span class="c-num">1</span><span class="c-name">Format</span><span class="c-dots"></span><span class="c-what">seminar, teardown, open gradients</span></li>
+          <li><span class="c-num">2</span><span class="c-name">Seminar series</span><span class="c-dots"></span><span class="c-what">the next session and how to propose one</span></li>
+          <li><span class="c-num">3</span><span class="c-name">Technical notes</span><span class="c-dots"></span><span class="c-what">question, method, result, open problems</span></li>
+          <li><span class="c-num">4</span><span class="c-name">Reproducible experiments</span><span class="c-dots"></span><span class="c-what">reference experiment 00, Figures 2 and 3</span></li>
+          <li><span class="c-num">5</span><span class="c-name">Participation</span><span class="c-dots"></span><span class="c-what">register, propose, offer a talk, follow</span></li>
         </ol>
-
-        <h3 class="ds-h3">Section with a plate</h3>
-        <p class="ds-sub" style="margin-bottom:16px"><code>.with-plate</code>: text on the left, a one-ink plate on the right; stacked on mobile with the text first.</p>
-        <div class="with-plate">
-          <div>
-            <p class="section-tag"><span class="numeral">II</span> Notes</p>
-            <h2>Notes from each session</h2>
-            <p class="section-sub">Every note uses the same four headings (<code>.note-format</code>):</p>
-            <ol class="note-format">
-              <li><b>Question</b><span>what we set out to understand</span></li>
-              <li><b>Tried</b><span>the setup, with code and data</span></li>
-              <li><b>Result</b><span>what happened, including what broke</span></li>
-              <li><b>Next</b><span>what we'd look at next</span></li>
-            </ol>
-          </div>
-{{NOTES_PLATE}}
+        <h3 class="ds-h3">A section, live</h3>
+        <p class="ds-note">.doc-grid: section number · reading column · marginal note</p>
+      </div>
+      <div class="container doc-grid">
+        <p class="sec-n" aria-hidden="true">1</p>
+        <div class="doc-main">
+          <h2>Format</h2>
+          <p>Each session examines one result in depth. A presenter derives it; the group reads the code and the proofs; the hour closes with short contributions.</p>
+          <dl class="defs">
+            <dt>Seminar <span>25 min</span></dt><dd>A technical exposition of one result: the setup, the derivation, and what it assumes.</dd>
+            <dt>Teardown <span>20 min</span></dt><dd>A close reading of real work: code, proofs, and the cases where it breaks.</dd>
+          </dl>
         </div>
-
-        <h3 class="ds-h3">Steps and ways in</h3>
-        <div class="comp-grid">
-          <div class="comp">
-            <div class="type-meta"><b>Steps</b>.steps · numbered in Garamond</div>
-            <ol class="steps">
-              <li><b>Pick a task</b> from the project's open issues.</li>
-              <li><b>Reproduce the baseline</b> and check you get the same numbers.</li>
-              <li><b>Change one thing</b> and post the result, even if it got worse.</li>
-            </ol>
-          </div>
-          <div class="comp">
-            <div class="type-meta"><b>Join card</b>.join-card · title, one line, a real destination</div>
-            <a class="join-card" href="#structure"><h3>Propose a topic</h3><p>Something you want taken apart next month? Open an issue with the question and one good starting point.</p><span class="card-link">Propose on GitHub &rarr;</span></a>
-          </div>
-        </div>
-
-        <h3 class="ds-h3">The colophon</h3>
-        <div class="colophon">
-          <svg class="brand-mark" viewBox="0 0 144 128" fill="none" aria-hidden="true">
-{{BRAND}}
-          </svg>
-          <p><em>backpropagate.ai</em>, an open ML working group. Set in Inter, Martian Mono and EB Garamond. Plates are public-domain images from Wikimedia Commons and figures we compute.</p>
-        </div>
+        <aside class="doc-aside">A marginal note: facts a reader may want while reading, such as cost and venue.</aside>
       </div>
     </section>
 
-    <!-- 02 Palettes -->
+    <!-- 2 Palettes -->
     <section id="palettes" class="section">
       <div class="container">
-        <div class="section-head">
-          <p class="section-tag">02 · Palettes</p>
-          <h2>Five directions, one set of roles</h2>
-          <p class="ds-sub">
-            Every palette fills the same roles (<code>--forward</code>, <code>--gradient</code>,
-            <code>--loss</code> and the surfaces), so only the colours change, never the layout.
-            Each card is drawn in its own palette. Press ◐ to see them all in dark.
-          </p>
-        </div>
-
-        <div class="pal-grid">
+        <p class="sec-n">2</p>
+        <h2>Palettes</h2>
+        <p class="ds-sub">
+          Every palette fills the same roles (<code>--forward</code>, <code>--gradient</code>,
+          <code>--loss</code> and the surfaces), so only the colours change. Tomato is the chosen one;
+          the others stay here for review and are deleted before merge. Press ◐ to see them in dark.
+        </p>
+        <div class="pal-grid" style="margin-top:24px">
 {{PALETTE_CARDS}}
         </div>
       </div>
     </section>
 
-    <!-- 02 Tokens -->
+    <!-- 3 Tokens -->
     <section id="tokens" class="section">
       <div class="container">
         <div class="section-head">
-          <p class="section-tag">03 · Tokens</p>
+          <p class="sec-n">3</p>
           <h2>Roles in the active palette: <span id="active-name" class="accent">tomato</span></h2>
           <p class="ds-sub">Values update when you switch palette or theme. Use roles in CSS, never raw hex.</p>
         </div>
@@ -333,167 +253,96 @@
       </div>
     </section>
 
-    <!-- 03 Type -->
+    <!-- 4 Type -->
     <section id="type" class="section">
       <div class="container">
-        <div class="section-head">
-          <p class="section-tag">04 · Type</p>
-          <h2>Three voices: Garamond for headlines, Inter for reading, Martian Mono for the machine</h2>
-        </div>
-
-        <div class="type-row">
-          <div class="type-meta"><b>Display</b>EB Garamond 500 · clamp(2.2rem, 4.2vw, 3.05rem) · −0.012em</div>
-          <div class="t-display">Everyone shares the forward pass. <span class="accent">We share the gradients.</span></div>
-        </div>
-        <div class="type-row">
-          <div class="type-meta"><b>Section heading</b>EB Garamond 500 · clamp(1.6rem, 2.8vw, 2.15rem) · −0.01em</div>
-          <div class="t-h2">One deep dive before the holidays</div>
+        <p class="sec-n">4</p>
+        <h2>Three faces, one job each</h2>
+        <p class="ds-sub">
+          EB Garamond for everything that is read, Martian Mono for technical metadata, Inter for
+          interface controls. All three share one optical scale: <code>font-size-adjust: 0.546</code>
+          draws every face at Inter's measured x-height.
+        </p>
+        <div class="type-row" style="margin-top:20px">
+          <div class="type-meta"><b>One optical scale</b>Measured x-heights (em): Inter 0.546 · EB Garamond 0.414 · Martian Mono 0.610</div>
+          <div class="scale-demo"><span style="font-family:var(--font-serif)">gradient</span><span style="font-weight:600">gradient</span><span style="font-family:var(--font-mono);font-weight:600">gradient</span></div>
         </div>
         <div class="type-row">
-          <div class="type-meta"><b>Card heading</b>Inter 700 · 1.08–1.6rem · −0.025em</div>
-          <div class="t-h3">Formal Verification</div>
+          <div class="type-meta"><b>Title · h1</b>EB Garamond 500 · clamp(2.2rem, 4.2vw, 3.05rem) · one italic accent per page</div>
+          <h1 style="margin:0">We share the <em class="classic">gradients.</em></h1>
         </div>
         <div class="type-row">
-          <div class="type-meta"><b>Body</b>Inter 400 · 16px / 1.6 · muted for secondary copy</div>
-          <p class="t-body" style="margin:0">A hands-on walkthrough of formal verification, proof systems, and where they intersect with modern machine learning.</p>
+          <div class="type-meta"><b>Section · h2</b>EB Garamond 500 · clamp(1.6rem, 2.8vw, 2.1rem)</div>
+          <h2>Reproducible experiments</h2>
         </div>
         <div class="type-row">
-          <div class="type-meta"><b>Label</b>Martian Mono 600 · condensed (wdth 75) · 0.78rem · uppercase · 0.08em · --gradient</div>
-          <div class="t-label">Sessions · monthly</div>
+          <div class="type-meta"><b>Subsection · h3</b>EB Garamond 500 · 1.4rem</div>
+          <h3 style="margin:0">Reference experiment 00</h3>
         </div>
         <div class="type-row">
-          <div class="type-meta"><b>Maths &amp; metadata</b>Martian Mono 400–600 · condensed · 11–15px</div>
-          <div class="t-math">∂L/∂w = Σₖ ∂L/∂ŷₖ · ∂ŷₖ/∂h₂ · ∂h₂/∂w</div>
+          <div class="type-meta"><b>Body</b>EB Garamond 400 · 1.02rem / 1.62 · measure about 64 characters</div>
+          <p style="margin:0;max-width:64ch">Each session examines one result in depth: its derivation, its implementation, and the cases where it fails.</p>
         </div>
         <div class="type-row">
-          <div class="type-meta"><b>One optical scale</b>font-size-adjust: 0.546 on &lt;html&gt;. Measured x-heights: Inter 0.546, EB Garamond 0.414, Martian Mono 0.610 (em). Every face now draws at Inter's x-height.</div>
-          <div style="display:flex;align-items:baseline;gap:22px;flex-wrap:wrap;font-size:2.6rem;line-height:1.1;background:linear-gradient(transparent calc(50% - 1px), var(--border-strong) calc(50% - 1px), var(--border-strong) 50%, transparent 50%)">
-            <span style="font-weight:700">shared</span><em class="classic">gradients</em><span style="font-family:var(--font-mono);font-weight:600">backward</span>
-          </div>
+          <div class="type-meta"><b>Caption</b>EB Garamond italic · figure number in Martian Mono</div>
+          <p class="fig-cap" style="margin:0"><span class="fig-n">Figure 2.</span> Log-loss contours on the principal plane of the weight trajectory.</p>
         </div>
         <div class="type-row">
-          <div class="type-meta"><b>Classic accent</b>EB Garamond italic · same size as the heading · --gradient · once per page, in the hero. Every other heading stays plain.</div>
-          <div class="t-display" style="font-size:2.4rem">We share the <em class="classic">gradients.</em></div>
+          <div class="type-meta"><b>Metadata &amp; maths</b>Martian Mono, condensed · section numbers, durations, equations</div>
+          <div style="font-family:var(--font-mono)">Seminar <span style="color:var(--text-muted)">25 min</span> &nbsp; ∂L/∂w = Σₖ ∂L/∂ŷₖ · ∂ŷₖ/∂h₂ · ∂h₂/∂w</div>
         </div>
         <div class="type-row">
-          <div class="type-meta"><b>Numerals &amp; fleuron</b>EB Garamond 600 · Roman numerals for sections · ⁂ between major sections</div>
-          <div style="display:flex;gap:28px;align-items:center">
-            <span class="section-tag" style="margin:0"><span class="numeral">II</span> Notes &amp; blog</span>
-            <span class="card-num numeral" style="margin:0">III</span>
-            <span class="fleuron" style="margin:0">⁂</span>
-          </div>
-        </div>
-        <div class="type-row">
-          <div class="type-meta"><b>Drop cap</b>.dropcap · EB Garamond · long-form notes only</div>
-          <p class="t-body dropcap" style="margin:0">A note opens with one large initial, then reads like any other paragraph: the question, what we tried, what happened, and what we would test next.</p>
-        </div>
-        <div class="type-row">
-          <div class="type-meta"><b>Open question</b>Reading face for long notes</div>
-          <p class="t-body" style="margin:0;color:var(--text-muted)">EB Garamond is the obvious candidate for long notes. Decide when the first note ships.</p>
+          <div class="type-meta"><b>Interface</b>Inter 500–600 · navigation and buttons only</div>
+          <div class="pal-row"><a class="btn btn-primary" href="#type">Session 01: Formal verification</a><a class="btn btn-secondary" href="#type">Format &rarr;</a></div>
         </div>
       </div>
     </section>
 
-    <!-- 04 Motifs -->
-    <section id="motifs" class="section">
+    <!-- 5 Figures -->
+    <section id="figures" class="section">
       <div class="container">
-        <div class="section-head">
-          <p class="section-tag">05 · Motifs</p>
-          <h2>Four marks the brand is built from</h2>
-        </div>
-        <div class="motif-grid">
-          <div class="motif">
-            <div class="motif-art"><div class="ramp" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div>
-            <h3>Decay</h3>
-            <p>Gradients fade as they travel back. Use the ramp for depth: deeper layers, older items, secondary lines.</p>
-          </div>
-          <div class="motif">
-            <div class="motif-art">
-              <svg width="120" height="30" viewBox="0 0 120 30" aria-hidden="true">
-                <line x1="112" y1="15" x2="18" y2="15" style="stroke: var(--gradient)" stroke-width="2.5" stroke-linecap="round"/>
-                <polygon points="6,15 17,10 14.5,15 17,20" style="fill: var(--gradient)"/>
-              </svg>
-            </div>
-            <h3>Backward arrow</h3>
-            <p>Arrows point back, with the logo's notched head. The forward pass is a plain faint line with no arrowhead.</p>
-          </div>
-          <div class="motif">
-            <div class="motif-art"><span class="t-math" style="font-size:1.4rem">∂L/∂w</span></div>
-            <h3>Real notation</h3>
-            <p>Maths is set in mono and only where it is true: real equations, never decoration.</p>
-          </div>
-          <div class="motif">
-            <div class="motif-art"><div class="motif-dots" aria-hidden="true"></div></div>
-            <h3>Paper</h3>
-            <p>A dot grid (graph paper in Notebook) under the hero, fading out as the page scrolls.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05 Plates -->
-    <section id="plates" class="section">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-tag">06 · Plates</p>
-          <h2>Archival images, rasterized</h2>
-          <p class="ds-sub">
-            Public-domain images and figures we compute, dithered to 1-bit masks and coloured by roles:
-            the ink is <code>--forward</code>, a second ink is <code>--gradient</code>. They follow the
-            palette and dark mode (line art turns into chalk on slate). Source of truth:
-            <code>design/plates.json</code>, built by <code>design/build_plates.py</code>.
-          </p>
-        </div>
-
-        <div class="plate-rules">
-          <div class="motif"><h3>One ink by default</h3><p>A second ink only when it means something: Rosenblatt's own red cells, the descent paths, the field lines.</p></div>
-          <div class="motif"><h3>One annotated figure per page</h3><p>On the homepage that is the hero diagram. Marks in <code>--gradient</code> on one ink; every label must be true and checkable.</p></div>
-          <div class="motif"><h3>Credit every plate, say why it's there</h3><p>Title, maker, year and a link to the Commons page, then one plain line (<code>.plate-why</code>) on what the image has to do with the section.</p></div>
-          <div class="motif"><h3>Two shapes</h3><p>2:1 for figures and panels, 5:1 strips for section bands. Each mask stays under ~30 KB.</p></div>
-        </div>
-
-        <h3 class="ds-h3">Annotated plate (explainer style, for pages without a hero diagram)</h3>
-        <div class="annotated-demo">
-          <figure class="plate plate--print">
-            <div class="plate-art" style="--ar: 2 / 1" role="img" aria-label="Lines of force and equipotential surfaces, annotated: a saddle point where the gradient is zero, and a field line equal to minus the gradient of the potential">
-              <span class="plate-ink" style="--m: url(assets/plates/field-lines-1873-ink.png)"></span>
-              <svg class="plate-ann" viewBox="0 0 960 480" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M 352 168 C 346 128, 300 116, 266 132 C 232 148, 226 196, 248 222 C 270 248, 318 250, 342 228 C 360 210, 362 186, 352 164 C 348 156, 342 150, 334 146"/>
-                <path d="M 168 300 C 200 286, 228 264, 246 238"/>
-                <polygon points="253,226 236,236 246,238 248,249"/>
-                <path d="M 706 62 C 700 116, 668 160, 626 190"/>
-                <polygon points="612,199 624,182 626,190 636,195"/>
-              </svg>
-              <span class="ann-label" style="left: 2%; top: 63%">saddle: ∇φ = 0<em>gradient descent stalls here</em></span>
-              <span class="ann-label" style="left: 61%; top: 3%">field line = −∇φ</span>
-            </div>
-            <figcaption class="plate-cap"><b>Lines of force and equipotential surfaces</b> · Engraving, 1873 · Library of Congress · <a href="https://commons.wikimedia.org/wiki/File:Lines_of_force_and_equipotential_surfaces_LCCN92518977.jpg" target="_blank" rel="noopener noreferrer">Public domain, Wikimedia Commons</a></figcaption>
+        <p class="sec-n">5</p>
+        <h2>Figures are computed, numbered and captioned</h2>
+        <p class="ds-sub">
+          Figures are vector graphics generated from real models by <code>design/figures.py</code>;
+          nothing is hand-placed. Structure is drawn in <code>--forward</code>; the one thing to notice
+          is drawn in <code>--gradient</code>. They follow the palette and dark mode.
+        </p>
+        <div class="fig-row" style="margin-top:28px">
+          <figure class="fig fig--wide">
+            <!-- fig:loss-landscape --><!-- /fig -->
+            <figcaption class="fig-cap"><span class="fig-n">Figure 2.</span> Log-loss contours on the principal plane of the weight trajectory, with the optimisation path.</figcaption>
           </figure>
-          <div class="annotated-notes">
-            <p><b>What it is.</b> A one-ink plate as a pasted print, with a hand-drawn circle, arrows and two labels in <code>--gradient</code>, plus a highlighter mark on one phrase in the heading.</p>
-            <p><b>Why.</b> It turns decoration into a small lesson: the circled point is a saddle, where the gradient is zero and gradient descent stalls.</p>
-            <p><b>Markup.</b> <code>.plate.plate--print</code> holds the plate, <code>svg.plate-ann</code> the marks (viewBox 960 × 480) and <code>.ann-label</code> the labels, placed in %.</p>
-          </div>
-        </div>
-
-        <h3 class="ds-h3">Gallery</h3>
-        <p class="ds-sub" style="margin-bottom:20px">Every plate in <code>design/plates.json</code>. Marked ones are on the homepage.</p>
-        <div class="plate-gallery">
-{{PLATE_GALLERY}}
+          <figure class="fig">
+            <!-- fig:decision-boundary --><!-- /fig -->
+            <figcaption class="fig-cap"><span class="fig-n">Figure 3.</span> Training data and the learned boundary, p = 0.5.</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- 05 Components -->
+    <!-- 6 Components -->
     <section id="components" class="section">
       <div class="container">
-        <div class="section-head">
-          <p class="section-tag">07 · Components</p>
-          <h2>What the pages are made of</h2>
-        </div>
-        <div class="comp-grid">
+        <p class="sec-n">6</p>
+        <h2>Components</h2>
+        <div class="comp-grid" style="margin-top:24px">
           <div class="comp">
-            <div class="type-meta"><b>Buttons</b>.btn-primary uses --action · .btn-secondary · aria-disabled until a link exists</div>
+            <div class="type-meta"><b>Definition list</b>.defs · term in mono, definition in serif</div>
+            <dl class="defs">
+              <dt>Question</dt><dd>What we set out to understand, stated precisely.</dd>
+              <dt>Method</dt><dd>The setup: derivation, code and data.</dd>
+            </dl>
+          </div>
+          <div class="comp">
+            <div class="type-meta"><b>Links</b>.links · an action and what it leads to</div>
+            <ul class="links">
+              <li><a href="#components">Propose a topic</a><span>a GitHub issue: the question and one good starting point</span></li>
+              <li><a href="#components">Offer a talk</a><span>a 25-minute exposition of something you have built</span></li>
+            </ul>
+          </div>
+          <div class="comp">
+            <div class="type-meta"><b>Buttons</b>.btn-primary uses --action · aria-disabled until a link exists</div>
             <div class="pal-row">
               <a class="btn btn-primary" href="#components">Primary</a>
               <a class="btn btn-secondary" href="#components">Secondary &rarr;</a>
@@ -501,84 +350,50 @@
             </div>
           </div>
           <div class="comp">
-            <div class="type-meta"><b>Labels</b>.eyebrow · .section-tag · .pill</div>
-            <div class="pal-row">
-              <span class="eyebrow" style="margin:0"><span class="dot" aria-hidden="true"></span>Open ML Working Group</span>
-              <span class="section-tag" style="margin:0">Sessions · monthly</span>
-              <span class="pill" style="margin:0">Seminar + discussion · Dec 2026</span>
-            </div>
-          </div>
-          <div class="comp">
-            <div class="type-meta"><b>Info card</b>.info-card.pillar · number in --gradient</div>
-            <a class="info-card pillar" href="#components">
-              <span class="card-num">02</span>
-              <h3>Notes</h3>
-              <p>Write-ups of what we learn, from the sessions, our own experiments and the projects we build.</p>
-              <span class="card-link">Notes &rarr;</span>
-            </a>
-          </div>
-          <div class="comp">
-            <div class="type-meta"><b>Entry list &amp; next-up</b>.entry-list · .entry.is-placeholder · .next-up</div>
+            <div class="type-meta"><b>Entry list</b>.entry-list · placeholder until a note is published</div>
             <ul class="entry-list">
-              <li class="entry">
-                <span class="entry-kind">Note</span>
-                <span class="entry-title">Session #01 recap: Formal Verification</span>
-                <span class="entry-status">Dec 2026</span>
-              </li>
-              <li class="entry is-placeholder">
-                <span class="entry-kind">Project</span>
-                <span class="entry-title">First projects and shared tasks</span>
-                <span class="entry-status">Soon</span>
-              </li>
+              <li class="entry is-placeholder"><span class="entry-kind">Note 01</span><span class="entry-title">Formal verification</span><span class="entry-status">after Session 01</span></li>
             </ul>
-            <div class="next-up" style="margin-top:14px">
-              <span class="next-tag">Next</span>
-              <span>Session #02 · January 2027</span>
-              <a href="#components">Suggest a topic &rarr;</a>
-            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 06 Rules -->
+    <!-- 7 Rules -->
     <section id="rules" class="section">
       <div class="container">
-        <div class="section-head">
-          <p class="section-tag">08 · Rules</p>
-          <h2>How to use it</h2>
-        </div>
-        <div class="rules">
-          <div class="comp">
+        <p class="sec-n">7</p>
+        <h2>Rules</h2>
+        <div class="rules" style="margin-top:24px">
+          <div>
             <h3>Do</h3>
             <ul>
-              <li><b>Give --gradient one meaning:</b> the backward pass, what we learned. Section tags, numbers, the headline accent, diagram gradients, logo arrows.</li>
-              <li><b>Keep primary buttons ink</b> (--action), so the accent is not spent on chrome.</li>
-              <li><b>Use --loss only for a loss or a failure:</b> the loss node, and later "what broke" markers in notes.</li>
-              <li><b>Use mono for labels, metadata and maths</b>, and Inter for everything people read.</li>
-              <li><b>Draw diagrams with real maths</b>, using the forward / gradient / loss roles.</li>
-              <li><b>Keep text at WCAG AA (4.5:1)</b> in both themes. Every palette here passes for text, muted text and --gradient.</li>
+              <li><b>Write like a careful paper:</b> precise, first-person plural, no slogans. Say what we do and how.</li>
+              <li><b>Number sections and figures,</b> and caption every figure with what it shows.</li>
+              <li><b>Compute figures from real models</b> and link the code that made them.</li>
+              <li><b>Give --gradient one meaning:</b> the thing to notice. Everything else is --forward or muted.</li>
+              <li><b>Keep the reading column near 64 characters,</b> with generous space between sections.</li>
             </ul>
           </div>
-          <div class="comp">
+          <div>
             <h3>Don't</h3>
             <ul>
-              <li><b>No decorative gradients,</b> glows or purple-to-blue "AI" washes. The only gradient on this site is ∂L/∂w.</li>
-              <li><b>No second accent for variety.</b> If something needs emphasis, use weight or position.</li>
-              <li><b>No text in --decay-2 to --decay-4:</b> they drop below 4.5:1 in the coloured palettes. Lines and fills only.</li>
-              <li><b>No raw hex in components.</b> Add a role in design/palettes.py if one is missing.</li>
-              <li><b>No icons standing in for words,</b> and no hype words in copy.</li>
+              <li><b>No decorative or rasterised imagery.</b> If an image does not explain something, it goes.</li>
+              <li><b>No boxes around text</b> unless the box carries meaning (the session entry).</li>
+              <li><b>No second italic accent</b> on the page; the hero has the only one.</li>
+              <li><b>No text in --decay-2 to --decay-4:</b> they fall below 4.5:1 contrast.</li>
+              <li><b>No raw hex in components;</b> add a role in design/palettes.py if one is missing.</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 07 Decision -->
+    <!-- 8 Decision -->
     <section id="decision" class="section">
       <div class="container">
         <div class="section-head">
-          <p class="section-tag">09 · Decision</p>
+          <p class="sec-n">8</p>
           <h2>Palette: Tomato</h2>
           <p class="ds-sub">
             Tomato's values are now the <code>:root</code> defaults in styles.css. After review: delete
@@ -603,10 +418,11 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-brand">
-        <span class="brand-name">backpropagate<span class="brand-tld">.ai</span></span>
-        <span class="footer-sep">·</span>
-        <span class="footer-status">design system v0 · source: design/palettes.py · DESIGN.md</span>
+      <div class="colophon">
+        <svg class="brand-mark" viewBox="0 0 144 128" fill="none" aria-hidden="true">
+{{BRAND}}
+        </svg>
+        <p><em>Design system v0.</em> Source: design/palettes.py, design/figures.py, DESIGN.md.</p>
       </div>
       <div class="footer-links">
         <a href="index.html">Site</a>

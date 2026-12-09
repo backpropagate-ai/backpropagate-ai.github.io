@@ -124,17 +124,6 @@ body {
   position: relative;
 }
 
-.bg-grid {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
-  background-size: 26px 26px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
-}
-
 a {
   color: inherit;
   text-decoration: none;
@@ -342,15 +331,6 @@ h1 {
 
 /* Graph Visual Card */
 
-.graph-card {
-  margin: 0;
-  padding: 20px;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  box-shadow: var(--shadow);
-}
-
 .hero-graph {
   display: block;
   width: 100%;
@@ -494,27 +474,6 @@ h1 {
   fill: var(--gradient);
 }
 
-/* The hero card as a pasted print, with one strip of tape */
-.graph-card--print {
-  position: relative;
-  border-radius: 2px;
-  transform: rotate(-1.2deg);
-  box-shadow: 0 1px 0 var(--border), 0 18px 40px rgba(0, 0, 0, 0.12);
-}
-
-.graph-card--print::before {
-  content: "";
-  position: absolute;
-  top: -11px;
-  left: 50%;
-  width: 96px;
-  height: 22px;
-  margin-left: -48px;
-  background: color-mix(in srgb, var(--gradient) 16%, var(--surface));
-  opacity: 0.92;
-  transform: rotate(-3deg);
-}
-
 /* Logo mark: nodes stay ink, the backward arrows take the gradient colour. */
 .mark-grad {
   color: var(--gradient);
@@ -547,267 +506,521 @@ h1 {
   fill: var(--loss-fg);
 }
 
+
 /* ==========================================================================
-   Sections
+   Reading: serif text, numbered sections, a single measured column
+   EB Garamond for everything read; Martian Mono for technical metadata;
+   Inter only for interface controls (navigation, buttons).
    ========================================================================== */
 
-.section {
-  padding: 76px 0;
-  scroll-margin-top: 40px;
-}
-
-.section-head {
-  margin-bottom: 24px;
-}
-
-.section-tag {
-  margin: 0 0 6px;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--gradient);
-}
-
-h2 {
-  margin: 0;
+body {
   font-family: var(--font-serif);
-  font-size: clamp(1.6rem, 2.8vw, 2.15rem);
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  line-height: 1.12;
+  font-size: 1.02rem;
+  line-height: 1.62;
   font-stretch: 100%;
 }
 
-/* Session Card */
-
-.session-card {
-  padding: 32px;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  box-shadow: var(--shadow);
+/* Mono inside figures stays condensed, as everywhere else */
+.hero-graph,
+.fig-svg {
+  font-stretch: 75%;
 }
 
-.pill {
-  display: inline-block;
-  margin-bottom: 12px;
-  padding: 4px 10px;
-  border-radius: var(--radius-sm);
-  background: var(--gradient-soft);
-  color: var(--text);
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  font-weight: 600;
+.site-header,
+.nav,
+.btn,
+.theme-toggle,
+.footer-links,
+.palette-switcher {
+  font-family: var(--font-sans);
 }
 
-.session-card h3 {
-  margin: 0 0 12px;
-  font-size: 1.6rem;
-  letter-spacing: -0.025em;
+.brand-name,
+.eyebrow,
+.hero-meta,
+.sec-n,
+.session-note,
+code {
+  font-stretch: 75%;
 }
 
-.session-desc {
-  margin: 0 0 26px;
-  color: var(--text-muted);
-  max-width: 66ch;
-}
-
-.session-meta {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px 28px;
-  margin: 0 0 28px;
-  padding: 20px 0;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-
-.session-meta dt {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
-  margin-bottom: 4px;
-}
-
-.session-meta dd {
-  margin: 0;
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
   font-weight: 500;
-}
-
-.session-meta a {
-  text-decoration: underline;
-  text-decoration-color: var(--gradient);
-  text-underline-offset: 3px;
-}
-
-.session-meta a:hover {
-  color: var(--gradient);
-}
-
-.session-fine {
-  margin: -8px 0 24px;
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  max-width: 70ch;
-}
-
-.session-fine strong {
-  color: var(--text);
-  font-weight: 600;
-}
-
-.next-up {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 16px;
-  margin-top: 14px;
-  padding: 14px 20px;
-  border-radius: var(--radius);
-  border: 1px dashed var(--border-strong);
-  font-size: 0.92rem;
-  color: var(--text-muted);
-}
-
-.next-tag {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--gradient);
-}
-
-.next-up a {
-  margin-left: auto;
-  font-weight: 600;
+  font-stretch: 100%;
   color: var(--text);
 }
 
-.next-up a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+h1 {
+  margin: 0 0 22px;
+  font-size: clamp(2.1rem, 4vw, 2.85rem);
+  line-height: 1.12;
+  letter-spacing: -0.012em;
 }
 
-.session-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 16px;
+h2 {
+  margin: 0 0 14px;
+  font-size: clamp(1.6rem, 2.8vw, 2.1rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
 }
 
-.session-note {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  color: var(--text-muted);
+h3 {
+  margin: 28px 0 8px;
+  font-size: 1.4rem;
+  line-height: 1.25;
 }
 
-/* Info Cards */
-
-.cards-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+p {
+  margin: 0 0 14px;
 }
 
-.info-card {
-  padding: 24px;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background: var(--surface);
+a {
+  color: inherit;
 }
 
-.card-num {
-  display: inline-block;
-  margin-bottom: 12px;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--gradient);
-}
-
-.info-card h3 {
-  margin: 0 0 8px;
-  font-size: 1.08rem;
-  letter-spacing: -0.02em;
-}
-
-.info-card p {
-  margin: 0;
-  font-size: 0.94rem;
-  color: var(--text-muted);
-}
-
-/* About / story */
-
-.story {
-  margin: 0 0 28px;
-  font-size: 1.08rem;
-  line-height: 1.7;
-  max-width: 68ch;
-}
-
-.story a {
-  font-weight: 600;
+.doc-main a,
+.lead a,
+.fig-cap a {
   text-decoration: underline;
   text-decoration-color: var(--border-strong);
   text-underline-offset: 3px;
 }
 
-.story a:hover {
+.doc-main a:hover {
   text-decoration-color: var(--gradient);
 }
 
-.pillar {
-  display: flex;
-  flex-direction: column;
-  transition: border-color 0.15s ease, transform 0.15s ease;
+.doc-main a.btn {
+  text-decoration: none;
 }
 
-.pillar:hover {
-  border-color: var(--border-strong);
-  transform: translateY(-2px);
-}
-
-.card-link {
-  margin-top: auto;
-  padding-top: 16px;
+code {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.86em;
+}
+
+.section {
+  padding: 64px 0;
+  scroll-margin-top: 40px;
+}
+
+.doc + .doc {
+  border-top: 1px solid var(--border);
+}
+
+/* Section: number in the gutter, one reading column, an optional margin note */
+.doc-grid {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 40rem) minmax(0, 1fr);
+  column-gap: 40px;
+  align-items: start;
+}
+
+.sec-n {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
   font-weight: 600;
+  color: var(--gradient);
+}
+
+.doc-grid > .sec-n {
+  padding-top: 0.75rem;
+}
+
+.doc-main {
+  min-width: 0;
+}
+
+.doc-main > p {
   color: var(--text);
 }
 
-/* Notes + Open experiments */
+.doc-aside {
+  padding-top: 0.95rem;
+  font-size: 0.98rem;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--text-muted);
+  border-left: 1px solid var(--border);
+  padding-left: 16px;
+  max-width: 22rem;
+}
 
-.split-grid {
+/* Definition list: term in mono, definition in serif */
+.defs {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+  gap: 10px 20px;
+  margin: 18px 0 22px;
+}
+
+.defs dt {
+  padding-top: 0.32rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-stretch: 75%;
+  color: var(--text);
+}
+
+.defs dt span {
+  margin-left: 6px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.defs dd {
+  margin: 0;
+}
+
+.defs--compact {
+  gap: 6px 20px;
+  margin: 16px 0 20px;
+}
+
+.defs--compact dd {
+  font-size: 0.98rem;
+}
+
+/* One session in the series */
+.session {
+  margin: 22px 0 18px;
+  padding: 24px 26px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.session-meta-line {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-stretch: 75%;
+  color: var(--gradient);
+}
+
+.session h3 {
+  margin: 0 0 10px;
+  font-size: 1.75rem;
+}
+
+.abstract {
+  color: var(--text-muted);
+}
+
+.next-line {
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.next-label {
+  margin-right: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-stretch: 75%;
+  color: var(--text);
+}
+
+/* Actions: what each link does, in one line */
+.links {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.links li {
+  display: grid;
+  grid-template-columns: 15.5rem minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.links a {
+  font-weight: 500;
+  text-decoration: none !important;
+}
+
+.links a::after {
+  content: " →";
+  color: var(--gradient);
+}
+
+.links a:hover {
+  color: var(--gradient);
+}
+
+.links span {
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Figures: computed from real models, vector, numbered, captioned
+   ========================================================================== */
+
+.fig {
+  margin: 0;
+}
+
+.fig-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 28px;
+  margin: 22px 0 26px;
+  align-items: end;
+}
+
+.doc-main .fig-row {
+  width: calc(100% + 14rem);
+}
+
+.fig-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fig-cap {
+  margin: 10px 0 0;
+  font-size: 0.95rem;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.fig-n {
+  margin-right: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 75%;
+  color: var(--text);
+}
+
+.fig-frame {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.fig-contour {
+  fill: none;
+  stroke: var(--forward);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+}
+
+.fig-path,
+.fig-boundary {
+  fill: none;
+  stroke: var(--gradient);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fig-start {
+  fill: var(--surface);
+  stroke: var(--gradient);
+  stroke-width: 2;
+}
+
+.fig-end {
+  fill: var(--gradient);
+}
+
+.fig-dot {
+  fill: var(--forward);
+  fill-opacity: 0.75;
+}
+
+.fig-ring {
+  fill: var(--bg);
+  stroke: var(--forward);
+  stroke-opacity: 0.75;
+  stroke-width: 1;
+}
+
+.fig-label,
+.fig-axis {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-stretch: 75%;
+  fill: var(--text-muted);
+}
+
+.fig-label {
+  fill: var(--text);
+}
+
+/* Hero: the diagram as Figure 1, without a card */
+.graph-card {
+  margin: 0;
+}
+
+.graph-card .fig-cap {
+  max-width: 34rem;
+}
+
+.hero-meta {
+  margin: 18px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.eyebrow {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+/* Classic accent: one italic word, once per page (the hero) */
+/* One italic accent word per heading, in the gradient colour */
+.classic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  color: var(--gradient);
+  font-stretch: 100%;
+}
+
+@supports not (font-size-adjust: 0.5) {
+  .classic { font-size: 1.3em; }
+}
+
+/* Drop cap for long-form notes */
+.dropcap::first-letter {
+  float: left;
+  margin: 0.06em 0.08em 0 0;
+  font-family: var(--font-serif);
+  font-size: 3.6em;
+  line-height: 0.78;
+  color: var(--gradient);
+}
+
+/* Contents list with dotted leaders (design page anatomy) */
+.contents {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 760px;
+}
+
+.contents li {
+  display: grid;
+  grid-template-columns: 7.6rem auto minmax(24px, 1fr) auto;
+  align-items: baseline;
+  gap: 12px;
+  padding: 9px 0;
+}
+
+.contents .c-dots {
+  border-bottom: 1px dotted var(--border-strong);
+  transform: translateY(-0.3em);
+}
+
+.contents .c-num {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--gradient);
+  font-stretch: 100%;
+}
+
+.contents .c-name {
+  font-weight: 600;
+}
+
+.contents .c-what {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+/* Colophon: how the site is made, with the logo as printer's mark */
+.colophon {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  max-width: 640px;
+}
+
+.colophon .brand-mark {
+  width: 56px;
+  height: 50px;
+}
+
+.colophon p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  font-stretch: 100%;
+}
+
+.colophon p em {
+  color: var(--text);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.site-footer {
+  margin-top: 36px;
+  padding: 28px 0 40px;
+  border-top: 1px solid var(--border);
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.footer-brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.footer-brand .brand-name {
+  color: var(--text);
+  font-size: 0.94rem;
+}
+
+.footer-status {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.footer-links {
+  white-space: nowrap;
+  display: flex;
   gap: 18px;
 }
 
-.panel {
-  display: flex;
-  flex-direction: column;
-  padding: 28px;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  scroll-margin-top: 84px;
-}
-
-.panel h2 {
-  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
-}
-
-.panel-desc {
-  margin: 10px 0 20px;
-  font-size: 0.94rem;
-  color: var(--text-muted);
+.footer-links a:hover {
+  color: var(--text);
 }
 
 .entry-list {
@@ -850,696 +1063,17 @@ h2 {
   color: var(--text-muted);
 }
 
-.panel-btn {
-  align-self: flex-start;
-  margin-top: 20px;
-}
-
-/* CTA Box */
-
-.cta-box {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 28px;
-  padding: 32px;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background: var(--surface);
-}
-
-.cta-box p:last-child {
-  margin: 10px 0 0;
-  color: var(--text-muted);
-  max-width: 56ch;
-}
-
-.cta-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  flex-shrink: 0;
-}
-
-/* ==========================================================================
-   Footer
-   ========================================================================== */
-
-.site-footer {
-  margin-top: 36px;
-  padding: 28px 0 40px;
-  border-top: 1px solid var(--border);
-  font-size: 0.88rem;
-  color: var(--text-muted);
-}
-
-.footer-inner {
+.session-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-}
-
-.footer-brand {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.footer-brand .brand-name {
-  color: var(--text);
-  font-size: 0.94rem;
-}
-
-.footer-status {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-}
-
-.footer-links {
-  display: flex;
-  gap: 18px;
-}
-
-.footer-links a:hover {
-  color: var(--text);
-}
-
-/* ==========================================================================
-   Classic voice: Renaissance type inside a modern page (see DESIGN.md)
-   ========================================================================== */
-
-/* One italic accent word per heading, in the gradient colour */
-.classic {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.005em;
-  color: var(--gradient);
-  font-stretch: 100%;
-}
-
-@supports not (font-size-adjust: 0.5) {
-  .classic { font-size: 1.3em; }
-}
-
-/* Roman numerals for sections and pillars */
-.numeral {
-  font-family: var(--font-serif);
-  font-weight: 600;
-  font-size: 0.86em; /* Garamond caps land on the mono label's cap height */
-  letter-spacing: 0.02em;
-  text-transform: none;
-  color: var(--gradient);
-  font-stretch: 100%;
-}
-
-.section-tag .numeral {
-  margin-right: 0.35em;
-}
-
-.card-num.numeral {
-  font-size: 1.35rem;
-  line-height: 1;
-}
-
-/* Printer's fleuron as a section divider */
-.fleuron {
-  margin: 8px auto 0;
-  text-align: center;
-  font-family: var(--font-serif);
-  font-size: 1.3rem;
-  line-height: 1;
-  color: var(--gradient);
-}
-
-/* Drop cap for long-form notes */
-.dropcap::first-letter {
-  float: left;
-  margin: 0.06em 0.08em 0 0;
-  font-family: var(--font-serif);
-  font-size: 3.6em;
-  line-height: 0.78;
-  color: var(--gradient);
-}
-
-/* ==========================================================================
-   Structure: the page as a book, each chapter a diptych (see DESIGN.md)
-   Then (Garamond, charcoal plates) and now (Inter, mono, --gradient) meet at a hinge.
-   ========================================================================== */
-
-/* Contents: the book's anatomy, with dotted leaders like a printed table of contents */
-.contents {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  max-width: 760px;
-}
-
-.contents li {
-  display: grid;
-  grid-template-columns: 7.6rem auto minmax(24px, 1fr) auto;
-  align-items: baseline;
-  gap: 12px;
-  padding: 9px 0;
-}
-
-.contents .c-dots {
-  border-bottom: 1px dotted var(--border-strong);
-  transform: translateY(-0.3em);
-}
-
-.contents .c-num {
-  font-family: var(--font-serif);
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--gradient);
-  font-stretch: 100%;
-}
-
-.contents .c-name {
-  font-weight: 600;
-}
-
-.contents .c-what {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  color: var(--text-muted);
-  text-align: right;
-}
-
-/* A plate that fills its box (crops the mask from the centre) */
-.plate--fill .plate-ink,
-.plate--fill .plate-accent {
-  -webkit-mask-size: cover;
-  mask-size: cover;
-  -webkit-mask-position: var(--focus, 50%) 50%;
-  mask-position: var(--focus, 50%) 50%;
-}
-
-/* Colophon: how the book was made, with the printer's mark */
-.colophon {
-  display: grid;
-  grid-template-columns: 56px minmax(0, 1fr);
-  gap: 18px;
-  align-items: start;
-  max-width: 640px;
-}
-
-.colophon .brand-mark {
-  width: 56px;
-  height: 50px;
-}
-
-.colophon p {
-  margin: 0;
-  font-family: var(--font-serif);
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: var(--text-muted);
-  font-stretch: 100%;
-}
-
-.colophon p em {
-  color: var(--text);
-}
-
-@media (max-width: 860px) {
-  .contents li {
-    grid-template-columns: 4rem 1fr;
-  }
-
-  .contents .c-what {
-    grid-column: 2;
-    text-align: left;
-  }
-
-  .contents .c-dots {
-    display: none;
-  }
-}
-
-/* ==========================================================================
-   Homepage pieces built around what a visitor needs to do
-   ========================================================================== */
-
-.hero-meta {
-  margin: 18px 0 0;
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: var(--text-muted);
-}
-
-.card-meta {
-  margin: -2px 0 10px !important;
-  font-family: var(--font-mono);
-  font-size: 0.74rem !important;
-  color: var(--gradient) !important;
-}
-
-.how-who {
-  margin: 26px 0 0;
-  max-width: 70ch;
-  color: var(--text-muted);
-}
-
-.how-who a {
-  color: var(--text);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: var(--border-strong);
-  text-underline-offset: 3px;
-}
-
-/* Section text beside a plate */
-.with-plate {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: 56px;
-  align-items: start;
-}
-
-.with-plate .section-sub {
-  margin-bottom: 18px;
-}
-
-/* Square plates sit at a modest size beside text */
-.plate--square {
-  width: 100%;
-  max-width: 340px;
-  justify-self: end;
-}
-
-.how-cards,
-.with-plate + .join-grid {
-  margin-top: 40px;
-}
-
-.with-plate .how-who {
-  margin-top: 0;
-}
-
-/* The four questions every note answers */
-.note-format {
-  list-style: none;
-  margin: 0 0 20px;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.note-format li {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 10px 12px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-}
-
-.note-format b {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--gradient);
-}
-
-.note-format span {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-}
-
-/* Numbered steps to contribute */
-.steps {
-  margin: 0 0 20px;
-  padding: 0;
-  list-style: none;
-  counter-reset: step;
-}
-
-.steps li {
-  position: relative;
-  padding: 8px 0 8px 34px;
-  border-bottom: 1px solid var(--border);
-  color: var(--text-muted);
-  counter-increment: step;
-}
-
-.steps li::before {
-  content: counter(step);
-  position: absolute;
-  left: 0;
-  top: 7px;
-  font-family: var(--font-serif);
-  font-weight: 600;
-  font-size: 1.1rem;
-  color: var(--gradient);
-}
-
-.steps b {
-  color: var(--text);
-  font-weight: 600;
-}
-
-.session-more {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 14px;
-}
-
-.session-more .next-up {
-  margin-top: 0;
-}
-
-/* Chapters: a hairline between consecutive sections, room above the session card */
-.chapter + .chapter {
-  border-top: 1px solid var(--border);
-}
-
-.chapter .session-card {
-  margin-top: 36px;
-}
-
-.contents a {
-  display: contents;
-}
-
-.contents a:hover .c-name {
-  color: var(--gradient);
-}
-
-/* Four ways in */
-.join-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
 }
 
-.join-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 22px;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  transition: border-color 0.15s ease, transform 0.15s ease;
-}
-
-.join-card:hover {
-  border-color: var(--gradient);
-  transform: translateY(-2px);
-}
-
-.join-card h3 {
-  margin: 0;
-  font-size: 1.05rem;
-  letter-spacing: -0.02em;
-}
-
-.join-card p {
-  margin: 0;
-  font-size: 0.92rem;
-  color: var(--text-muted);
-}
-
-@media (max-width: 860px) {
-  .plate--square {
-    justify-self: start;
-  }
-
-  .with-plate,
-  .session-more {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-
-  .join-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 640px) {
-  .join-grid,
-  .note-format {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* ==========================================================================
-   Plates: rasterized archival images (see DESIGN.md, "Plates")
-   Each plate is one or two 1-bit masks from assets/plates/, coloured by roles:
-   ink = --forward, accent = --gradient. They follow the palette and dark mode.
-   ========================================================================== */
-
-.plate {
-  margin: 0;
-}
-
-.plate-art {
-  position: relative;
-  width: 100%;
-  aspect-ratio: var(--ar, 2 / 1);
-}
-
-.plate-ink,
-.plate-accent {
-  position: absolute;
-  inset: 0;
-  -webkit-mask: var(--m) 0 0 / 100% 100% no-repeat;
-  mask: var(--m) 0 0 / 100% 100% no-repeat;
-  image-rendering: pixelated;
-}
-
-.plate-ink { background: var(--forward); }
-.plate-accent { background: var(--gradient); }
-
-.plate-cap {
-  margin-top: 10px;
+.session-note {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.5;
+  font-size: 0.82rem;
   color: var(--text-muted);
-}
-
-.plate-cap b {
-  color: var(--text);
-  font-weight: 600;
-}
-
-.plate-cap a {
-  text-decoration: underline;
-  text-decoration-color: var(--border-strong);
-  text-underline-offset: 2px;
-}
-
-/* One plain line on why this image is here */
-.plate-why {
-  margin: 6px 0 0;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 0.95rem;
-  line-height: 1.45;
-  color: var(--text);
-  font-stretch: 100%;
-}
-
-.plate-cap a:hover {
-  color: var(--text);
-  text-decoration-color: var(--gradient);
-}
-
-/* A pasted print: its own paper, a slight turn, a soft shadow. One per page at most. */
-.plate--print {
-  padding: 10px 10px 12px;
-  background: var(--surface);
-  border-radius: 2px;
-  box-shadow: 0 1px 0 var(--border), 0 14px 30px rgba(0, 0, 0, 0.12);
-  transform: rotate(-1deg);
-}
-
-/* Explainer annotations: marks in --gradient over a one-ink plate. Every mark must be true. */
-.plate-ann {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  pointer-events: none;
-}
-
-.plate-ann path {
-  fill: none;
-  stroke: var(--gradient);
-  stroke-width: 2.75px;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-}
-
-.plate-ann polygon {
-  fill: var(--gradient);
-}
-
-.ann-label {
-  position: absolute;
-  padding: 2px 6px;
-  background: var(--surface);
-  font-family: var(--font-mono);
-  font-size: clamp(0.64rem, 1.1vw, 0.86rem);
-  font-weight: 700;
-  line-height: 1.25;
-  color: var(--text);
-  white-space: nowrap;
-}
-
-.ann-label em {
-  display: block;
-  font-style: normal;
-  color: var(--gradient);
-}
-
-/* Highlighter mark for one key phrase in a heading */
-.hl {
-  padding: 0 2px;
-  background: linear-gradient(
-    transparent 58%,
-    color-mix(in srgb, var(--gradient) 26%, transparent) 58%,
-    color-mix(in srgb, var(--gradient) 26%, transparent) 92%,
-    transparent 92%
-  );
-}
-
-/* About: story beside the annotated plate */
-.about-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 44px;
-  align-items: center;
-  margin-bottom: 36px;
-}
-
-.about-grid .story {
-  margin: 0;
-}
-
-.about-grid .story + .story {
-  margin-top: 16px;
-}
-
-.band-plate {
-  margin-bottom: 20px;
-}
-
-.panel .plate {
-  margin-bottom: 18px;
-}
-
-/* ==========================================================================
-   Editorial pass: restraint. Rules instead of boxes, a figure without a card,
-   no background texture. If an element adds no meaning or beauty, it goes.
-   ========================================================================== */
-
-.bg-grid { display: none; }
-
-.eyebrow {
-  padding: 0;
-  border: 0;
-  background: transparent;
-}
-
-.graph-card {
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-.session-card {
-  box-shadow: none;
-}
-
-.session-card h3 {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  font-size: 1.9rem;
-  letter-spacing: -0.01em;
-  font-stretch: 100%;
-}
-
-.how-cards .info-card,
-.join-card {
-  padding: 18px 0 0;
-  border: 0;
-  border-top: 1px solid var(--border-strong);
-  border-radius: 0;
-  background: transparent;
-}
-
-.how-cards .info-card:hover,
-.join-card:hover {
-  transform: none;
-  border-top-color: var(--gradient);
-}
-
-.how-cards {
-  gap: 36px;
-}
-
-.join-grid {
-  gap: 28px;
-}
-
-.note-format li {
-  padding: 10px 0 0;
-  border: 0;
-  border-top: 1px solid var(--border);
-  border-radius: 0;
-  background: transparent;
-}
-
-.session-more .next-up {
-  padding: 14px 0 0;
-  border: 0;
-  border-top: 1px solid var(--border);
-  border-radius: 0;
-}
-
-/* Caption: the reason first, in the classic voice; then one short credit line */
-.plate-why {
-  margin: 12px 0 0;
-  font-size: 1rem;
-}
-
-.plate-why + .plate-cap {
-  margin-top: 6px;
-}
-
-/* A full-width band of specimens */
-.band {
-  padding: 8px 0 0;
-}
-
-.band .plate-why {
-  max-width: 62ch;
-}
-
-/* ==========================================================================
-   Palette details
-   ========================================================================== */
-
-/* Notebook: graph-paper lines instead of dots */
-:root[data-palette="notebook"] .bg-grid {
-  background-image:
-    linear-gradient(var(--grid-dot) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-dot) 1px, transparent 1px);
 }
 
 /* Local-only palette switcher (built by theme.js on localhost) */
@@ -1598,9 +1132,16 @@ h2 {
   box-shadow: 0 0 0 1.5px var(--loss);
 }
 
+
 /* ==========================================================================
    Responsive
    ========================================================================== */
+
+@media (max-width: 1100px) {
+  .doc-main .fig-row {
+    width: 100%;
+  }
+}
 
 @media (max-width: 860px) {
   .hero {
@@ -1609,22 +1150,36 @@ h2 {
 
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 32px;
   }
 
-  .cards-grid,
-  .split-grid,
-  .about-grid {
+  .doc-grid {
     grid-template-columns: 1fr;
   }
 
-  .about-grid {
-    gap: 28px;
+  .doc-grid > .sec-n {
+    padding-top: 0;
   }
 
-  .cta-box {
-    flex-direction: column;
-    align-items: flex-start;
+  .doc-aside {
+    margin-top: 4px;
+  }
+
+  .fig-row {
+    grid-template-columns: 1fr;
+  }
+
+  .contents li {
+    grid-template-columns: 4rem 1fr;
+  }
+
+  .contents .c-what {
+    grid-column: 2;
+    text-align: left;
+  }
+
+  .contents .c-dots {
+    display: none;
   }
 }
 
@@ -1633,22 +1188,17 @@ h2 {
     display: none;
   }
 
-  .session-card,
-  .cta-box,
-  .panel {
-    padding: 22px;
-  }
-
-  .entry {
+  .defs,
+  .links li {
     grid-template-columns: 1fr;
-    gap: 2px;
+    gap: 2px 0;
   }
 
-  .next-up a {
-    margin-left: 0;
+  .defs dd {
+    margin-bottom: 8px;
   }
 
-  .session-meta {
-    grid-template-columns: 1fr;
+  .session {
+    padding: 20px;
   }
 }
