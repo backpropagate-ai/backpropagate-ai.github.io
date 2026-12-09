@@ -1,6 +1,7 @@
 # backpropagate.ai design system (v0, draft)
 
-Status: **palette: Tomato** (chosen by Prabakaran, 2026-12-09; Surya to confirm in PR #1).
+Status: **draft, open to critique and improvement.** Palette: Tomato (chosen by Prabakaran,
+2026-12-09; Surya to confirm in PR #1). Comment on PR #1 or open an issue.
 The other options stay in `palettes.css` for review and get deleted before merge.
 Live reference: [`design-system.html`](design-system.html).
 
