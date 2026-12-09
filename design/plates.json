@@ -22,7 +22,8 @@
       12
     ],
     "aspect": "2:1",
-    "treatment": "mono"
+    "treatment": "mono",
+    "year": "1873"
   },
   {
     "id": "field-lines-1873-riso",
@@ -47,7 +48,8 @@
       12
     ],
     "aspect": "2:1",
-    "treatment": "riso"
+    "treatment": "riso",
+    "year": "1873"
   },
   {
     "id": "loss-landscape-contour",
@@ -58,7 +60,8 @@
     "idea": "Seven runs of x ← x − η∇L, each ending in one of the four minima. Computed, not drawn.",
     "source": null,
     "aspect": "2:1",
-    "treatment": "generated-contour"
+    "treatment": "generated-contour",
+    "year": "2026"
   },
   {
     "id": "loss-landscape-hachure",
@@ -69,7 +72,8 @@
     "idea": "A relief map drawn with the gradient itself.",
     "source": null,
     "aspect": "2:1",
-    "treatment": "generated-hachure"
+    "treatment": "generated-hachure",
+    "year": "2026"
   },
   {
     "id": "flammarion-1888",
@@ -94,7 +98,8 @@
       30
     ],
     "aspect": "5:1",
-    "treatment": "mono"
+    "treatment": "mono",
+    "year": "1888"
   },
   {
     "id": "durer-rhinoceros-1515",
@@ -119,7 +124,8 @@
       12
     ],
     "aspect": "2:1",
-    "treatment": "mono"
+    "treatment": "mono",
+    "year": "1515"
   },
   {
     "id": "rosenblatt-perceptron-1958",
@@ -136,7 +142,8 @@
       0.97
     ],
     "aspect": "2:1",
-    "treatment": "duotone"
+    "treatment": "duotone",
+    "year": "1958"
   },
   {
     "id": "hokusai-great-wave",
@@ -157,7 +164,8 @@
       6
     ],
     "aspect": "2:1",
-    "treatment": "riso"
+    "treatment": "riso",
+    "year": "c. 1831"
   },
   {
     "id": "muybridge-horse-1878",
@@ -178,7 +186,8 @@
       6
     ],
     "aspect": "2:1",
-    "treatment": "riso"
+    "treatment": "riso",
+    "year": "1878"
   },
   {
     "id": "kandinsky-several-circles-1926",
@@ -197,7 +206,8 @@
       6
     ],
     "aspect": "2:1",
-    "treatment": "riso"
+    "treatment": "riso",
+    "year": "1926"
   },
   {
     "id": "knobby-adaline-1963",
@@ -218,7 +228,8 @@
       10
     ],
     "aspect": "2:1",
-    "treatment": "mono"
+    "treatment": "mono",
+    "year": "1963"
   },
   {
     "id": "haeckel-stephoidea-1904",
@@ -237,7 +248,8 @@
       6
     ],
     "aspect": "2:1",
-    "treatment": "mono"
+    "treatment": "mono",
+    "year": "1904"
   },
   {
     "id": "lena-delta-2000",
@@ -259,7 +271,8 @@
       18
     ],
     "aspect": "2:1",
-    "treatment": "mono"
+    "treatment": "mono",
+    "year": "2000"
   },
   {
     "id": "leibniz-nova-methodus-1684",
@@ -280,6 +293,119 @@
       18
     ],
     "aspect": "3:1",
-    "treatment": "mono"
+    "treatment": "mono",
+    "year": "1684"
+  },
+  {
+    "id": "durer-lute-1525",
+    "title": "Man Drawing a Lute",
+    "credit": "Albrecht Dürer, woodcut, 1525 · Rijksmuseum",
+    "commons": "File:Tekenaar tekent een luit, RP-P-OB-1491.jpg",
+    "license": "CC0",
+    "idea": "Two people work one apparatus: a string carries each point of the lute through a frame onto the page. Projection by hand, four centuries before ray tracing.",
+    "source": "durer-lute-1525.jpg",
+    "crop": [
+      0,
+      0.02,
+      1,
+      0.98
+    ],
+    "centering": [
+      0.5,
+      0.5
+    ],
+    "cutoff": [
+      1,
+      10
+    ],
+    "aspect": "2:1",
+    "treatment": "mono",
+    "year": "1525"
+  },
+  {
+    "id": "vitruvian-man-1490",
+    "title": "Vitruvian Man",
+    "credit": "Leonardo da Vinci, c. 1490 · Gallerie dell'Accademia",
+    "commons": "File:Vitruvian.jpg",
+    "license": "Public domain",
+    "idea": "Proportion as a measurable structure.",
+    "source": "vitruvian-man-1490.jpg",
+    "centering": [
+      0.5,
+      0.3
+    ],
+    "cutoff": [
+      1,
+      14
+    ],
+    "aspect": "2:1",
+    "treatment": "mono",
+    "year": "c. 1490"
+  },
+  {
+    "id": "hypnerotomachia-1499",
+    "title": "Hypnerotomachia Poliphili",
+    "credit": "Aldus Manutius, Venice, 1499 · Metropolitan Museum of Art",
+    "commons": "File:Hypnerotomachia Poliphili MET DP102574.jpg",
+    "license": "CC0",
+    "idea": "The Aldine press: the printed book that made knowledge cheap to copy and share.",
+    "source": "hypnerotomachia-1499.jpg",
+    "crop": [
+      0.12,
+      0.18,
+      0.82,
+      0.62
+    ],
+    "centering": [
+      0.5,
+      0.5
+    ],
+    "cutoff": [
+      1,
+      14
+    ],
+    "aspect": "2:1",
+    "treatment": "mono",
+    "year": "1499"
+  },
+  {
+    "id": "leonardo-codex-atlanticus",
+    "title": "Codex Atlanticus, folio 307v",
+    "credit": "Leonardo da Vinci, c. 1478–1519 · Biblioteca Ambrosiana",
+    "commons": "File:Leonardo da Vinci – Codex Atlanticus folio 307v.jpg",
+    "license": "Public domain",
+    "idea": "A notebook page of geometry worked out by hand.",
+    "source": "leonardo-codex-atlanticus.jpg",
+    "centering": [
+      0.5,
+      0.45
+    ],
+    "cutoff": [
+      1,
+      12
+    ],
+    "aspect": "2:1",
+    "treatment": "mono",
+    "year": "c. 1500"
+  },
+  {
+    "id": "besler-sunflower-1613",
+    "title": "Large Sunflower (Flos Solis Maior)",
+    "credit": "Basilius Besler, Hortus Eystettensis, 1613 (1713 edition)",
+    "commons": "File:Unidentified artist - Large Sunflower (Flos Solis Maior), plate 1 from part 5, B. Besler, \"Hortus Eystettensis\", 1713 edit... - Google Art Project.jpg",
+    "license": "Public domain",
+    "idea": "Abundance with structure: the seed head grows in Fibonacci spirals.",
+    "source": "besler-sunflower-1613.jpg",
+    "centering": [
+      0.5,
+      0.35
+    ],
+    "cutoff": [
+      1,
+      8
+    ],
+    "aspect": "2:1",
+    "treatment": "mono",
+    "year": "1613"
   }
 ]

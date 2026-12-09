@@ -28,6 +28,8 @@
   /* Typography */
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "Martian Mono", "SF Mono", ui-monospace, Menlo, Monaco, Consolas, monospace;
+  /* The classic voice: a 16th-century Garamond revival, for accents only */
+  --font-serif: "EB Garamond", Garamond, "Iowan Old Style", "Times New Roman", serif;
 
   /* Layout */
   --radius: 6px;
@@ -914,6 +916,279 @@ h2 {
 
 .footer-links a:hover {
   color: var(--text);
+}
+
+/* ==========================================================================
+   Classic voice: Renaissance type inside a modern page (see DESIGN.md)
+   ========================================================================== */
+
+/* One italic accent word per heading, in the gradient colour */
+.classic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.12em;
+  letter-spacing: -0.01em;
+  color: var(--gradient);
+  font-stretch: 100%;
+}
+
+/* Roman numerals for sections and pillars */
+.numeral {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.18em;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: var(--gradient);
+  font-stretch: 100%;
+}
+
+.section-tag .numeral {
+  margin-right: 0.35em;
+}
+
+.card-num.numeral {
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+/* Printer's fleuron as a section divider */
+.fleuron {
+  margin: 8px auto 0;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--gradient);
+}
+
+/* Drop cap for long-form notes */
+.dropcap::first-letter {
+  float: left;
+  margin: 0.06em 0.08em 0 0;
+  font-family: var(--font-serif);
+  font-size: 3.6em;
+  line-height: 0.78;
+  color: var(--gradient);
+}
+
+/* ==========================================================================
+   Structure: the page as a book, each chapter a diptych (see DESIGN.md)
+   Then (Garamond, charcoal plates) and now (Inter, mono, --gradient) meet at a hinge.
+   ========================================================================== */
+
+/* Contents: the book's anatomy, with dotted leaders like a printed table of contents */
+.contents {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: 760px;
+}
+
+.contents li {
+  display: grid;
+  grid-template-columns: 5.5rem auto minmax(24px, 1fr) auto;
+  align-items: baseline;
+  gap: 12px;
+  padding: 9px 0;
+}
+
+.contents .c-dots {
+  border-bottom: 1px dotted var(--border-strong);
+  transform: translateY(-0.3em);
+}
+
+.contents .c-num {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--gradient);
+  font-stretch: 100%;
+}
+
+.contents .c-name {
+  font-weight: 600;
+}
+
+.contents .c-what {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+/* Diptych: then | hinge | now */
+.diptych {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr);
+  align-items: stretch;
+}
+
+.diptych-then,
+.diptych-now {
+  align-self: center;
+}
+
+.diptych-label {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  font-stretch: 100%;
+}
+
+.hinge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.hinge::before,
+.hinge::after {
+  content: "";
+  flex: 1;
+  width: 1px;
+  background: var(--border-strong);
+}
+
+.hinge-year {
+  font-family: var(--font-serif);
+  font-variant-numeric: oldstyle-nums;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  font-stretch: 100%;
+}
+
+.hinge-idea {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--gradient);
+  font-stretch: 100%;
+}
+
+/* Cabinet of curiosities: abundance, in date order */
+.cabinet {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 22px 16px;
+}
+
+.cab-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cab-item .plate-art {
+  transition: transform 0.15s ease;
+}
+
+.cab-item:hover .plate-art {
+  transform: translateY(-2px);
+}
+
+.cab-year {
+  font-family: var(--font-serif);
+  font-variant-numeric: oldstyle-nums;
+  font-size: 1.05rem;
+  line-height: 1;
+  color: var(--text);
+  font-stretch: 100%;
+}
+
+.cab-item.is-now .cab-year {
+  color: var(--gradient);
+}
+
+.cab-title {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+
+/* A plate that fills its box (crops the mask from the centre) */
+.plate--fill .plate-ink,
+.plate--fill .plate-accent {
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+/* Colophon: how the book was made, with the printer's mark */
+.colophon {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  max-width: 640px;
+}
+
+.colophon .brand-mark {
+  width: 56px;
+  height: 50px;
+}
+
+.colophon p {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  font-stretch: 100%;
+}
+
+.colophon p em {
+  color: var(--text);
+}
+
+@media (max-width: 860px) {
+  .diptych {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .hinge {
+    flex-direction: row;
+  }
+
+  .hinge::before,
+  .hinge::after {
+    width: auto;
+    height: 1px;
+  }
+
+  .hinge-idea {
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+
+  .cabinet {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .contents li {
+    grid-template-columns: 4rem 1fr;
+  }
+
+  .contents .c-what {
+    grid-column: 2;
+    text-align: left;
+  }
+
+  .contents .c-dots {
+    display: none;
+  }
 }
 
 /* ==========================================================================

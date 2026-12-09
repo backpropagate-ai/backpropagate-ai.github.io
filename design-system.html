@@ -13,7 +13,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Martian+Mono:wdth,wght@75..112.5,100..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Martian+Mono:wdth,wght@75..112.5,100..800&family=EB+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="palettes.css">
@@ -197,6 +197,7 @@
         <span class="brand-name">backpropagate<span class="brand-tld">.ai</span></span>
       </a>
       <nav class="nav" aria-label="Design system">
+        <a href="#structure">Structure</a>
         <a href="#palettes">Palettes</a>
         <a href="#tokens">Tokens</a>
         <a href="#type">Type</a>
@@ -224,11 +225,187 @@
       </div>
     </section>
 
-    <!-- 01 Palettes -->
+    <!-- 01 Structure -->
+    <section id="structure" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-tag">01 · Structure</p>
+          <h2>The page is a book; every chapter is a <em class="classic">diptych.</em></h2>
+          <p class="ds-sub">
+            One structure at the intersection of the classic and the modern. The book gives the order.
+            The diptych is the unit: a <i>then</i> panel (an archival plate, Garamond, charcoal) and a
+            <i>now</i> panel (our work, Inter and mono, the gradient colour), joined by a hinge that names
+            the idea they share. Every other part of the system has one job inside it.
+          </p>
+        </div>
+
+        <h3 class="ds-h3">Anatomy</h3>
+        <ol class="contents">
+          <li><span class="c-num">Frontispiece</span><span class="c-name">Hero</span><span class="c-dots"></span><span class="c-what">title + the annotated backprop plate</span></li>
+          <li><span class="c-num">Preface</span><span class="c-name">About</span><span class="c-dots"></span><span class="c-what">who we are; why the backward pass</span></li>
+          <li><span class="c-num">I</span><span class="c-name">Sessions</span><span class="c-dots"></span><span class="c-what">Dürer's lute, 1525 ↔ Session #01</span></li>
+          <li><span class="c-num">II</span><span class="c-name">Notes</span><span class="c-dots"></span><span class="c-what">Dürer's rhinoceros, 1515 ↔ our notes</span></li>
+          <li><span class="c-num">III</span><span class="c-name">Open experiments</span><span class="c-dots"></span><span class="c-what">Muybridge, 1878 ↔ our experiments</span></li>
+          <li><span class="c-num">Cabinet</span><span class="c-name">Every plate</span><span class="c-dots"></span><span class="c-what">abundance, in date order, 1490 → 2026</span></li>
+          <li><span class="c-num">Letters</span><span class="c-name">Correspondence</span><span class="c-dots"></span><span class="c-what">get involved: write to us</span></li>
+          <li><span class="c-num">Colophon</span><span class="c-name">Footer</span><span class="c-dots"></span><span class="c-what">how the site is made</span></li>
+        </ol>
+
+        <h3 class="ds-h3">The diptych (II · Notes, live)</h3>
+        <div class="diptych">
+          <figure class="plate diptych-then">
+            <span class="diptych-label">Then</span>
+            <div class="plate-art" style="--ar: 2 / 1" role="img" aria-label="The Rhinoceros"><span class="plate-ink" style="--m: url(assets/plates/durer-rhinoceros-1515-ink.png)"></span></div>
+            <figcaption class="plate-cap"><b>The Rhinoceros</b> · Albrecht Dürer, woodcut, 1515 · National Gallery of Art · <a href="https://commons.wikimedia.org/wiki/File:The_Rhinoceros_(NGA_1964.8.697)_enhanced.png" target="_blank" rel="noopener noreferrer">Public domain, Wikimedia Commons</a></figcaption>
+          </figure>
+          <div class="hinge" aria-hidden="true">
+            <span class="hinge-year">1515</span>
+            <span class="hinge-idea">a model built from shared notes</span>
+            <span class="hinge-year">2026</span>
+          </div>
+          <div class="diptych-now">
+            <span class="diptych-label">Now</span>
+            <p class="section-tag"><span class="numeral">II</span> Notes &amp; blog</p>
+            <h2>What we learned, <em class="classic">written down</em></h2>
+            <p class="panel-desc">Dürer never saw a rhinoceros; he drew one from a letter and a sketch. Our notes do the same job: what we tried, what happened, and what we would test next, written so someone else can build on it.</p>
+            <ul class="entry-list">
+              <li class="entry is-placeholder"><span class="entry-kind">Note</span><span class="entry-title">Session #01 recap: Formal Verification</span><span class="entry-status">After the session</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="ds-h3">The cabinet: every plate, in date order</h3>
+        <p class="ds-sub" style="margin-bottom:20px">Abundance with order: a Renaissance cabinet of curiosities, from Leonardo to a loss landscape we computed this year.</p>
+        <div class="cabinet">
+          <a class="cab-item" href="https://commons.wikimedia.org/wiki/File:Vitruvian.jpg" target="_blank" rel="noopener noreferrer" title="Vitruvian Man, Leonardo da Vinci, c. 1490 · Gallerie dell&#x27;Accademia">
+            <div class="plate-art plate--fill" style="--ar: 1 / 1"><span class="plate-ink" style="--m: url(assets/plates/vitruvian-man-1490-ink.png)"></span></div>
+            <span class="cab-year">c. 1490</span>
+            <span class="cab-title">Vitruvian Man</span>
+          </a>
+          <a class="cab-item" href="https://commons.wikimedia.org/wiki/File:Hypnerotomachia_Poliphili_MET_DP102574.jpg" target="_blank" rel="noopener noreferrer" title="Hypnerotomachia Poliphili, Aldus Manutius, Venice, 1499 · Metropolitan Museum of Art">
+            <div class="plate-art plate--fill" style="--ar: 1 / 1"><span class="plate-ink" style="--m: url(assets/plates/hypnerotomachia-1499-ink.png)"></span></div>
+            <span class="cab-year">1499</span>
+            <span class="cab-title">Hypnerotomachia Poliphili</span>
+          </a>
+          <a class="cab-item" href="https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_–_Codex_Atlanticus_folio_307v.jpg" target="_blank" rel="noopener noreferrer" title="Codex Atlanticus, folio 307v, Leonardo da Vinci, c. 1478–1519 · Biblioteca Ambrosiana">
+            <div class="plate-art plate--fill" style="--ar: 1 / 1"><span class="plate-ink" style="--m: url(assets/plates/leonardo-codex-atlanticus-ink.png)"></span></div>
+            <span class="cab-year">c. 1500</span>
+            <span class="cab-title">Codex Atlanticus, folio 307v</span>
+          </a>
+          <a class="cab-item" href="https://commons.wikimedia.org/wiki/File:The_Rhinoceros_(NGA_1964.8.697)_enhanced.png" target="_blank" rel="noopener noreferrer" title="The Rhinoceros, Albrecht Dürer, woodcut, 1515 · National Gallery of Art">
+            <div class="plate-art plate--fill" style="--ar: 1 / 1"><span class="plate-ink" style="--m: url(assets/plates/durer-rhinoceros-1515-ink.png)"></span></div>
+            <span class="cab-year">1515</span>
+            <span class="cab-title">The Rhinoceros</span>
+          </a>
+          <a class="cab-item" href="https://commons.wikimedia.org/wiki/File:Tekenaar_tekent_een_luit,_RP-P-OB-1491.jpg" target="_blank" rel="noopener noreferrer" title="Man Drawing a Lute, Albrecht Dürer, woodcut, 1525 · Rijksmuseum">
+            <div class="plate-art plate--fill" style="--ar: 1 / 1"><span class="plate-ink" style="--m: url(assets/plates/durer-lute-1525-ink.png)"></span></div>
+            <span class="cab-year">1525</span>
+            <span class="cab-title">Man Drawing a Lute</span>
+          </a>
+          <a class="cab-item" href="https://commons.wikimedia.org/wiki/File:Unidentified_artist_-_Large_Sunflower_(Flos_Solis_Maior),_plate_1_from_part_5,_B._Besler,_"Hortus_Eystettensis",_1713_edit..._-_Google_Art_Project.jpg" target="_blank" rel="noopener noreferrer" title="Large Sunflower (Flos Solis Maior), Basilius Besler, Hortus Eystettensis, 1613 (1713 edition)">
+            <div class="plate-art plate--fill" style="--ar: 1 / 1"><span class="plate-ink" style="--m: url(assets/plates/besler-sunflower-1613-ink.png)"></span></div>
+            <span class="cab-year">1613</span>
+            <span class="cab-title">Large Sunflower (Flos Solis Maior)</span>
+          </a>
+          <a class="cab-item" href="https://commons.wikimedia.org/wiki/File:Leibniz-Acta-1684-NovaMethodus.jpg" target="_blank" rel="noopener noreferrer" title="Nova Methodus pro Maximis et Minimis, G. W. Leibniz, Acta Eruditorum, 1684">
+            <div class="plate-art plate--fill" style="--ar: 1 / 1"><span class="plate-ink" style="--m: url(assets/plates/leibniz-nova-methodus-1684-ink.png)"></span></div>
+            <span class="cab-year">1684</span>
+            <span class="cab-title">Nova Methodus pro Maximis et Minimis</span>
+          </a>
+          <a class="cab-item" href="https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg" target="_blank" rel="noopener noreferrer" title="The Great Wave off Kanagawa, Katsushika Hokusai, c. 1831">
+            <div class="plate-art plate--fill" style="--ar: 1 / 1"><span class="plate-ink" style="--m: url(assets/plates/hokusai-great-wave-ink.png)"></span><span class="plate-accent" style="--m: url(assets/plates/hokusai-great-wave-accent.png)"></span></div>
+            <span class="cab-year">c. 1831</span>
+            <span class="cab-title">The Great Wave off Kanagawa</span>
+          </a>
+          <a class="cab-item" href="https://commons.wikimedia.org/wiki/File:Lines_of_force_and_equipotential_surfaces_LCCN92518977.jpg" target="_blank" rel="noopener noreferrer" title="Lines of force and equipotential surfaces, Engraving, 1873 · Library of Congress">
+            <div class="plate-art plate--fill" style="--ar: 1 / 1"><span class="plate-ink" style="--m: url(assets/plates/field-lines-1873-ink.png)"></span></div>
+            <span class="cab-year">1873</span>
+            <span class="cab-title">Lines of force and equipotential surfaces</span>
+          </a>
+          <a class="cab-item" href="https://commons.wikimedia.org/wiki/File:The_Horse_in_Motion_high_res.jpg" target="_blank" rel="noopener noreferrer" title="The Horse in Motion, Eadweard Muybridge, 1878">
+            <div class="plate-art plate--fill" style="--ar: 1 / 1"><span class="plate-ink" style="--m: url(assets/plates/muybridge-horse-1878-ink.png)"></span><span class="plate-accent" style="--m: url(assets/plates/muybridge-horse-1878-accent.png)"></span></div>
+            <span class="cab-year">1878</span>
+            <span class="cab-title">The Horse in Motion</span>
+          </a>
+          <a class="cab-item" href="https://commons.wikimedia.org/wiki/File:FlammarionWoodcut.jpg" target="_blank" rel="noopener noreferrer" title="The Flammarion engraving, From Flammarion, L&#x27;atmosphère, 1888">
+            <div class="plate-art plate--fill" style="--ar: 1 / 1"><span class="plate-ink" style="--m: url(assets/plates/flammarion-1888-ink.png)"></span></div>
+            <span class="cab-year">1888</span>
+            <span class="cab-title">The Flammarion engraving</span>
+          </a>
+          <a class="cab-item" href="https://commons.wikimedia.org/wiki/File:Haeckel_Stephoidea.jpg" target="_blank" rel="noopener noreferrer" title="Stephoidea, Ernst Haeckel, Kunstformen der Natur, 1904">
+            <div class="plate-art plate--fill" style="--ar: 1 / 1"><span class="plate-ink" style="--m: url(assets/plates/haeckel-stephoidea-1904-ink.png)"></span></div>
+            <span class="cab-year">1904</span>
+            <span class="cab-title">Stephoidea</span>
+          </a>
+          <a class="cab-item" href="https://commons.wikimedia.org/wiki/File:Vassily_Kandinsky,_1926_-_Several_Circles,_Gugg_0910_25.jpg" target="_blank" rel="noopener noreferrer" title="Several Circles, Wassily Kandinsky, 1926 · Guggenheim">
+            <div class="plate-art plate--fill" style="--ar: 1 / 1"><span class="plate-ink" style="--m: url(assets/plates/kandinsky-several-circles-1926-ink.png)"></span><span class="plate-accent" style="--m: url(assets/plates/kandinsky-several-circles-1926-accent.png)"></span></div>
+            <span class="cab-year">1926</span>
+            <span class="cab-title">Several Circles</span>
+          </a>
+          <a class="cab-item" href="https://commons.wikimedia.org/wiki/File:Organization_of_a_biological_brain_and_a_perceptron.png" target="_blank" rel="noopener noreferrer" title="Organization of a perceptron, Frank Rosenblatt, 1958">
+            <div class="plate-art plate--fill" style="--ar: 1 / 1"><span class="plate-ink" style="--m: url(assets/plates/rosenblatt-perceptron-1958-ink.png)"></span><span class="plate-accent" style="--m: url(assets/plates/rosenblatt-perceptron-1958-accent.png)"></span></div>
+            <span class="cab-year">1958</span>
+            <span class="cab-title">Organization of a perceptron</span>
+          </a>
+          <a class="cab-item" href="https://commons.wikimedia.org/wiki/File:Knobby_ADALINE.jpg" target="_blank" rel="noopener noreferrer" title="Knobby ADALINE, Stanford Electronics Laboratories, 1963">
+            <div class="plate-art plate--fill" style="--ar: 1 / 1"><span class="plate-ink" style="--m: url(assets/plates/knobby-adaline-1963-ink.png)"></span></div>
+            <span class="cab-year">1963</span>
+            <span class="cab-title">Knobby ADALINE</span>
+          </a>
+          <a class="cab-item" href="https://commons.wikimedia.org/wiki/File:Lena_River_Delta_-_Landsat_2000.jpg" target="_blank" rel="noopener noreferrer" title="Lena River Delta, Landsat 7, NASA / USGS, 2000">
+            <div class="plate-art plate--fill" style="--ar: 1 / 1"><span class="plate-ink" style="--m: url(assets/plates/lena-delta-2000-ink.png)"></span></div>
+            <span class="cab-year">2000</span>
+            <span class="cab-title">Lena River Delta</span>
+          </a>
+          <a class="cab-item is-now" href="#plates" title="Loss landscape with gradient descent, Generated: Himmelblau&#x27;s function, contours of log(1 + L)">
+            <div class="plate-art plate--fill" style="--ar: 1 / 1"><span class="plate-ink" style="--m: url(assets/plates/loss-landscape-contour-ink.png)"></span><span class="plate-accent" style="--m: url(assets/plates/loss-landscape-contour-accent.png)"></span></div>
+            <span class="cab-year">2026</span>
+            <span class="cab-title">Loss landscape with gradient descent</span>
+          </a>
+        </div>
+
+        <h3 class="ds-h3">The colophon</h3>
+        <div class="colophon">
+          <svg class="brand-mark" viewBox="0 0 144 128" fill="none" aria-hidden="true">
+        <svg class="brand-mark" viewBox="0 0 144 128" fill="none" aria-hidden="true">
+    <g class="mark-grad" opacity="0.6">
+      <line x1="65.34" y1="32.18" x2="32.11" y2="24.14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <polygon points="25.89,22.63 34.81,20.58 32.11,24.14 32.88,28.54" fill="currentColor"/>
+      <line x1="66.13" y1="40.08" x2="30.95" y2="56.54" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <polygon points="25.15,59.25 30.83,52.08 30.95,56.54 34.30,59.49" fill="currentColor"/>
+      <line x1="69.23" y1="44.15" x2="26.40" y2="94.58" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <polygon points="22.25,99.46 24.43,90.57 26.40,94.58 30.67,95.87" fill="currentColor"/>
+      <line x1="69.23" y1="83.85" x2="26.40" y2="33.42" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <polygon points="22.25,28.54 30.67,32.13 26.40,33.42 24.43,37.43" fill="currentColor"/>
+      <line x1="66.13" y1="87.92" x2="30.95" y2="71.46" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <polygon points="25.15,68.75 34.30,68.51 30.95,71.46 30.83,75.92" fill="currentColor"/>
+      <line x1="65.34" y1="95.82" x2="32.11" y2="103.86" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <polygon points="25.89,105.37 32.88,99.46 32.11,103.86 34.81,107.42" fill="currentColor"/>
+    </g>
+    <g class="mark-grad">
+      <line x1="116.00" y1="57.18" x2="94.52" y2="44.97" stroke="currentColor" stroke-width="3.1" stroke-linecap="round"/>
+      <polygon points="87.95,41.23 98.74,41.80 94.52,44.97 93.96,50.20" fill="currentColor"/>
+      <line x1="116.00" y1="70.82" x2="94.52" y2="83.03" stroke="currentColor" stroke-width="3.1" stroke-linecap="round"/>
+      <polygon points="87.95,86.77 93.96,77.80 94.52,83.03 98.74,86.20" fill="currentColor"/>
+    </g>
+    <circle cx="15.0" cy="20.0" r="7.4" fill="currentColor"/>
+    <circle cx="15.0" cy="64.0" r="7.4" fill="currentColor"/>
+    <circle cx="15.0" cy="108.0" r="7.4" fill="currentColor"/>
+    <circle cx="77.0" cy="35.0" r="8.8" fill="currentColor"/>
+    <circle cx="77.0" cy="93.0" r="8.8" fill="currentColor"/>
+    <circle cx="128.0" cy="64.0" r="10.6" fill="currentColor"/>
+        
+          </svg>
+          <p>Set in <em>Inter</em>, <em>Martian Mono</em> and <em>EB Garamond</em>. Plates are public-domain images from Wikimedia Commons, rasterized to one bit, and figures we compute. Made in the open by Surya Ganesh and Prabakaran Chandran, 2026.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Palettes -->
     <section id="palettes" class="section">
       <div class="container">
         <div class="section-head">
-          <p class="section-tag">01 · Palettes</p>
+          <p class="section-tag">02 · Palettes</p>
           <h2>Five directions, one set of roles</h2>
           <p class="ds-sub">
             Every palette fills the same roles (<code>--forward</code>, <code>--gradient</code>,
@@ -406,7 +583,7 @@
     <section id="tokens" class="section">
       <div class="container">
         <div class="section-head">
-          <p class="section-tag">02 · Tokens</p>
+          <p class="section-tag">03 · Tokens</p>
           <h2>Roles in the active palette: <span id="active-name" class="accent">tomato</span></h2>
           <p class="ds-sub">Values update when you switch palette or theme. Use roles in CSS, never raw hex.</p>
         </div>
@@ -452,8 +629,8 @@
     <section id="type" class="section">
       <div class="container">
         <div class="section-head">
-          <p class="section-tag">03 · Type</p>
-          <h2>Inter for reading, Martian Mono for labels and maths</h2>
+          <p class="section-tag">04 · Type</p>
+          <h2>Three voices: Inter for reading, Martian Mono for the machine, Garamond for the classics</h2>
         </div>
 
         <div class="type-row">
@@ -481,8 +658,24 @@
           <div class="t-math">∂L/∂w = Σₖ ∂L/∂ŷₖ · ∂ŷₖ/∂h₂ · ∂h₂/∂w</div>
         </div>
         <div class="type-row">
+          <div class="type-meta"><b>Classic accent</b>EB Garamond italic · 1.12em · --gradient · one word per heading</div>
+          <div class="t-display" style="font-size:2.4rem">We share the <em class="classic">gradients.</em></div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta"><b>Numerals &amp; fleuron</b>EB Garamond 600 · Roman numerals for sections · ⁂ between major sections</div>
+          <div style="display:flex;gap:28px;align-items:center">
+            <span class="section-tag" style="margin:0"><span class="numeral">II</span> Notes &amp; blog</span>
+            <span class="card-num numeral" style="margin:0">III</span>
+            <span class="fleuron" style="margin:0">⁂</span>
+          </div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta"><b>Drop cap</b>.dropcap · EB Garamond · long-form notes only</div>
+          <p class="t-body dropcap" style="margin:0">Renaissance workshops trained people by working on real commissions together. A note opens with one large initial, then reads like any other paragraph.</p>
+        </div>
+        <div class="type-row">
           <div class="type-meta"><b>Open question</b>Reading face for long notes</div>
-          <p class="t-body" style="margin:0;color:var(--text-muted)">Notes and blog posts may want a serif for long reading. Decide when the first note ships.</p>
+          <p class="t-body" style="margin:0;color:var(--text-muted)">EB Garamond is the obvious candidate for long notes. Decide when the first note ships.</p>
         </div>
       </div>
     </section>
@@ -491,7 +684,7 @@
     <section id="motifs" class="section">
       <div class="container">
         <div class="section-head">
-          <p class="section-tag">04 · Motifs</p>
+          <p class="section-tag">05 · Motifs</p>
           <h2>Four marks the brand is built from</h2>
         </div>
         <div class="motif-grid">
@@ -528,7 +721,7 @@
     <section id="plates" class="section">
       <div class="container">
         <div class="section-head">
-          <p class="section-tag">05 · Plates</p>
+          <p class="section-tag">06 · Plates</p>
           <h2>Archival images, rasterized</h2>
           <p class="ds-sub">
             Public-domain images and figures we compute, dithered to 1-bit masks and coloured by roles:
@@ -684,6 +877,46 @@
             <div class="plate-meta"><span class="plate-tag">mono</span><span class="plate-tag">3:1</span></div>
             <p class="plate-idea">The first published calculus paper, where the chain rule starts.</p>
           </figure>
+          <figure class="plate">
+            <div class="plate-art" style="--ar: 2 / 1" role="img" aria-label="Man Drawing a Lute">
+              <span class="plate-ink" style="--m: url(assets/plates/durer-lute-1525-ink.png)"></span>
+            </div>
+            <figcaption class="plate-cap"><b>Man Drawing a Lute</b> · Albrecht Dürer, woodcut, 1525 · Rijksmuseum · <a href="https://commons.wikimedia.org/wiki/File:Tekenaar_tekent_een_luit,_RP-P-OB-1491.jpg" target="_blank" rel="noopener noreferrer">CC0, Wikimedia Commons</a></figcaption>
+            <div class="plate-meta"><span class="plate-tag">mono</span><span class="plate-tag">2:1</span></div>
+            <p class="plate-idea">Two people work one apparatus: a string carries each point of the lute through a frame onto the page. Projection by hand, four centuries before ray tracing.</p>
+          </figure>
+          <figure class="plate">
+            <div class="plate-art" style="--ar: 2 / 1" role="img" aria-label="Vitruvian Man">
+              <span class="plate-ink" style="--m: url(assets/plates/vitruvian-man-1490-ink.png)"></span>
+            </div>
+            <figcaption class="plate-cap"><b>Vitruvian Man</b> · Leonardo da Vinci, c. 1490 · Gallerie dell&#x27;Accademia · <a href="https://commons.wikimedia.org/wiki/File:Vitruvian.jpg" target="_blank" rel="noopener noreferrer">Public domain, Wikimedia Commons</a></figcaption>
+            <div class="plate-meta"><span class="plate-tag">mono</span><span class="plate-tag">2:1</span></div>
+            <p class="plate-idea">Proportion as a measurable structure.</p>
+          </figure>
+          <figure class="plate">
+            <div class="plate-art" style="--ar: 2 / 1" role="img" aria-label="Hypnerotomachia Poliphili">
+              <span class="plate-ink" style="--m: url(assets/plates/hypnerotomachia-1499-ink.png)"></span>
+            </div>
+            <figcaption class="plate-cap"><b>Hypnerotomachia Poliphili</b> · Aldus Manutius, Venice, 1499 · Metropolitan Museum of Art · <a href="https://commons.wikimedia.org/wiki/File:Hypnerotomachia_Poliphili_MET_DP102574.jpg" target="_blank" rel="noopener noreferrer">CC0, Wikimedia Commons</a></figcaption>
+            <div class="plate-meta"><span class="plate-tag">mono</span><span class="plate-tag">2:1</span></div>
+            <p class="plate-idea">The Aldine press: the printed book that made knowledge cheap to copy and share.</p>
+          </figure>
+          <figure class="plate">
+            <div class="plate-art" style="--ar: 2 / 1" role="img" aria-label="Codex Atlanticus, folio 307v">
+              <span class="plate-ink" style="--m: url(assets/plates/leonardo-codex-atlanticus-ink.png)"></span>
+            </div>
+            <figcaption class="plate-cap"><b>Codex Atlanticus, folio 307v</b> · Leonardo da Vinci, c. 1478–1519 · Biblioteca Ambrosiana · <a href="https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_–_Codex_Atlanticus_folio_307v.jpg" target="_blank" rel="noopener noreferrer">Public domain, Wikimedia Commons</a></figcaption>
+            <div class="plate-meta"><span class="plate-tag">mono</span><span class="plate-tag">2:1</span></div>
+            <p class="plate-idea">A notebook page of geometry worked out by hand.</p>
+          </figure>
+          <figure class="plate">
+            <div class="plate-art" style="--ar: 2 / 1" role="img" aria-label="Large Sunflower (Flos Solis Maior)">
+              <span class="plate-ink" style="--m: url(assets/plates/besler-sunflower-1613-ink.png)"></span>
+            </div>
+            <figcaption class="plate-cap"><b>Large Sunflower (Flos Solis Maior)</b> · Basilius Besler, Hortus Eystettensis, 1613 (1713 edition) · <a href="https://commons.wikimedia.org/wiki/File:Unidentified_artist_-_Large_Sunflower_(Flos_Solis_Maior),_plate_1_from_part_5,_B._Besler,_"Hortus_Eystettensis",_1713_edit..._-_Google_Art_Project.jpg" target="_blank" rel="noopener noreferrer">Public domain, Wikimedia Commons</a></figcaption>
+            <div class="plate-meta"><span class="plate-tag">mono</span><span class="plate-tag">2:1</span></div>
+            <p class="plate-idea">Abundance with structure: the seed head grows in Fibonacci spirals.</p>
+          </figure>
         </div>
       </div>
     </section>
@@ -692,7 +925,7 @@
     <section id="components" class="section">
       <div class="container">
         <div class="section-head">
-          <p class="section-tag">06 · Components</p>
+          <p class="section-tag">07 · Components</p>
           <h2>What the pages are made of</h2>
         </div>
         <div class="comp-grid">
@@ -749,7 +982,7 @@
     <section id="rules" class="section">
       <div class="container">
         <div class="section-head">
-          <p class="section-tag">07 · Rules</p>
+          <p class="section-tag">08 · Rules</p>
           <h2>How to use it</h2>
         </div>
         <div class="rules">
@@ -782,7 +1015,7 @@
     <section id="decision" class="section">
       <div class="container">
         <div class="section-head">
-          <p class="section-tag">08 · Decision</p>
+          <p class="section-tag">09 · Decision</p>
           <h2>Palette: Tomato</h2>
           <p class="ds-sub">
             Tomato's values are now the <code>:root</code> defaults in styles.css. After review: delete

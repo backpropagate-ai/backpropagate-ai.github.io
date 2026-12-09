@@ -13,7 +13,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Martian+Mono:wdth,wght@75..112.5,100..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Martian+Mono:wdth,wght@75..112.5,100..800&family=EB+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="palettes.css">
@@ -170,6 +170,7 @@
         <span class="brand-name">backpropagate<span class="brand-tld">.ai</span></span>
       </a>
       <nav class="nav" aria-label="Design system">
+        <a href="#structure">Structure</a>
         <a href="#palettes">Palettes</a>
         <a href="#tokens">Tokens</a>
         <a href="#type">Type</a>
@@ -197,11 +198,54 @@
       </div>
     </section>
 
-    <!-- 01 Palettes -->
+    <!-- 01 Structure -->
+    <section id="structure" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-tag">01 · Structure</p>
+          <h2>The page is a book; every chapter is a <em class="classic">diptych.</em></h2>
+          <p class="ds-sub">
+            One structure at the intersection of the classic and the modern. The book gives the order.
+            The diptych is the unit: a <i>then</i> panel (an archival plate, Garamond, charcoal) and a
+            <i>now</i> panel (our work, Inter and mono, the gradient colour), joined by a hinge that names
+            the idea they share. Every other part of the system has one job inside it.
+          </p>
+        </div>
+
+        <h3 class="ds-h3">Anatomy</h3>
+        <ol class="contents">
+          <li><span class="c-num">Frontispiece</span><span class="c-name">Hero</span><span class="c-dots"></span><span class="c-what">title + the annotated backprop plate</span></li>
+          <li><span class="c-num">Preface</span><span class="c-name">About</span><span class="c-dots"></span><span class="c-what">who we are; why the backward pass</span></li>
+          <li><span class="c-num">I</span><span class="c-name">Sessions</span><span class="c-dots"></span><span class="c-what">Dürer's lute, 1525 ↔ Session #01</span></li>
+          <li><span class="c-num">II</span><span class="c-name">Notes</span><span class="c-dots"></span><span class="c-what">Dürer's rhinoceros, 1515 ↔ our notes</span></li>
+          <li><span class="c-num">III</span><span class="c-name">Open experiments</span><span class="c-dots"></span><span class="c-what">Muybridge, 1878 ↔ our experiments</span></li>
+          <li><span class="c-num">Cabinet</span><span class="c-name">Every plate</span><span class="c-dots"></span><span class="c-what">abundance, in date order, 1490 → 2026</span></li>
+          <li><span class="c-num">Letters</span><span class="c-name">Correspondence</span><span class="c-dots"></span><span class="c-what">get involved: write to us</span></li>
+          <li><span class="c-num">Colophon</span><span class="c-name">Footer</span><span class="c-dots"></span><span class="c-what">how the site is made</span></li>
+        </ol>
+
+        <h3 class="ds-h3">The diptych (II · Notes, live)</h3>
+{{DIPTYCH}}
+
+        <h3 class="ds-h3">The cabinet: every plate, in date order</h3>
+        <p class="ds-sub" style="margin-bottom:20px">Abundance with order: a Renaissance cabinet of curiosities, from Leonardo to a loss landscape we computed this year.</p>
+{{CABINET}}
+
+        <h3 class="ds-h3">The colophon</h3>
+        <div class="colophon">
+          <svg class="brand-mark" viewBox="0 0 144 128" fill="none" aria-hidden="true">
+{{BRAND}}
+          </svg>
+          <p>Set in <em>Inter</em>, <em>Martian Mono</em> and <em>EB Garamond</em>. Plates are public-domain images from Wikimedia Commons, rasterized to one bit, and figures we compute. Made in the open by Surya Ganesh and Prabakaran Chandran, 2026.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Palettes -->
     <section id="palettes" class="section">
       <div class="container">
         <div class="section-head">
-          <p class="section-tag">01 · Palettes</p>
+          <p class="section-tag">02 · Palettes</p>
           <h2>Five directions, one set of roles</h2>
           <p class="ds-sub">
             Every palette fills the same roles (<code>--forward</code>, <code>--gradient</code>,
@@ -220,7 +264,7 @@
     <section id="tokens" class="section">
       <div class="container">
         <div class="section-head">
-          <p class="section-tag">02 · Tokens</p>
+          <p class="section-tag">03 · Tokens</p>
           <h2>Roles in the active palette: <span id="active-name" class="accent">tomato</span></h2>
           <p class="ds-sub">Values update when you switch palette or theme. Use roles in CSS, never raw hex.</p>
         </div>
@@ -266,8 +310,8 @@
     <section id="type" class="section">
       <div class="container">
         <div class="section-head">
-          <p class="section-tag">03 · Type</p>
-          <h2>Inter for reading, Martian Mono for labels and maths</h2>
+          <p class="section-tag">04 · Type</p>
+          <h2>Three voices: Inter for reading, Martian Mono for the machine, Garamond for the classics</h2>
         </div>
 
         <div class="type-row">
@@ -295,8 +339,24 @@
           <div class="t-math">∂L/∂w = Σₖ ∂L/∂ŷₖ · ∂ŷₖ/∂h₂ · ∂h₂/∂w</div>
         </div>
         <div class="type-row">
+          <div class="type-meta"><b>Classic accent</b>EB Garamond italic · 1.12em · --gradient · one word per heading</div>
+          <div class="t-display" style="font-size:2.4rem">We share the <em class="classic">gradients.</em></div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta"><b>Numerals &amp; fleuron</b>EB Garamond 600 · Roman numerals for sections · ⁂ between major sections</div>
+          <div style="display:flex;gap:28px;align-items:center">
+            <span class="section-tag" style="margin:0"><span class="numeral">II</span> Notes &amp; blog</span>
+            <span class="card-num numeral" style="margin:0">III</span>
+            <span class="fleuron" style="margin:0">⁂</span>
+          </div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta"><b>Drop cap</b>.dropcap · EB Garamond · long-form notes only</div>
+          <p class="t-body dropcap" style="margin:0">Renaissance workshops trained people by working on real commissions together. A note opens with one large initial, then reads like any other paragraph.</p>
+        </div>
+        <div class="type-row">
           <div class="type-meta"><b>Open question</b>Reading face for long notes</div>
-          <p class="t-body" style="margin:0;color:var(--text-muted)">Notes and blog posts may want a serif for long reading. Decide when the first note ships.</p>
+          <p class="t-body" style="margin:0;color:var(--text-muted)">EB Garamond is the obvious candidate for long notes. Decide when the first note ships.</p>
         </div>
       </div>
     </section>
@@ -305,7 +365,7 @@
     <section id="motifs" class="section">
       <div class="container">
         <div class="section-head">
-          <p class="section-tag">04 · Motifs</p>
+          <p class="section-tag">05 · Motifs</p>
           <h2>Four marks the brand is built from</h2>
         </div>
         <div class="motif-grid">
@@ -342,7 +402,7 @@
     <section id="plates" class="section">
       <div class="container">
         <div class="section-head">
-          <p class="section-tag">05 · Plates</p>
+          <p class="section-tag">06 · Plates</p>
           <h2>Archival images, rasterized</h2>
           <p class="ds-sub">
             Public-domain images and figures we compute, dithered to 1-bit masks and coloured by roles:
@@ -395,7 +455,7 @@
     <section id="components" class="section">
       <div class="container">
         <div class="section-head">
-          <p class="section-tag">06 · Components</p>
+          <p class="section-tag">07 · Components</p>
           <h2>What the pages are made of</h2>
         </div>
         <div class="comp-grid">
@@ -452,7 +512,7 @@
     <section id="rules" class="section">
       <div class="container">
         <div class="section-head">
-          <p class="section-tag">07 · Rules</p>
+          <p class="section-tag">08 · Rules</p>
           <h2>How to use it</h2>
         </div>
         <div class="rules">
@@ -485,7 +545,7 @@
     <section id="decision" class="section">
       <div class="container">
         <div class="section-head">
-          <p class="section-tag">08 · Decision</p>
+          <p class="section-tag">09 · Decision</p>
           <h2>Palette: Tomato</h2>
           <p class="ds-sub">
             Tomato's values are now the <code>:root</code> defaults in styles.css. After review: delete

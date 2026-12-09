@@ -28,6 +28,34 @@ Rebuild after changing a palette or the template:
 python3 design/palettes.py && python3 design/build_design_page.py
 ```
 
+## Structure
+
+**The page is a book; every chapter is a diptych.** One structure at the intersection of the
+classic and the modern, so every other part of the system has one job inside it.
+
+| Part | On the page | Holds |
+|---|---|---|
+| Frontispiece | Hero | Title and the annotated backprop plate |
+| Preface | About | Who we are; why the backward pass |
+| I · II · III | Sessions, Notes, Open experiments | One diptych each |
+| Cabinet | Every plate | Abundance, in date order, c. 1490 → 2026 |
+| Letters | Get involved | Correspondence: write to us |
+| Colophon | Footer | How the site is made, with the logo as printer's mark |
+
+**The diptych** (`.diptych`): a *then* panel (an archival plate, Garamond, charcoal ink), a hinge
+(`.hinge`: two years and the shared idea in Garamond italic), and a *now* panel (our work, Inter
+and mono, the gradient colour). Chapters:
+
+| Chapter | Then | Hinge | Now |
+|---|---|---|---|
+| I · Sessions | Dürer, *Man Drawing a Lute*, 1525: two people work one apparatus | working it out together | Session #01 |
+| II · Notes | Dürer, *The Rhinoceros*, 1515: drawn from a letter and a sketch | a model built from shared notes | Our notes |
+| III · Open experiments | Muybridge, *The Horse in Motion*, 1878: settled by measurement | settle it by measurement | Open experiments, computed loss landscape |
+
+The live diptych, cabinet (`.cabinet`, `.cab-item`) and colophon (`.colophon`) are on
+`design-system.html` under "01 · Structure". Status: shown on the design page; the homepage has
+not been restructured yet.
+
 ## Roles
 
 Components use roles, never raw hex.
@@ -74,6 +102,15 @@ Trade-offs are listed on `design-system.html` under "07 · Decision".
 3. Replace the Palettes section of `design-system.html` with the chosen palette, and record the decision below.
 
 ## Type
+
+Three voices, one meaning each:
+- **Inter** for everything people read: the modern page.
+- **Martian Mono** (condensed) for the machine: labels, metadata, maths.
+- **EB Garamond**, a revival of Claude Garamond's 16th-century types, for the classics: one
+  italic accent word per heading (`.classic`), Roman numerals for sections (`.numeral`), the ⁂
+  divider (`.fleuron`) and drop caps in long-form notes (`.dropcap`). Never body text on the
+  homepage. The red of the accent sits close to the red chalk (sanguine) of Renaissance drawings.
+
 
 - **Inter** for everything people read: display 700 at `clamp(2rem, 4.2vw, 3.1rem)` with −0.035em
   tracking, section headings 700, body 400 at 16px / 1.6.
