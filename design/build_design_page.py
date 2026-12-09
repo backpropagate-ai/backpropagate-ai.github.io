@@ -82,7 +82,7 @@ def card(key: str) -> str:
           </article>"""
 
 
-ON_HOMEPAGE = {"durer-lute-1525", "leonardo-codex-atlanticus", "loss-landscape-contour"}
+ON_HOMEPAGE = {"llull-figura-a", "leibniz-iching-1701", "lovelace-note-g-1843", "kepler-solids-1596", "shannon-1956"}
 
 
 def plate_figure(p: dict) -> str:
@@ -126,10 +126,11 @@ def commons_link(p: dict) -> str:
 
 def notes_plate(plates: list) -> str:
     import html
-    p = next(x for x in plates if x["id"] == "leonardo-codex-atlanticus")
+    p = next(x for x in plates if x["id"] == "lovelace-note-g-1843")
     return f"""          <figure class="plate">
             <div class="plate-art" style="--ar: 2 / 1" role="img" aria-label="{html.escape(p['title'])}">{layers_html(p['id'])}</div>
             <figcaption class="plate-cap"><b>{html.escape(p['title'])}</b> · {html.escape(p['credit'])}{commons_link(p)}</figcaption>
+            <p class="plate-why">{html.escape(p.get('why', ''))}</p>
           </figure>"""
 
 

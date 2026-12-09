@@ -103,7 +103,7 @@ sizes in the CSS therefore mean "the size Inter would be".
 - **Inter** for everything people read: the modern page.
 - **Martian Mono** (condensed) for the machine: labels, metadata, maths.
 - **EB Garamond**, a revival of Claude Garamond's 16th-century types, for the classics: one
-  italic accent word per heading (`.classic`), Roman numerals for sections (`.numeral`), the ⁂
+  italic accent per page, in the hero (`.classic`; every other heading stays plain), Roman numerals for sections (`.numeral`), the ⁂
   divider (`.fleuron`) and drop caps in long-form notes (`.dropcap`). Never body text on the
   homepage.
 
@@ -153,13 +153,17 @@ Rules:
   hero diagram: numbered steps (1 measure the error, 2 send it back, 3 nudge w), read right to left
   like the backward pass. Other pages can annotate a plate instead (`.plate--print` with
   `svg.plate-ann` marks and `.ann-label` labels). Marks in `--gradient`; every label must be true.
-- **Credit every plate:** title, maker, year and a link to its Commons page. Public domain or
-  computed by us, nothing else.
+- **Credit every plate and say why it's there:** title, maker, year and a link to its Commons
+  page, then one plain line (`.plate-why`) on what the image has to do with the section.
+  Public domain or computed by us, nothing else.
 - **Two shapes:** 2:1 for figures and panels, 5:1 strips for section bands. Masks under ~30 KB.
 
-On the homepage: the annotated hero diagram, Dürer's lute (Sessions), a page of Leonardo's
-Codex Atlanticus (Notes) and the computed loss landscape (Open experiments). The rest of the
-manifest is the design page's gallery. Tomato appears in plates only where it means something:
+On the homepage, each section has one symbolic plate from the history of computation and
+information, with a one-line reason: Llull's *Figura A* (How it works: everything joined to
+everything, like a fully connected layer), Leibniz's I Ching diagram (Sessions: binary found by
+comparing notes), Lovelace's Note G (Notes: the first program was a note), Kepler's nested solids
+(Experiments: the data beat the beautiful model) and Claude Shannon (Join: small experiments
+count). The rest of the manifest is the design page's gallery. Tomato appears in plates only where it means something:
 Rosenblatt's own red cells and our descent paths.
 
 ## Rules

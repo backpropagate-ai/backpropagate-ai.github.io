@@ -1120,6 +1120,22 @@ h2 {
   margin-bottom: 18px;
 }
 
+/* Square plates sit at a modest size beside text */
+.plate--square {
+  width: 100%;
+  max-width: 340px;
+  justify-self: end;
+}
+
+.how-cards,
+.with-plate + .join-grid {
+  margin-top: 40px;
+}
+
+.with-plate .how-who {
+  margin-top: 0;
+}
+
 /* The four questions every note answers */
 .note-format {
   list-style: none;
@@ -1249,6 +1265,10 @@ h2 {
 }
 
 @media (max-width: 860px) {
+  .plate--square {
+    justify-self: start;
+  }
+
   .with-plate,
   .session-more {
     grid-template-columns: 1fr;
@@ -1312,6 +1332,17 @@ h2 {
   text-decoration: underline;
   text-decoration-color: var(--border-strong);
   text-underline-offset: 2px;
+}
+
+/* One plain line on why this image is here */
+.plate-why {
+  margin: 6px 0 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--text);
+  font-stretch: 100%;
 }
 
 .plate-cap a:hover {

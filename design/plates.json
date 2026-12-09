@@ -424,5 +424,238 @@
     "treatment": "mono",
     "year": "1613",
     "focus": "45%"
+  },
+  {
+    "id": "leibniz-iching-1701",
+    "title": "Diagram of the I Ching hexagrams",
+    "credit": "sent to G. W. Leibniz by Joachim Bouvet, 1701",
+    "commons": "File:Diagram of I Ching hexagrams owned by Gottfried Wilhelm Leibniz, 1701.jpg",
+    "license": "Public domain",
+    "idea": "A Jesuit in China mailed Leibniz this diagram. Leibniz saw his own binary numbers in it: 0 to 63, hiding in plain sight.",
+    "why": "A friend in China mailed Leibniz this diagram, and he found his binary numbers hiding in it. That's what comparing notes can do.",
+    "source": "leibniz-iching-1701.jpg",
+    "crop": [
+      0.03,
+      0.03,
+      0.97,
+      0.97
+    ],
+    "cutoff": [
+      1,
+      15
+    ],
+    "aspect": "1:1",
+    "treatment": "mono",
+    "year": "1701"
+  },
+  {
+    "id": "lovelace-note-g-1843",
+    "title": "Note G: diagram for the computation of Bernoulli numbers",
+    "credit": "Ada Lovelace, 1843",
+    "commons": "File:Diagram for the computation of Bernoulli numbers.jpg",
+    "license": "Public domain",
+    "idea": "The first published computer program appeared as a note, appended to a translation.",
+    "why": "The first published computer program wasn't a paper. It was a note, the last of seven Lovelace added to a translation.",
+    "source": "lovelace-note-g-1843.jpg",
+    "crop": [
+      0,
+      0,
+      0.58,
+      0.34
+    ],
+    "cutoff": [
+      1,
+      20
+    ],
+    "aspect": "2:1",
+    "treatment": "mono",
+    "year": "1843"
+  },
+  {
+    "id": "kepler-solids-1596",
+    "title": "Model of the planets from Mysterium Cosmographicum",
+    "credit": "Johannes Kepler, 1596",
+    "commons": "File:Kepler Platonic Solids.tif",
+    "license": "Public domain",
+    "idea": "A beautiful model that the measurements didn't support.",
+    "why": "Kepler's nested solids were beautiful, and the measurements didn't fit them. Working from Tycho Brahe's data, he found elliptical orbits instead.",
+    "source": "kepler-solids-1596.jpg",
+    "crop": [
+      0.06,
+      0.03,
+      0.94,
+      0.74
+    ],
+    "centering": [
+      0.5,
+      0.45
+    ],
+    "cutoff": [
+      1,
+      12
+    ],
+    "aspect": "1:1",
+    "treatment": "mono",
+    "year": "1596"
+  },
+  {
+    "id": "eniac-1946",
+    "title": "Two programmers at ENIAC",
+    "credit": "U.S. Army photograph, 1946",
+    "commons": "File:Two women operating ENIAC (full resolution).jpg",
+    "license": "Public domain",
+    "idea": "ENIAC's first programmers had no manuals; they learned the machine from its diagrams.",
+    "source": "eniac-1946.jpg",
+    "crop": [
+      0,
+      0.08,
+      1,
+      0.92
+    ],
+    "cutoff": [
+      1,
+      6
+    ],
+    "aspect": "2:1",
+    "treatment": "mono",
+    "year": "1946"
+  },
+  {
+    "id": "snow-cholera-1854",
+    "title": "Map of cholera cases, Soho",
+    "credit": "John Snow, 1854",
+    "commons": "File:Snow-cholera-map-1.jpg",
+    "license": "Public domain",
+    "idea": "Plotting the deaths pointed to one water pump.",
+    "source": "snow-cholera-1854.jpg",
+    "crop": [
+      0.18,
+      0.18,
+      0.86,
+      0.72
+    ],
+    "cutoff": [
+      1,
+      14
+    ],
+    "aspect": "2:1",
+    "treatment": "mono",
+    "year": "1854"
+  },
+  {
+    "id": "playfair-1786",
+    "title": "Chart of imports and exports of England, 1700–1782",
+    "credit": "William Playfair, 1786",
+    "commons": "File:1786 Playfair - 1 Chart of all the import and exports to and from England from the year 1700 to 1782.jpg",
+    "license": "Public domain",
+    "idea": "One of the first line charts ever printed.",
+    "source": "playfair-1786.jpg",
+    "crop": [
+      0.02,
+      0.1,
+      0.98,
+      0.9
+    ],
+    "cutoff": [
+      1,
+      12
+    ],
+    "aspect": "2:1",
+    "treatment": "mono",
+    "year": "1786"
+  },
+  {
+    "id": "nightingale-1858",
+    "title": "Diagram of the causes of mortality in the army in the East",
+    "credit": "Florence Nightingale, 1858",
+    "commons": "File:Diagram of the Causes of Mortality in the Army in the East. (IA dr diagram-of-the-causes-of-mortality-in-the-army-in-the-east-10563002).jpg",
+    "license": "Public domain",
+    "idea": "A chart that changed hospital policy.",
+    "source": "nightingale-1858.jpg",
+    "crop": [
+      0.02,
+      0.08,
+      0.98,
+      0.94
+    ],
+    "cutoff": [
+      2,
+      25
+    ],
+    "aspect": "2:1",
+    "treatment": "mono",
+    "year": "1858"
+  },
+  {
+    "id": "llull-figura-a",
+    "title": "Figura A, from the Ars Magna",
+    "credit": "Ramon Llull, written c. 1305",
+    "commons": "File:Ramon Llull - Ars Magna Fig 1.png",
+    "license": "Public domain",
+    "idea": "Nine ideas around a circle, each joined to every other: a complete graph.",
+    "why": "Ramon Llull drew every idea joined to every other, around 1300. Seven centuries later it looks a lot like a fully connected layer.",
+    "source": "llull-figura-a.png",
+    "crop": [
+      0.0,
+      0.0,
+      1.0,
+      1.0
+    ],
+    "cutoff": [
+      1,
+      10
+    ],
+    "aspect": "1:1",
+    "treatment": "mono",
+    "year": "c. 1305"
+  },
+  {
+    "id": "shannon-1956",
+    "title": "Claude Shannon",
+    "credit": "Bell Telephone Laboratories, c. 1956 · Tekniska museet",
+    "commons": "File:C.E. Shannon. Tekniska museet 43069.jpg",
+    "license": "Public domain",
+    "idea": "The founder of information theory, who also built a maze-learning mouse.",
+    "why": "Claude Shannon founded information theory, and in 1950 he built a mechanical mouse that learned its way through a maze. Small experiments count.",
+    "source": "shannon-1956.jpg",
+    "crop": [
+      0.0,
+      0.0,
+      1.0,
+      0.82
+    ],
+    "centering": [
+      0.5,
+      0.35
+    ],
+    "cutoff": [
+      1,
+      6
+    ],
+    "aspect": "1:1",
+    "treatment": "mono",
+    "year": "1956"
+  },
+  {
+    "id": "bombe-1945",
+    "title": "A Bombe at Bletchley Park",
+    "credit": "Wartime photograph, 1945",
+    "commons": "File:Wartime picture of a Bletchley Park Bombe.jpg",
+    "license": "Public domain",
+    "idea": "A machine for searching a huge space of keys, built to break Enigma.",
+    "source": "bombe-1945.jpg",
+    "crop": [
+      0,
+      0.05,
+      1,
+      0.95
+    ],
+    "cutoff": [
+      1,
+      8
+    ],
+    "aspect": "2:1",
+    "treatment": "mono",
+    "year": "1945"
   }
 ]
