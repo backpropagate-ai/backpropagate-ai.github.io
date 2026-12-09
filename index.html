@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>backpropagate.ai — Share the backward pass</title>
+  <meta name="description" content="An open ML working group for builders and researchers to backpropagate learnings, hard problems, and active builds.">
+
+  <!-- Favicons & Social Preview -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="backpropagate.ai — Share the backward pass">
+  <meta property="og:description" content="Everyone shares the forward pass. We share the gradients. Open ML working sessions starting with Formal Verification.">
+  <meta property="og:image" content="og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="og-image.png">
+
+  <!-- Optional web fonts (falls back cleanly to system UI / monospace) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" aria-label="backpropagate.ai home">
+        <svg class="brand-mark" viewBox="0 0 144 128" fill="none" aria-hidden="true">
+    <g opacity="0.6">
+      <line x1="65.34" y1="32.18" x2="32.11" y2="24.14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <polygon points="25.89,22.63 34.81,20.58 32.11,24.14 32.88,28.54" fill="currentColor"/>
+      <line x1="66.13" y1="40.08" x2="30.95" y2="56.54" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <polygon points="25.15,59.25 30.83,52.08 30.95,56.54 34.30,59.49" fill="currentColor"/>
+      <line x1="69.23" y1="44.15" x2="26.40" y2="94.58" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <polygon points="22.25,99.46 24.43,90.57 26.40,94.58 30.67,95.87" fill="currentColor"/>
+      <line x1="69.23" y1="83.85" x2="26.40" y2="33.42" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <polygon points="22.25,28.54 30.67,32.13 26.40,33.42 24.43,37.43" fill="currentColor"/>
+      <line x1="66.13" y1="87.92" x2="30.95" y2="71.46" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <polygon points="25.15,68.75 34.30,68.51 30.95,71.46 30.83,75.92" fill="currentColor"/>
+      <line x1="65.34" y1="95.82" x2="32.11" y2="103.86" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <polygon points="25.89,105.37 32.88,99.46 32.11,103.86 34.81,107.42" fill="currentColor"/>
+    </g>
+    <g>
+      <line x1="116.00" y1="57.18" x2="94.52" y2="44.97" stroke="currentColor" stroke-width="3.1" stroke-linecap="round"/>
+      <polygon points="87.95,41.23 98.74,41.80 94.52,44.97 93.96,50.20" fill="currentColor"/>
+      <line x1="116.00" y1="70.82" x2="94.52" y2="83.03" stroke="currentColor" stroke-width="3.1" stroke-linecap="round"/>
+      <polygon points="87.95,86.77 93.96,77.80 94.52,83.03 98.74,86.20" fill="currentColor"/>
+    </g>
+    <circle cx="15.0" cy="20.0" r="7.4" fill="currentColor"/>
+    <circle cx="15.0" cy="64.0" r="7.4" fill="currentColor"/>
+    <circle cx="15.0" cy="108.0" r="7.4" fill="currentColor"/>
+    <circle cx="77.0" cy="35.0" r="8.8" fill="currentColor"/>
+    <circle cx="77.0" cy="93.0" r="8.8" fill="currentColor"/>
+    <circle cx="128.0" cy="64.0" r="10.6" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">backpropagate<span class="brand-tld">.ai</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#session">Session #01</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#involved">Get involved</a>
+        <a href="https://github.com/backpropagate-ai" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light / dark theme">
+          <span class="theme-icon" aria-hidden="true">◐</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">
+            <span class="dot" aria-hidden="true"></span>
+            Open ML Working Group
+          </p>
+          <h1>
+            Everyone shares the forward pass.<br>
+            <span class="accent">We share the gradients.</span>
+          </h1>
+          <p class="lead">
+            An open space for ML builders and researchers to backpropagate what actually
+            clicked, what broke, and what we’re figuring out next — starting with live
+            technical breakdowns and collaborative builds.
+          </p>
+          <div class="hero-actions">
+            <a href="#session" class="btn btn-primary">Session #01: Formal Verification</a>
+            <a href="#involved" class="btn btn-secondary">Get involved &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Annotated neural network diagram -->
+        <figure class="graph-card" aria-label="Neural network diagram with every interconnection pointing backwards to backpropagate learnings">
+          <svg class="hero-graph" viewBox="0 0 360 250" fill="none">
+            <text x="180" y="22" text-anchor="middle" class="graph-label-muted">← backpropagate learnings (∂L / ∂w)</text>
+
+            <!-- 1 -> 2 -> 3 Solid + Decay neural network -->
+            <g transform="translate(73.4, 30) scale(1.48)">
+    <g opacity="0.58">
+      <line x1="65.34" y1="32.18" x2="31.81" y2="24.07" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+      <polygon points="25.89,22.63 34.38,20.68 31.81,24.07 32.55,28.26" fill="currentColor"/>
+      <line x1="66.13" y1="40.08" x2="30.67" y2="56.67" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+      <polygon points="25.15,59.25 30.56,52.42 30.67,56.67 33.86,59.48" fill="currentColor"/>
+      <line x1="69.23" y1="44.15" x2="26.20" y2="94.81" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+      <polygon points="22.25,99.46 24.33,90.99 26.20,94.81 30.27,96.04" fill="currentColor"/>
+      <line x1="69.23" y1="83.85" x2="26.20" y2="33.19" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+      <polygon points="22.25,28.54 30.27,31.96 26.20,33.19 24.33,37.01" fill="currentColor"/>
+      <line x1="66.13" y1="87.92" x2="30.67" y2="71.33" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+      <polygon points="25.15,68.75 33.86,68.52 30.67,71.33 30.56,75.58" fill="currentColor"/>
+      <line x1="65.34" y1="95.82" x2="31.81" y2="103.93" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+      <polygon points="25.89,105.37 32.55,99.74 31.81,103.93 34.38,107.32" fill="currentColor"/>
+    </g>
+    <g>
+      <line x1="116.00" y1="57.18" x2="94.21" y2="44.79" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/>
+      <polygon points="87.95,41.23 98.22,41.78 94.21,44.79 93.68,49.77" fill="currentColor"/>
+      <line x1="116.00" y1="70.82" x2="94.21" y2="83.21" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/>
+      <polygon points="87.95,86.77 93.68,78.23 94.21,83.21 98.22,86.22" fill="currentColor"/>
+    </g>
+    <circle cx="15.0" cy="20.0" r="7.4" fill="currentColor"/>
+    <circle cx="15.0" cy="64.0" r="7.4" fill="currentColor"/>
+    <circle cx="15.0" cy="108.0" r="7.4" fill="currentColor"/>
+    <circle cx="77.0" cy="35.0" r="8.8" fill="currentColor"/>
+    <circle cx="77.0" cy="93.0" r="8.8" fill="currentColor"/>
+    <circle cx="128.0" cy="64.0" r="10.6" fill="currentColor"/>
+            </g>
+
+            <text x="96" y="236" text-anchor="middle" class="graph-label-muted">builders</text>
+            <text x="187" y="236" text-anchor="middle" class="graph-label-muted">sessions</text>
+            <text x="263" y="236" text-anchor="middle" class="graph-label-accent">signal</text>
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Featured Session #01 -->
+    <section id="session" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-tag">Upcoming · Session #01</p>
+          <h2>One deep dive before the holidays</h2>
+        </div>
+
+        <article class="session-card">
+          <div class="session-top">
+            <div>
+              <span class="pill">Pre-Christmas Session · Dec 2026</span>
+              <h3>Formal Verification</h3>
+              <p class="session-desc">
+                A hands-on walkthrough of formal verification, proof systems, and where
+                they intersect with modern machine learning. Come ask hard questions,
+                swap ideas, and leave with a rabbit hole to tinker on over the break.
+              </p>
+            </div>
+          </div>
+
+          <dl class="session-meta">
+            <div>
+              <dt>Hosts</dt>
+              <dd>
+                Surya &amp;
+                <a href="https://pracha.me/" target="_blank" rel="noopener noreferrer">Prabakaran Chandran (pracha.me)</a>
+              </dd>
+            </div>
+            <div>
+              <dt>When</dt>
+              <!-- TODO: Replace with exact date, time, and timezone -->
+              <dd>Mid-December 2026 · Date TBA</dd>
+            </div>
+            <div>
+              <dt>Format</dt>
+              <dd>25m breakdown · 20m teardown · 15m open gradients</dd>
+            </div>
+            <div>
+              <dt>Who should join</dt>
+              <dd>Anyone building, reading, or curious about ML</dd>
+            </div>
+          </dl>
+
+          <div class="session-actions">
+            <!-- TODO: Replace href with your Luma / Partiful / Calendar RSVP link -->
+            <a href="https://github.com/backpropagate-ai" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Follow for RSVP Link
+            </a>
+            <span class="session-note">RSVP page &amp; notes repo dropping soon.</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how-it-works" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-tag">Format</p>
+          <h2>Not another dead Discord</h2>
+        </div>
+
+        <div class="cards-grid">
+          <div class="info-card">
+            <span class="card-num">01</span>
+            <h3>Backward pass only</h3>
+            <p>
+              No weekly AI news recaps or polished pitch decks. We trade real mental
+              models, debugging stories, dead ends, and working code.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <span class="card-num">02</span>
+            <h3>60-second gradients</h3>
+            <p>
+              Every session closes with an open mic: take a minute to share a paper,
+              a side project, or a problem you’re stuck on right now.
+            </p>
+          </div>
+
+          <div class="info-card">
+            <span class="card-num">03</span>
+            <h3>Open artifacts</h3>
+            <p>
+              Session notes, links, and experiments are published openly so every
+              discussion compounds into a shared lab notebook.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Get involved -->
+    <section id="involved" class="section">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <p class="section-tag">Get involved</p>
+            <h2>Bring a question, a project, or a 10-minute learning</h2>
+            <p>
+              You don’t need a published paper to participate. Show up to Session #01,
+              suggest a topic for January, or collaborate on an open build with us.
+            </p>
+          </div>
+          <div class="cta-actions">
+            <!-- TODO: Swap with a GitHub Discussions / Tally / Google Form / email link -->
+            <a href="https://github.com/backpropagate-ai" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Join on GitHub
+            </a>
+            <a href="https://pracha.me/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              Visit pracha.me
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">backpropagate<span class="brand-tld">.ai</span></span>
+        <span class="footer-sep">·</span>
+        <span class="footer-status">v0 static page — design &amp; theme evolving</span>
+      </div>
+      <div class="footer-links">
+        <a href="assets/logo/logo-mark.svg">Logo SVG</a>
+        <a href="https://github.com/backpropagate-ai" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://pracha.me/" target="_blank" rel="noopener noreferrer">pracha.me</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Minimal light/dark theme switcher (persists choice, respects system preference)
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("theme-toggle");
+      const saved = localStorage.getItem("bp-theme");
+      if (saved === "light" || saved === "dark") {
+        root.dataset.theme = saved;
+      }
+      btn.addEventListener("click", function () {
+        const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const current = root.dataset.theme || (systemDark ? "dark" : "light");
+        const next = current === "dark" ? "light" : "dark";
+        root.dataset.theme = next;
+        localStorage.setItem("bp-theme", next);
+      });
+    })();
+  </script>
+</body>
+</html>

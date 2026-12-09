@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="backpropagate.ai logo">
+  <g transform="translate(5.5, 11.5) scale(0.82)">
+    <g opacity="0.58">
+      <line x1="65.34" y1="32.18" x2="31.81" y2="24.07" stroke="#141517" stroke-width="2.2" stroke-linecap="round"/>
+      <polygon points="25.89,22.63 34.38,20.68 31.81,24.07 32.55,28.26" fill="#141517"/>
+      <line x1="66.13" y1="40.08" x2="30.67" y2="56.67" stroke="#141517" stroke-width="2.2" stroke-linecap="round"/>
+      <polygon points="25.15,59.25 30.56,52.42 30.67,56.67 33.86,59.48" fill="#141517"/>
+      <line x1="69.23" y1="44.15" x2="26.20" y2="94.81" stroke="#141517" stroke-width="2.2" stroke-linecap="round"/>
+      <polygon points="22.25,99.46 24.33,90.99 26.20,94.81 30.27,96.04" fill="#141517"/>
+      <line x1="69.23" y1="83.85" x2="26.20" y2="33.19" stroke="#141517" stroke-width="2.2" stroke-linecap="round"/>
+      <polygon points="22.25,28.54 30.27,31.96 26.20,33.19 24.33,37.01" fill="#141517"/>
+      <line x1="66.13" y1="87.92" x2="30.67" y2="71.33" stroke="#141517" stroke-width="2.2" stroke-linecap="round"/>
+      <polygon points="25.15,68.75 33.86,68.52 30.67,71.33 30.56,75.58" fill="#141517"/>
+      <line x1="65.34" y1="95.82" x2="31.81" y2="103.93" stroke="#141517" stroke-width="2.2" stroke-linecap="round"/>
+      <polygon points="25.89,105.37 32.55,99.74 31.81,103.93 34.38,107.32" fill="#141517"/>
+    </g>
+    <g>
+      <line x1="116.00" y1="57.18" x2="94.21" y2="44.79" stroke="#141517" stroke-width="2.8" stroke-linecap="round"/>
+      <polygon points="87.95,41.23 98.22,41.78 94.21,44.79 93.68,49.77" fill="#141517"/>
+      <line x1="116.00" y1="70.82" x2="94.21" y2="83.21" stroke="#141517" stroke-width="2.8" stroke-linecap="round"/>
+      <polygon points="87.95,86.77 93.68,78.23 94.21,83.21 98.22,86.22" fill="#141517"/>
+    </g>
+    <circle cx="15.0" cy="20.0" r="7.4" fill="#141517"/>
+    <circle cx="15.0" cy="64.0" r="7.4" fill="#141517"/>
+    <circle cx="15.0" cy="108.0" r="7.4" fill="#141517"/>
+    <circle cx="77.0" cy="35.0" r="8.8" fill="#141517"/>
+    <circle cx="77.0" cy="93.0" r="8.8" fill="#141517"/>
+    <circle cx="128.0" cy="64.0" r="10.6" fill="#141517"/>
+  </g>
+</svg>
