@@ -82,7 +82,36 @@ def card(key: str) -> str:
           </article>"""
 
 
+ON_HOMEPAGE = {"field-lines-1873", "flammarion-1888", "durer-rhinoceros-1515", "loss-landscape-contour"}
+
+
+def plate_figure(p: dict) -> str:
+    import html
+    pid = p["id"]
+    ar = p["aspect"].replace(":", " / ")
+    layers = [f'<span class="plate-ink" style="--m: url(assets/plates/{pid}-ink.png)"></span>']
+    if (ROOT / "assets" / "plates" / f"{pid}-accent.png").exists():
+        layers.append(f'<span class="plate-accent" style="--m: url(assets/plates/{pid}-accent.png)"></span>')
+    src = ""
+    if p.get("commons"):
+        url = "https://commons.wikimedia.org/wiki/" + p["commons"].replace(" ", "_")
+        src = f' · <a href="{url}" target="_blank" rel="noopener noreferrer">Public domain, Wikimedia Commons</a>'
+    tags = [p["treatment"].replace("generated-", "computed · "), p["aspect"]]
+    tag_html = "".join(f'<span class="plate-tag">{html.escape(t)}</span>' for t in tags)
+    if pid in ON_HOMEPAGE:
+        tag_html = '<span class="plate-tag on">on homepage</span>' + tag_html
+    return f"""          <figure class="plate">
+            <div class="plate-art" style="--ar: {ar}" role="img" aria-label="{html.escape(p['title'])}">
+              {''.join(layers)}
+            </div>
+            <figcaption class="plate-cap"><b>{html.escape(p['title'])}</b> · {html.escape(p['credit'])}{src}</figcaption>
+            <div class="plate-meta">{tag_html}</div>
+            <p class="plate-idea">{html.escape(p['idea'])}</p>
+          </figure>"""
+
+
 def main() -> None:
+    import json
     index = (ROOT / "index.html").read_text()
     brand = between(index, '<svg class="brand-mark"', "</svg>", include=False).strip("\n")
     diagram = between(index, '<svg class="hero-graph"', "</svg>", include=True)
@@ -90,9 +119,15 @@ def main() -> None:
     cards = "\n".join(card(k) for k in order)
     assert set(META) == set(palettes.PALETTES), "META and PALETTES disagree"
 
+    annotated = between(index, '<figure class="plate plate--print">', "</figure>", include=True)
+    plates = json.loads((HERE / "plates.json").read_text())
+    gallery = "\n".join(plate_figure(p) for p in plates)
+
     tpl = (HERE / "design-system.template.html").read_text()
     out = (
         tpl.replace("{{BRAND}}", brand)
+        .replace("{{ANNOTATED}}", "          " + annotated)
+        .replace("{{PLATE_GALLERY}}", gallery)
         .replace("{{DIAGRAM}}", "    " + diagram)
         .replace("{{PALETTE_CARDS}}", cards)
     )

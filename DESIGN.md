@@ -92,6 +92,39 @@ Trade-offs are listed on `design-system.html` under "07 · Decision".
 - **Real notation:** maths in mono, only where it is true.
 - **Paper:** a dot grid under the hero (graph paper in Notebook).
 
+## Plates
+
+Public-domain images and figures we compute, dithered to 1-bit masks and coloured by roles:
+the ink is `--forward`, a second ink is `--gradient`. Plates follow the palette and dark mode
+(line art turns into chalk on slate). A plate is two CSS-masked layers, so there are no coloured
+image files to keep in sync.
+
+| File | What it is |
+|---|---|
+| `design/plates.json` | Source of truth: Commons file, licence, credit, crop, treatment, aspect, the idea it carries |
+| `design/build_plates.py` | Builds `assets/plates/<id>-ink.png` and, for two-ink plates, `<id>-accent.png` |
+| `design/.plate-cache/` | Downloaded source images (gitignored). Fetch the Commons files listed in the manifest here. |
+
+```sh
+python3 design/build_plates.py   # needs Pillow and numpy
+```
+
+Treatments: `mono` (one ink), `riso` (shadows in ink, midtones in accent), `duotone` (the
+source's own red marks in accent), and `generated-contour` / `generated-hachure` (a computed
+loss landscape with gradient-descent paths in accent).
+
+Rules:
+- **One ink by default.** A second ink only when it means something: Rosenblatt's red cells, the
+  descent paths, the field lines.
+- **At most one annotated plate per page** (`.plate--print` with `svg.plate-ann` marks and
+  `.ann-label` labels). One-ink plate, marks in `--gradient`, and every label must be true.
+- **Credit every plate:** title, maker, year and a link to its Commons page. Public domain or
+  computed by us, nothing else.
+- **Two shapes:** 2:1 for figures and panels, 5:1 strips for section bands. Masks under ~30 KB.
+
+On the homepage: the annotated 1873 field-lines print (About), the Flammarion strip (Sessions),
+Dürer's Rhinoceros (Notes) and the computed loss landscape (Open experiments).
+
 ## Rules
 
 Do:
