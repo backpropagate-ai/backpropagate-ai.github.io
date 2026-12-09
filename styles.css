@@ -1,22 +1,28 @@
 /* ==========================================================================
-   backpropagate.ai — Editable Theme Tokens
-   Tweak the variables below to experiment with colors, fonts, and spacing.
+   backpropagate.ai — Design tokens
+   Semantic roles, not raw colours. See DESIGN.md for what each role means.
+   Defaults below are the Carbon palette; palettes.css holds the options
+   under review (generated from design/palettes.py).
    ========================================================================== */
 
 :root {
-  /* Paper & Carbon — Light theme */
+  /* Colour roles: Carbon, light */
   --bg: #f8f7f4;
   --surface: #ffffff;
   --surface-subtle: #f1efe9;
-  --text: #141517;
-  --text-muted: #6b6f76;
   --border: #e5e2db;
   --border-strong: #d3cfc5;
-  --accent: #141517;
-  --accent-hover: #2d3036;
-  --accent-fg: #f8f7f4;
-  --accent-soft: rgba(20, 21, 23, 0.07);
   --grid-dot: rgba(20, 21, 23, 0.08);
+  --text: #141517;
+  --text-muted: #6b6f76;
+  --forward: #141517;
+  --gradient: #141517;
+  --gradient-fg: #f8f7f4;
+  --loss: #141517;
+  --loss-fg: #f8f7f4;
+  --action: #141517;
+  --action-hover: #2d3036;
+  --action-fg: #f8f7f4;
   --shadow: 0 10px 30px rgba(20, 21, 23, 0.05);
 
   /* Typography */
@@ -31,19 +37,23 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    /* Paper & Carbon — Dark theme */
+    /* Colour roles: Carbon, dark */
     --bg: #0d0e11;
     --surface: #14161b;
     --surface-subtle: #1b1e25;
-    --text: #f3f4f6;
-    --text-muted: #8e939e;
     --border: #23262e;
     --border-strong: #353945;
-    --accent: #f3f4f6;
-    --accent-hover: #d7dae0;
-    --accent-fg: #0d0e11;
-    --accent-soft: rgba(243, 244, 246, 0.10);
     --grid-dot: rgba(255, 255, 255, 0.08);
+    --text: #f3f4f6;
+    --text-muted: #8e939e;
+    --forward: #f3f4f6;
+    --gradient: #f3f4f6;
+    --gradient-fg: #0d0e11;
+    --loss: #f3f4f6;
+    --loss-fg: #0d0e11;
+    --action: #f3f4f6;
+    --action-hover: #d7dae0;
+    --action-fg: #0d0e11;
     --shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
   }
 }
@@ -52,16 +62,32 @@
   --bg: #0d0e11;
   --surface: #14161b;
   --surface-subtle: #1b1e25;
-  --text: #f3f4f6;
-  --text-muted: #8e939e;
   --border: #23262e;
   --border-strong: #353945;
-  --accent: #f3f4f6;
-  --accent-hover: #d7dae0;
-  --accent-fg: #0d0e11;
-  --accent-soft: rgba(243, 244, 246, 0.10);
   --grid-dot: rgba(255, 255, 255, 0.08);
+  --text: #f3f4f6;
+  --text-muted: #8e939e;
+  --forward: #f3f4f6;
+  --gradient: #f3f4f6;
+  --gradient-fg: #0d0e11;
+  --loss: #f3f4f6;
+  --loss-fg: #0d0e11;
+  --action: #f3f4f6;
+  --action-hover: #d7dae0;
+  --action-fg: #0d0e11;
   --shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+}
+
+/* Derived roles. Declared on every palette scope so they follow the local palette.
+   The decay ramp is the gradient fading into the surface: 100 / 70 / 45 / 24 %. */
+:root,
+[data-palette] {
+  --gradient-soft: color-mix(in srgb, var(--gradient) 9%, transparent);
+  --decay-1: var(--gradient);
+  --decay-2: color-mix(in srgb, var(--gradient) 70%, var(--surface));
+  --decay-3: color-mix(in srgb, var(--gradient) 45%, var(--surface));
+  --decay-4: color-mix(in srgb, var(--gradient) 24%, var(--surface));
+  --forward-faint: color-mix(in srgb, var(--forward) 14%, transparent);
 }
 
 /* ==========================================================================
@@ -106,7 +132,7 @@ a {
 }
 
 .accent {
-  color: var(--accent);
+  color: var(--gradient);
 }
 
 .container {
@@ -231,7 +257,7 @@ a {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--gradient);
 }
 
 h1 {
@@ -258,6 +284,8 @@ h1 {
 /* Buttons */
 
 .btn {
+  font-family: inherit;
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -275,12 +303,12 @@ h1 {
 }
 
 .btn-primary {
-  background: var(--accent);
-  color: var(--accent-fg);
+  background: var(--action);
+  color: var(--action-fg);
 }
 
 .btn-primary:hover {
-  background: var(--accent-hover);
+  background: var(--action-hover);
 }
 
 .btn-secondary {
@@ -316,7 +344,7 @@ h1 {
   display: block;
   width: 100%;
   height: auto;
-  color: var(--accent);
+  color: var(--text);
 }
 
 .graph-caption {
@@ -329,23 +357,22 @@ h1 {
   color: var(--text-muted);
 }
 
-/* Backprop diagram: forward edges are faint, gradients flow right-to-left
-   and fade layer by layer (a nod to the logo's "Solid + Decay"). */
+/* Backprop diagram. Roles: --forward for the forward pass (faint),
+   --gradient for the backward pass, fading through the decay ramp as it
+   travels back, --loss for where the signal starts. */
 
 .bp-fwd line,
 .bp-fwd-sample {
-  stroke: currentColor;
-  stroke-opacity: 0.13;
+  stroke: var(--forward-faint);
   stroke-width: 1;
 }
 
 .bp-fwd-sample {
-  stroke-opacity: 0.4;
+  stroke: var(--text-muted);
 }
 
 .bp-grad line,
 .bp-grad-sample {
-  stroke: currentColor;
   stroke-width: 1.3;
   stroke-linecap: round;
   stroke-dasharray: 2 6;
@@ -353,9 +380,9 @@ h1 {
 }
 
 .bp-grad.l3 line,
-.bp-grad-sample { stroke-opacity: 0.75; }
-.bp-grad.l2 line { stroke-opacity: 0.45; }
-.bp-grad.l1 line { stroke-opacity: 0.24; }
+.bp-grad-sample { stroke: var(--decay-2); }
+.bp-grad.l2 line { stroke: var(--decay-3); }
+.bp-grad.l1 line { stroke: var(--decay-4); }
 
 /* Lines are drawn left-to-right, so a growing dash offset moves dashes leftward. */
 @keyframes bp-flow {
@@ -368,24 +395,28 @@ h1 {
 }
 
 .bp-path {
-  stroke: currentColor;
+  stroke: var(--gradient);
   stroke-width: 2;
   stroke-linecap: round;
 }
 
-.bp-head,
+.bp-head {
+  fill: var(--gradient);
+}
+
 .bp-loss {
-  fill: currentColor;
+  fill: var(--loss);
 }
 
 .bp-node {
   fill: var(--surface);
-  stroke: currentColor;
+  stroke: var(--forward);
   stroke-width: 1.5;
 }
 
 .bp-node.on {
-  fill: currentColor;
+  fill: var(--gradient);
+  stroke: var(--gradient);
 }
 
 .bp-w {
@@ -393,7 +424,7 @@ h1 {
   font-size: 12px;
   font-style: italic;
   font-weight: 700;
-  fill: currentColor;
+  fill: var(--gradient);
   paint-order: stroke;
   stroke: var(--surface);
   stroke-width: 4px;
@@ -403,8 +434,7 @@ h1 {
 .bp-glabel {
   font-family: var(--font-mono);
   font-size: 10.5px;
-  fill: currentColor;
-  fill-opacity: 0.8;
+  fill: var(--gradient);
 }
 
 .bp-rule {
@@ -417,7 +447,12 @@ h1 {
   font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 600;
-  fill: currentColor;
+  fill: var(--text);
+}
+
+/* Logo mark: nodes stay ink, the backward arrows take the gradient colour. */
+.mark-grad {
+  color: var(--gradient);
 }
 
 .graph-label-muted {
@@ -430,7 +465,7 @@ h1 {
   font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 600;
-  fill: var(--accent);
+  fill: var(--gradient);
 }
 
 .graph-node-text {
@@ -444,7 +479,7 @@ h1 {
   font-family: var(--font-mono);
   font-size: 15px;
   font-weight: 700;
-  fill: var(--accent-fg);
+  fill: var(--loss-fg);
 }
 
 /* ==========================================================================
@@ -467,7 +502,7 @@ h1 {
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--gradient);
 }
 
 h2 {
@@ -492,8 +527,8 @@ h2 {
   margin-bottom: 12px;
   padding: 4px 10px;
   border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--gradient-soft);
+  color: var(--text);
   font-family: var(--font-mono);
   font-size: 0.76rem;
   font-weight: 600;
@@ -537,12 +572,12 @@ h2 {
 
 .session-meta a {
   text-decoration: underline;
-  text-decoration-color: var(--accent);
+  text-decoration-color: var(--gradient);
   text-underline-offset: 3px;
 }
 
 .session-meta a:hover {
-  color: var(--accent);
+  color: var(--gradient);
 }
 
 .session-fine {
@@ -576,7 +611,7 @@ h2 {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--gradient);
 }
 
 .next-up a {
@@ -624,7 +659,7 @@ h2 {
   font-family: var(--font-mono);
   font-size: 0.8rem;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--gradient);
 }
 
 .info-card h3 {
@@ -656,7 +691,7 @@ h2 {
 }
 
 .story a:hover {
-  text-decoration-color: var(--accent);
+  text-decoration-color: var(--gradient);
 }
 
 .pillar {
@@ -822,6 +857,73 @@ h2 {
 
 .footer-links a:hover {
   color: var(--text);
+}
+
+/* ==========================================================================
+   Palette details
+   ========================================================================== */
+
+/* Notebook: graph-paper lines instead of dots */
+:root[data-palette="notebook"] .bg-grid {
+  background-image:
+    linear-gradient(var(--grid-dot) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-dot) 1px, transparent 1px);
+}
+
+/* Local-only palette switcher (built by theme.js on localhost) */
+.palette-switcher {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+}
+
+.ps-label {
+  padding: 0 8px 0 6px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.ps-option {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.ps-option:hover {
+  background: var(--surface-subtle);
+}
+
+.ps-option[aria-pressed="true"] {
+  background: var(--action);
+  color: var(--action-fg);
+}
+
+.ps-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gradient);
+  box-shadow: 0 0 0 1.5px var(--loss);
 }
 
 /* ==========================================================================

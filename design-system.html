@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design system — backpropagate.ai</title>
+  <meta name="description" content="Colours, type and components for backpropagate.ai. Draft: palette under review.">
+  <meta name="robots" content="noindex">
+  <!-- GENERATED from design/design-system.template.html by design/build_design_page.py -->
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="any">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="palettes.css">
+  <script src="theme.js"></script>
+
+  <style>
+    .ds-hero { padding: 64px 0 20px; }
+    .ds-hero h1 { max-width: 22ch; }
+    .ds-hero .lead { max-width: 64ch; }
+    .ds-status {
+      display: inline-flex; gap: 8px; align-items: center;
+      font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted);
+    }
+    .ds-status b { color: var(--text); font-weight: 600; }
+    .ds-sub { margin: 10px 0 0; color: var(--text-muted); max-width: 68ch; }
+
+    /* Palette cards: each card carries its own data-palette, so its
+       descendants resolve every role in that palette. */
+    .pal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .pal-card {
+      display: flex; flex-direction: column; gap: 14px;
+      padding: 20px; border-radius: var(--radius);
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      transition: outline-color 0.15s ease;
+      outline: 2px solid transparent; outline-offset: 3px;
+    }
+    .pal-card.is-active { outline-color: var(--gradient); }
+    .pal-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .pal-head h3 { margin: 0; font-size: 1.3rem; letter-spacing: -0.02em; }
+    .pal-kind {
+      font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted);
+    }
+    .pal-active-tag { display: none; color: var(--gradient); }
+    .pal-card.is-active .pal-active-tag { display: inline; }
+    .pal-idea { margin: 0; font-size: 0.92rem; color: var(--text-muted); }
+    .pal-figure, .pal-sample {
+      border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface);
+    }
+    .pal-figure { padding: 10px 12px 4px; }
+    .pal-sample { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 16px; }
+    .pal-sample .section-tag { margin: 0; }
+    .pal-sample .pill { margin: 0; }
+    .pal-h { margin: 0; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.15; }
+    .pal-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pal-row .btn { padding: 8px 14px; font-size: 0.84rem; }
+    .pal-chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+    .chip { height: 30px; border-radius: 6px; border: 1px solid var(--border); }
+    .chip-label { display: block; margin-top: 4px; font-family: var(--font-mono); font-size: 0.64rem; color: var(--text-muted); }
+    .ramp { display: grid; grid-template-columns: repeat(4, 1fr); height: 10px; border-radius: 999px; overflow: hidden; }
+    .ramp span:nth-child(1) { background: var(--decay-1); }
+    .ramp span:nth-child(2) { background: var(--decay-2); }
+    .ramp span:nth-child(3) { background: var(--decay-3); }
+    .ramp span:nth-child(4) { background: var(--decay-4); }
+    .ramp-label { display: flex; justify-content: space-between; margin-top: 4px; font-family: var(--font-mono); font-size: 0.64rem; color: var(--text-muted); }
+    .pal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+    .pal-actions .btn { padding: 8px 14px; font-size: 0.84rem; }
+
+    /* Tokens */
+    .tok-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .tok-group { padding: 20px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); }
+    .tok-group h3 { margin: 0 0 10px; font-size: 1rem; }
+    .tok {
+      display: grid; grid-template-columns: 34px 10rem 1fr;
+      grid-template-areas: "sw name use" "sw val use";
+      align-items: center; column-gap: 14px; row-gap: 2px;
+      padding: 10px 0; border-top: 1px solid var(--border); font-size: 0.86rem;
+    }
+    .tok-sw { grid-area: sw; width: 34px; height: 28px; border-radius: 6px; border: 1px solid var(--border); }
+    .tok code { grid-area: name; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; }
+    .tok-val { grid-area: val; font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-muted); }
+    .tok-use { grid-area: use; color: var(--text-muted); line-height: 1.45; }
+
+    /* Type */
+    .type-row {
+      display: grid; grid-template-columns: 15rem 1fr; gap: 24px; align-items: baseline;
+      padding: 18px 0; border-top: 1px solid var(--border);
+    }
+    .type-meta { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); line-height: 1.5; }
+    .type-meta b { display: block; color: var(--text); font-weight: 600; }
+    .t-display { font-size: clamp(2rem, 4.2vw, 3.1rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.12; }
+    .t-h2 { font-size: clamp(1.5rem, 2.8vw, 2rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
+    .t-h3 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.025em; }
+    .t-body { max-width: 60ch; }
+    .t-label { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gradient); }
+    .t-math { font-family: var(--font-mono); font-size: 0.95rem; font-weight: 600; }
+
+    /* Motifs */
+    .motif-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+    .motif { padding: 20px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); }
+    .motif h3 { margin: 14px 0 6px; font-size: 1rem; }
+    .motif p { margin: 0; font-size: 0.88rem; color: var(--text-muted); }
+    .motif-art { height: 64px; display: flex; align-items: center; justify-content: center; border-radius: var(--radius-sm); background: var(--surface-subtle); }
+    .motif-art .ramp { width: 80%; height: 14px; }
+    .motif-dots { width: 100%; height: 100%; border-radius: var(--radius-sm); background-image: radial-gradient(var(--grid-dot) 1.4px, transparent 1.4px); background-size: 14px 14px; }
+    :root[data-palette="notebook"] .motif-dots {
+      background-image: linear-gradient(var(--grid-dot) 1px, transparent 1px), linear-gradient(90deg, var(--grid-dot) 1px, transparent 1px);
+    }
+
+    /* Components */
+    .comp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .comp { padding: 20px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); }
+    .comp > .type-meta { margin-bottom: 14px; }
+    .comp .pal-row { gap: 10px; }
+    .comp .info-card { background: var(--bg); }
+    .comp .next-up { margin: 0; }
+
+    /* Rules + decision */
+    .rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .rules ul { margin: 0; padding-left: 1.1rem; }
+    .rules li { margin: 0 0 10px; color: var(--text-muted); }
+    .rules li b { color: var(--text); font-weight: 600; }
+    .rules h3 { margin: 0 0 12px; font-size: 1rem; }
+    .decision { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .decision th, .decision td { text-align: left; vertical-align: top; padding: 12px 14px; border-top: 1px solid var(--border); }
+    .decision th { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); font-weight: 600; }
+    .decision td:first-child { font-weight: 600; white-space: nowrap; }
+    .decision td { color: var(--text-muted); }
+    .decision td:first-child { color: var(--text); }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+
+    @media (max-width: 860px) {
+      .pal-grid, .tok-groups, .comp-grid, .rules { grid-template-columns: 1fr; }
+      .motif-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .type-row { grid-template-columns: 1fr; gap: 6px; }
+      .tok { grid-template-columns: 34px 1fr; grid-template-areas: "sw name" "sw val" ". use"; }
+    }
+  </style>
+</head>
+<body data-no-switcher>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="backpropagate.ai home">
+        <svg class="brand-mark" viewBox="0 0 144 128" fill="none" aria-hidden="true">
+        <svg class="brand-mark" viewBox="0 0 144 128" fill="none" aria-hidden="true">
+    <g class="mark-grad" opacity="0.6">
+      <line x1="65.34" y1="32.18" x2="32.11" y2="24.14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <polygon points="25.89,22.63 34.81,20.58 32.11,24.14 32.88,28.54" fill="currentColor"/>
+      <line x1="66.13" y1="40.08" x2="30.95" y2="56.54" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <polygon points="25.15,59.25 30.83,52.08 30.95,56.54 34.30,59.49" fill="currentColor"/>
+      <line x1="69.23" y1="44.15" x2="26.40" y2="94.58" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <polygon points="22.25,99.46 24.43,90.57 26.40,94.58 30.67,95.87" fill="currentColor"/>
+      <line x1="69.23" y1="83.85" x2="26.40" y2="33.42" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <polygon points="22.25,28.54 30.67,32.13 26.40,33.42 24.43,37.43" fill="currentColor"/>
+      <line x1="66.13" y1="87.92" x2="30.95" y2="71.46" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <polygon points="25.15,68.75 34.30,68.51 30.95,71.46 30.83,75.92" fill="currentColor"/>
+      <line x1="65.34" y1="95.82" x2="32.11" y2="103.86" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      <polygon points="25.89,105.37 32.88,99.46 32.11,103.86 34.81,107.42" fill="currentColor"/>
+    </g>
+    <g class="mark-grad">
+      <line x1="116.00" y1="57.18" x2="94.52" y2="44.97" stroke="currentColor" stroke-width="3.1" stroke-linecap="round"/>
+      <polygon points="87.95,41.23 98.74,41.80 94.52,44.97 93.96,50.20" fill="currentColor"/>
+      <line x1="116.00" y1="70.82" x2="94.52" y2="83.03" stroke="currentColor" stroke-width="3.1" stroke-linecap="round"/>
+      <polygon points="87.95,86.77 93.96,77.80 94.52,83.03 98.74,86.20" fill="currentColor"/>
+    </g>
+    <circle cx="15.0" cy="20.0" r="7.4" fill="currentColor"/>
+    <circle cx="15.0" cy="64.0" r="7.4" fill="currentColor"/>
+    <circle cx="15.0" cy="108.0" r="7.4" fill="currentColor"/>
+    <circle cx="77.0" cy="35.0" r="8.8" fill="currentColor"/>
+    <circle cx="77.0" cy="93.0" r="8.8" fill="currentColor"/>
+    <circle cx="128.0" cy="64.0" r="10.6" fill="currentColor"/>
+        
+        </svg>
+        <span class="brand-name">backpropagate<span class="brand-tld">.ai</span></span>
+      </a>
+      <nav class="nav" aria-label="Design system">
+        <a href="#palettes">Palettes</a>
+        <a href="#tokens">Tokens</a>
+        <a href="#type">Type</a>
+        <a href="#components">Components</a>
+        <a href="#rules">Rules</a>
+        <a href="index.html">&larr; Site</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light / dark theme">
+          <span class="theme-icon" aria-hidden="true">◐</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="ds-hero">
+      <div class="container">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Design system · v0 draft</p>
+        <h1>The forward pass stays quiet. The backward pass carries the signal.</h1>
+        <p class="lead">
+          Colours, type and components for backpropagate.ai, built from that one idea.
+          Four palette directions are open. Pick one; the others get deleted.
+        </p>
+        <p class="ds-status">Status: <b>palette decision pending</b> · Surya Ganesh &amp; Prabakaran Chandran</p>
+      </div>
+    </section>
+
+    <!-- 01 Palettes -->
+    <section id="palettes" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-tag">01 · Palettes</p>
+          <h2>Four directions, one set of roles</h2>
+          <p class="ds-sub">
+            Every palette fills the same roles (<code>--forward</code>, <code>--gradient</code>,
+            <code>--loss</code> and the surfaces), so only the colours change, never the layout.
+            Each card is drawn in its own palette. Press ◐ to see all four in dark.
+          </p>
+        </div>
+
+        <div class="pal-grid">
+          <article class="pal-card" data-palette="carbon">
+            <div class="pal-head">
+              <h3>Carbon</h3>
+              <span class="pal-kind"><span class="pal-active-tag">active · </span>current</span>
+            </div>
+            <p class="pal-idea">Ink on paper. The gradient is ink too, told apart only by the decay ramp. Quiet and typographic.</p>
+            <div class="pal-figure" data-diagram></div>
+            <div class="pal-sample">
+              <span class="section-tag">Sessions · monthly</span>
+              <p class="pal-h">Everyone shares the forward pass. <span class="accent">We share the gradients.</span></p>
+              <span class="pill">Seminar + discussion · Dec 2026</span>
+              <div class="pal-row">
+                <a class="btn btn-primary" href="#palettes">Primary</a>
+                <a class="btn btn-secondary" href="#palettes">Secondary &rarr;</a>
+              </div>
+            </div>
+            <div class="pal-chips">
+              <div><div class="chip" style="background: var(--bg)"></div><span class="chip-label">bg</span></div>
+              <div><div class="chip" style="background: var(--surface)"></div><span class="chip-label">surface</span></div>
+              <div><div class="chip" style="background: var(--text)"></div><span class="chip-label">text</span></div>
+              <div><div class="chip" style="background: var(--gradient)"></div><span class="chip-label">gradient</span></div>
+              <div><div class="chip" style="background: var(--loss)"></div><span class="chip-label">loss</span></div>
+            </div>
+            <div>
+              <div class="ramp" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <div class="ramp-label"><span>decay-1</span><span>decay-4</span></div>
+            </div>
+            <div class="pal-actions">
+              <button type="button" class="btn btn-primary" data-use-palette="carbon">Use on this page</button>
+              <a class="btn btn-secondary" href="index.html?palette=carbon">Preview homepage &rarr;</a>
+            </div>
+          </article>
+          <article class="pal-card" data-palette="ember">
+            <div class="pal-head">
+              <h3>Ember</h3>
+              <span class="pal-kind"><span class="pal-active-tag">active · </span>warm · one accent</span>
+            </div>
+            <p class="pal-idea">The error signal as heat. One ember orange flows back through warm paper and ink; the only colour on the page is the backward pass.</p>
+            <div class="pal-figure" data-diagram></div>
+            <div class="pal-sample">
+              <span class="section-tag">Sessions · monthly</span>
+              <p class="pal-h">Everyone shares the forward pass. <span class="accent">We share the gradients.</span></p>
+              <span class="pill">Seminar + discussion · Dec 2026</span>
+              <div class="pal-row">
+                <a class="btn btn-primary" href="#palettes">Primary</a>
+                <a class="btn btn-secondary" href="#palettes">Secondary &rarr;</a>
+              </div>
+            </div>
+            <div class="pal-chips">
+              <div><div class="chip" style="background: var(--bg)"></div><span class="chip-label">bg</span></div>
+              <div><div class="chip" style="background: var(--surface)"></div><span class="chip-label">surface</span></div>
+              <div><div class="chip" style="background: var(--text)"></div><span class="chip-label">text</span></div>
+              <div><div class="chip" style="background: var(--gradient)"></div><span class="chip-label">gradient</span></div>
+              <div><div class="chip" style="background: var(--loss)"></div><span class="chip-label">loss</span></div>
+            </div>
+            <div>
+              <div class="ramp" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <div class="ramp-label"><span>decay-1</span><span>decay-4</span></div>
+            </div>
+            <div class="pal-actions">
+              <button type="button" class="btn btn-primary" data-use-palette="ember">Use on this page</button>
+              <a class="btn btn-secondary" href="index.html?palette=ember">Preview homepage &rarr;</a>
+            </div>
+          </article>
+          <article class="pal-card" data-palette="notebook">
+            <div class="pal-head">
+              <h3>Notebook</h3>
+              <span class="pal-kind"><span class="pal-active-tag">active · </span>two-colour</span>
+            </div>
+            <p class="pal-idea">A shared lab notebook. Fountain-pen blue for what we learned, red pencil for what broke (the loss). Graph-paper background.</p>
+            <div class="pal-figure" data-diagram></div>
+            <div class="pal-sample">
+              <span class="section-tag">Sessions · monthly</span>
+              <p class="pal-h">Everyone shares the forward pass. <span class="accent">We share the gradients.</span></p>
+              <span class="pill">Seminar + discussion · Dec 2026</span>
+              <div class="pal-row">
+                <a class="btn btn-primary" href="#palettes">Primary</a>
+                <a class="btn btn-secondary" href="#palettes">Secondary &rarr;</a>
+              </div>
+            </div>
+            <div class="pal-chips">
+              <div><div class="chip" style="background: var(--bg)"></div><span class="chip-label">bg</span></div>
+              <div><div class="chip" style="background: var(--surface)"></div><span class="chip-label">surface</span></div>
+              <div><div class="chip" style="background: var(--text)"></div><span class="chip-label">text</span></div>
+              <div><div class="chip" style="background: var(--gradient)"></div><span class="chip-label">gradient</span></div>
+              <div><div class="chip" style="background: var(--loss)"></div><span class="chip-label">loss</span></div>
+            </div>
+            <div>
+              <div class="ramp" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <div class="ramp-label"><span>decay-1</span><span>decay-4</span></div>
+            </div>
+            <div class="pal-actions">
+              <button type="button" class="btn btn-primary" data-use-palette="notebook">Use on this page</button>
+              <a class="btn btn-secondary" href="index.html?palette=notebook">Preview homepage &rarr;</a>
+            </div>
+          </article>
+          <article class="pal-card" data-palette="chalk">
+            <div class="pal-head">
+              <h3>Chalk</h3>
+              <span class="pal-kind"><span class="pal-active-tag">active · </span>dark-first</span>
+            </div>
+            <p class="pal-idea">The seminar blackboard. Chalk white on slate, chalk yellow for gradients, chalk pink for the loss. Light mode becomes a whiteboard with amber marker.</p>
+            <div class="pal-figure" data-diagram></div>
+            <div class="pal-sample">
+              <span class="section-tag">Sessions · monthly</span>
+              <p class="pal-h">Everyone shares the forward pass. <span class="accent">We share the gradients.</span></p>
+              <span class="pill">Seminar + discussion · Dec 2026</span>
+              <div class="pal-row">
+                <a class="btn btn-primary" href="#palettes">Primary</a>
+                <a class="btn btn-secondary" href="#palettes">Secondary &rarr;</a>
+              </div>
+            </div>
+            <div class="pal-chips">
+              <div><div class="chip" style="background: var(--bg)"></div><span class="chip-label">bg</span></div>
+              <div><div class="chip" style="background: var(--surface)"></div><span class="chip-label">surface</span></div>
+              <div><div class="chip" style="background: var(--text)"></div><span class="chip-label">text</span></div>
+              <div><div class="chip" style="background: var(--gradient)"></div><span class="chip-label">gradient</span></div>
+              <div><div class="chip" style="background: var(--loss)"></div><span class="chip-label">loss</span></div>
+            </div>
+            <div>
+              <div class="ramp" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <div class="ramp-label"><span>decay-1</span><span>decay-4</span></div>
+            </div>
+            <div class="pal-actions">
+              <button type="button" class="btn btn-primary" data-use-palette="chalk">Use on this page</button>
+              <a class="btn btn-secondary" href="index.html?palette=chalk">Preview homepage &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 Tokens -->
+    <section id="tokens" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-tag">02 · Tokens</p>
+          <h2>Roles in the active palette: <span id="active-name" class="accent">carbon</span></h2>
+          <p class="ds-sub">Values update when you switch palette or theme. Use roles in CSS, never raw hex.</p>
+        </div>
+
+        <div class="tok-groups">
+          <div class="tok-group">
+            <h3>Signal</h3>
+            <div class="tok"><span class="tok-sw" data-swatch style="background: var(--forward)"></span><code>--forward</code><span class="tok-val"></span><span class="tok-use">Forward pass. Diagram edges and nodes. Always quiet.</span></div>
+            <div class="tok"><span class="tok-sw" data-swatch style="background: var(--gradient)"></span><code>--gradient</code><span class="tok-val"></span><span class="tok-use">Backward pass. Section tags, numbers, headline accent, diagram gradients, logo arrows.</span></div>
+            <div class="tok"><span class="tok-sw" data-swatch style="background: var(--gradient-soft)"></span><code>--gradient-soft</code><span class="tok-val"></span><span class="tok-use">Tint for pills and highlights.</span></div>
+            <div class="tok"><span class="tok-sw" data-swatch style="background: var(--loss)"></span><code>--loss</code><span class="tok-val"></span><span class="tok-use">Where the signal starts: the loss node; later, "what broke" markers in notes.</span></div>
+          </div>
+
+          <div class="tok-group">
+            <h3>Decay ramp</h3>
+            <div class="tok"><span class="tok-sw" data-swatch style="background: var(--decay-1)"></span><code>--decay-1</code><span class="tok-val"></span><span class="tok-use">100% gradient. Closest to the loss. The only step used for text.</span></div>
+            <div class="tok"><span class="tok-sw" data-swatch style="background: var(--decay-2)"></span><code>--decay-2</code><span class="tok-val"></span><span class="tok-use">70%. Lines and fills only.</span></div>
+            <div class="tok"><span class="tok-sw" data-swatch style="background: var(--decay-3)"></span><code>--decay-3</code><span class="tok-val"></span><span class="tok-use">45%. Lines and fills only.</span></div>
+            <div class="tok"><span class="tok-sw" data-swatch style="background: var(--decay-4)"></span><code>--decay-4</code><span class="tok-val"></span><span class="tok-use">24%. Deepest layer; lines and fills only.</span></div>
+          </div>
+
+          <div class="tok-group">
+            <h3>Surfaces</h3>
+            <div class="tok"><span class="tok-sw" data-swatch style="background: var(--bg)"></span><code>--bg</code><span class="tok-val"></span><span class="tok-use">Page background.</span></div>
+            <div class="tok"><span class="tok-sw" data-swatch style="background: var(--surface)"></span><code>--surface</code><span class="tok-val"></span><span class="tok-use">Cards, panels, the diagram card.</span></div>
+            <div class="tok"><span class="tok-sw" data-swatch style="background: var(--surface-subtle)"></span><code>--surface-subtle</code><span class="tok-val"></span><span class="tok-use">Hover states and insets.</span></div>
+            <div class="tok"><span class="tok-sw" data-swatch style="background: var(--border)"></span><code>--border</code><span class="tok-val"></span><span class="tok-use">Card edges and dividers.</span></div>
+            <div class="tok"><span class="tok-sw" data-swatch style="background: var(--border-strong)"></span><code>--border-strong</code><span class="tok-val"></span><span class="tok-use">Hover edges, dashed placeholders.</span></div>
+          </div>
+
+          <div class="tok-group">
+            <h3>Ink &amp; action</h3>
+            <div class="tok"><span class="tok-sw" data-swatch style="background: var(--text)"></span><code>--text</code><span class="tok-val"></span><span class="tok-use">Headings and body.</span></div>
+            <div class="tok"><span class="tok-sw" data-swatch style="background: var(--text-muted)"></span><code>--text-muted</code><span class="tok-val"></span><span class="tok-use">Secondary copy and metadata. AA on bg and surface.</span></div>
+            <div class="tok"><span class="tok-sw" data-swatch style="background: var(--action)"></span><code>--action</code><span class="tok-val"></span><span class="tok-use">Primary buttons. Ink, so the accent keeps one meaning.</span></div>
+            <div class="tok"><span class="tok-sw" data-swatch style="background: var(--action-hover)"></span><code>--action-hover</code><span class="tok-val"></span><span class="tok-use">Primary button hover.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 Type -->
+    <section id="type" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-tag">03 · Type</p>
+          <h2>Inter for reading, JetBrains Mono for labels and maths</h2>
+        </div>
+
+        <div class="type-row">
+          <div class="type-meta"><b>Display</b>Inter 700 · clamp(2rem, 4.2vw, 3.1rem) · −0.035em</div>
+          <div class="t-display">Everyone shares the forward pass. <span class="accent">We share the gradients.</span></div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta"><b>Section heading</b>Inter 700 · clamp(1.5rem, 2.8vw, 2rem) · −0.03em</div>
+          <div class="t-h2">One deep dive before the holidays</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta"><b>Card heading</b>Inter 700 · 1.08–1.6rem · −0.025em</div>
+          <div class="t-h3">Formal Verification</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta"><b>Body</b>Inter 400 · 16px / 1.6 · muted for secondary copy</div>
+          <p class="t-body" style="margin:0">A hands-on walkthrough of formal verification, proof systems, and where they intersect with modern machine learning.</p>
+        </div>
+        <div class="type-row">
+          <div class="type-meta"><b>Label</b>JetBrains Mono 600 · 0.78rem · uppercase · 0.08em · --gradient</div>
+          <div class="t-label">Sessions · monthly</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta"><b>Maths &amp; metadata</b>JetBrains Mono 400–600 · 11–15px</div>
+          <div class="t-math">∂L/∂w = Σₖ ∂L/∂ŷₖ · ∂ŷₖ/∂h₂ · ∂h₂/∂w</div>
+        </div>
+        <div class="type-row">
+          <div class="type-meta"><b>Open question</b>Reading face for long notes</div>
+          <p class="t-body" style="margin:0;color:var(--text-muted)">Notes and blog posts may want a serif for long reading. Decide when the first note ships.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Motifs -->
+    <section id="motifs" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-tag">04 · Motifs</p>
+          <h2>Four marks the brand is built from</h2>
+        </div>
+        <div class="motif-grid">
+          <div class="motif">
+            <div class="motif-art"><div class="ramp" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div>
+            <h3>Decay</h3>
+            <p>Gradients fade as they travel back. Use the ramp for depth: deeper layers, older items, secondary lines.</p>
+          </div>
+          <div class="motif">
+            <div class="motif-art">
+              <svg width="120" height="30" viewBox="0 0 120 30" aria-hidden="true">
+                <line x1="112" y1="15" x2="18" y2="15" style="stroke: var(--gradient)" stroke-width="2.5" stroke-linecap="round"/>
+                <polygon points="6,15 17,10 14.5,15 17,20" style="fill: var(--gradient)"/>
+              </svg>
+            </div>
+            <h3>Backward arrow</h3>
+            <p>Arrows point back, with the logo's notched head. The forward pass is a plain faint line with no arrowhead.</p>
+          </div>
+          <div class="motif">
+            <div class="motif-art"><span class="t-math" style="font-size:1.4rem">∂L/∂w</span></div>
+            <h3>Real notation</h3>
+            <p>Maths is set in mono and only where it is true: real equations, never decoration.</p>
+          </div>
+          <div class="motif">
+            <div class="motif-art"><div class="motif-dots" aria-hidden="true"></div></div>
+            <h3>Paper</h3>
+            <p>A dot grid (graph paper in Notebook) under the hero, fading out as the page scrolls.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 Components -->
+    <section id="components" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-tag">05 · Components</p>
+          <h2>What the pages are made of</h2>
+        </div>
+        <div class="comp-grid">
+          <div class="comp">
+            <div class="type-meta"><b>Buttons</b>.btn-primary uses --action · .btn-secondary · aria-disabled until a link exists</div>
+            <div class="pal-row">
+              <a class="btn btn-primary" href="#components">Primary</a>
+              <a class="btn btn-secondary" href="#components">Secondary &rarr;</a>
+              <a class="btn btn-primary" href="#" aria-disabled="true" tabindex="-1">Disabled</a>
+            </div>
+          </div>
+          <div class="comp">
+            <div class="type-meta"><b>Labels</b>.eyebrow · .section-tag · .pill</div>
+            <div class="pal-row">
+              <span class="eyebrow" style="margin:0"><span class="dot" aria-hidden="true"></span>Open ML Working Group</span>
+              <span class="section-tag" style="margin:0">Sessions · monthly</span>
+              <span class="pill" style="margin:0">Seminar + discussion · Dec 2026</span>
+            </div>
+          </div>
+          <div class="comp">
+            <div class="type-meta"><b>Info card</b>.info-card.pillar · number in --gradient</div>
+            <a class="info-card pillar" href="#components">
+              <span class="card-num">02</span>
+              <h3>Notes</h3>
+              <p>Write-ups of what we learn, from the sessions, our own experiments and the projects we build.</p>
+              <span class="card-link">Notes &rarr;</span>
+            </a>
+          </div>
+          <div class="comp">
+            <div class="type-meta"><b>Entry list &amp; next-up</b>.entry-list · .entry.is-placeholder · .next-up</div>
+            <ul class="entry-list">
+              <li class="entry">
+                <span class="entry-kind">Note</span>
+                <span class="entry-title">Session #01 recap: Formal Verification</span>
+                <span class="entry-status">Dec 2026</span>
+              </li>
+              <li class="entry is-placeholder">
+                <span class="entry-kind">Project</span>
+                <span class="entry-title">First projects and shared tasks</span>
+                <span class="entry-status">Soon</span>
+              </li>
+            </ul>
+            <div class="next-up" style="margin-top:14px">
+              <span class="next-tag">Next</span>
+              <span>Session #02 · January 2027</span>
+              <a href="#components">Suggest a topic &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 Rules -->
+    <section id="rules" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-tag">06 · Rules</p>
+          <h2>How to use it</h2>
+        </div>
+        <div class="rules">
+          <div class="comp">
+            <h3>Do</h3>
+            <ul>
+              <li><b>Give --gradient one meaning:</b> the backward pass, what we learned. Section tags, numbers, the headline accent, diagram gradients, logo arrows.</li>
+              <li><b>Keep primary buttons ink</b> (--action), so the accent is not spent on chrome.</li>
+              <li><b>Use --loss only for a loss or a failure:</b> the loss node, and later "what broke" markers in notes.</li>
+              <li><b>Use mono for labels, metadata and maths</b>, and Inter for everything people read.</li>
+              <li><b>Draw diagrams with real maths</b>, using the forward / gradient / loss roles.</li>
+              <li><b>Keep text at WCAG AA (4.5:1)</b> in both themes. Every palette here passes for text, muted text and --gradient.</li>
+            </ul>
+          </div>
+          <div class="comp">
+            <h3>Don't</h3>
+            <ul>
+              <li><b>No decorative gradients,</b> glows or purple-to-blue "AI" washes. The only gradient on this site is ∂L/∂w.</li>
+              <li><b>No second accent for variety.</b> If something needs emphasis, use weight or position.</li>
+              <li><b>No text in --decay-2 to --decay-4:</b> they drop below 4.5:1 in the coloured palettes. Lines and fills only.</li>
+              <li><b>No raw hex in components.</b> Add a role in design/palettes.py if one is missing.</li>
+              <li><b>No icons standing in for words,</b> and no hype words in copy.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 Decision -->
+    <section id="decision" class="section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-tag">07 · Decision</p>
+          <h2>Pick one palette</h2>
+          <p class="ds-sub">
+            When chosen: copy its values into the <code>:root</code> defaults in styles.css, delete
+            palettes.css and the switcher, and record the choice in DESIGN.md.
+          </p>
+        </div>
+        <div class="table-wrap">
+          <table class="decision">
+            <thead><tr><th>Palette</th><th>Idea</th><th>For it</th><th>Against it</th></tr></thead>
+            <tbody>
+              <tr><td>Carbon</td><td>Ink on paper; gradient shown only by decay</td><td>Calm, already built, prints well</td><td>No signal colour: the backward pass doesn't stand out; looks like many minimal dev sites</td></tr>
+              <tr><td>Ember</td><td>The error signal as heat</td><td>Distinctive; one colour with one meaning; warm</td><td>Orange can read as "warning"; needs care in dark mode</td></tr>
+              <tr><td>Notebook</td><td>Shared lab notebook: pen blue + red pencil</td><td>Two colours map to the story (what clicked / what broke); suits notes</td><td>Blue is the most common web accent; two colours need discipline</td></tr>
+              <tr><td>Chalk</td><td>The seminar blackboard</td><td>Matches the sessions; unusual for an ML site</td><td>Dark-first: the light "whiteboard" version has less character</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">backpropagate<span class="brand-tld">.ai</span></span>
+        <span class="footer-sep">·</span>
+        <span class="footer-status">design system v0 · source: design/palettes.py · DESIGN.md</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Site</a>
+        <a href="https://github.com/backpropagate-ai" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <template id="bp-diagram">
+    <svg class="hero-graph" viewBox="0 0 400 292" fill="none" role="img"
+               aria-label="A small neural network. Faint forward connections run left to right; gradients flow back from the loss L, fading layer by layer. Highlighted arrows show the paths that make up the gradient of one weight w.">
+            <!-- legend -->
+            <g class="bp-legend">
+              <line class="bp-fwd-sample" x1="44" y1="20" x2="64" y2="20"/>
+              <text x="70" y="24" class="graph-label-muted">forward</text>
+              <line class="bp-grad-sample" x1="140" y1="20" x2="160" y2="20"/>
+              <text x="166" y="24" class="graph-label-muted">backward</text>
+              <line class="bp-path" x1="246" y1="20" x2="266" y2="20"/>
+              <text x="272" y="24" class="graph-label-muted">gradient of w</text>
+            </g>
+
+            <!-- forward edges -->
+            <g class="bp-fwd">
+            <line x1="44" y1="78" x2="150" y2="62"/>
+            <line x1="44" y1="78" x2="150" y2="106"/>
+            <line x1="44" y1="78" x2="150" y2="150"/>
+            <line x1="44" y1="78" x2="150" y2="194"/>
+            <line x1="44" y1="128" x2="150" y2="62"/>
+            <line x1="44" y1="128" x2="150" y2="106"/>
+            <line x1="44" y1="128" x2="150" y2="150"/>
+            <line x1="44" y1="128" x2="150" y2="194"/>
+            <line x1="44" y1="178" x2="150" y2="62"/>
+            <line x1="44" y1="178" x2="150" y2="106"/>
+            <line x1="44" y1="178" x2="150" y2="150"/>
+            <line x1="44" y1="178" x2="150" y2="194"/>
+            <line x1="150" y1="62" x2="256" y2="100"/>
+            <line x1="150" y1="62" x2="256" y2="156"/>
+            <line x1="150" y1="106" x2="256" y2="100"/>
+            <line x1="150" y1="106" x2="256" y2="156"/>
+            <line x1="150" y1="150" x2="256" y2="100"/>
+            <line x1="150" y1="150" x2="256" y2="156"/>
+            <line x1="150" y1="194" x2="256" y2="100"/>
+            <line x1="150" y1="194" x2="256" y2="156"/>
+            <line x1="256" y1="100" x2="336" y2="128"/>
+            <line x1="256" y1="156" x2="336" y2="128"/>
+            </g>
+            <!-- backward pass: gradients flow right to left, fading with depth -->
+            <g class="bp-grad l1">
+            <line x1="44" y1="78" x2="150" y2="62"/>
+            <line x1="44" y1="78" x2="150" y2="150"/>
+            <line x1="44" y1="78" x2="150" y2="194"/>
+            <line x1="44" y1="128" x2="150" y2="62"/>
+            <line x1="44" y1="128" x2="150" y2="106"/>
+            <line x1="44" y1="128" x2="150" y2="150"/>
+            <line x1="44" y1="128" x2="150" y2="194"/>
+            <line x1="44" y1="178" x2="150" y2="62"/>
+            <line x1="44" y1="178" x2="150" y2="106"/>
+            <line x1="44" y1="178" x2="150" y2="150"/>
+            <line x1="44" y1="178" x2="150" y2="194"/>
+            </g>
+            <g class="bp-grad l2">
+            <line x1="150" y1="62" x2="256" y2="100"/>
+            <line x1="150" y1="62" x2="256" y2="156"/>
+            <line x1="150" y1="150" x2="256" y2="100"/>
+            <line x1="150" y1="150" x2="256" y2="156"/>
+            <line x1="150" y1="194" x2="256" y2="100"/>
+            <line x1="150" y1="194" x2="256" y2="156"/>
+            </g>
+            <g class="bp-grad l3">
+            </g>
+            <!-- the paths that make up dL/dw -->
+            <g class="bp-hi">
+            <line class="bp-path" x1="335.53" y1="127.83" x2="270.57" y2="105.1"/>
+            <polygon class="bp-head" points="265.44,103.3 274.18,102.55 270.57,105.1 271.8,109.34"/>
+            <line class="bp-path" x1="335.53" y1="128.17" x2="270.57" y2="150.9"/>
+            <polygon class="bp-head" points="265.44,152.7 271.8,146.66 270.57,150.9 274.18,153.45"/>
+            <line class="bp-path" x1="247.01" y1="100.51" x2="165.42" y2="105.13"/>
+            <polygon class="bp-head" points="159.98,105.43 167.77,101.39 165.42,105.13 168.17,108.58"/>
+            <line class="bp-path" x1="247.86" y1="152.16" x2="163.96" y2="112.59"/>
+            <polygon class="bp-head" points="159.04,110.27 167.82,110.42 163.96,112.59 164.74,116.94"/>
+            <line class="bp-path" x1="141.3" y1="103.7" x2="58.93" y2="81.94"/>
+            <polygon class="bp-head" points="53.67,80.55 62.32,79.12 58.93,81.94 60.48,86.08"/>
+            </g>
+            <!-- nodes -->
+            <circle class="bp-node on" cx="44" cy="78" r="7.5"/>
+            <circle class="bp-node" cx="44" cy="128" r="7.5"/>
+            <circle class="bp-node" cx="44" cy="178" r="7.5"/>
+            <circle class="bp-node" cx="150" cy="62" r="7.5"/>
+            <circle class="bp-node on" cx="150" cy="106" r="7.5"/>
+            <circle class="bp-node" cx="150" cy="150" r="7.5"/>
+            <circle class="bp-node" cx="150" cy="194" r="7.5"/>
+            <circle class="bp-node on" cx="256" cy="100" r="7.5"/>
+            <circle class="bp-node on" cx="256" cy="156" r="7.5"/>
+            <rect class="bp-loss" x="336" y="114" width="28" height="28" rx="7"/>
+            <text class="graph-node-loss" x="350" y="133" text-anchor="middle">L</text>
+            <text class="bp-w" x="99.3" y="86.3" text-anchor="middle">w</text>
+
+            <!-- layer and gradient labels -->
+            <text x="44" y="230" text-anchor="middle" class="graph-label-muted">x</text>
+            <text x="150" y="230" text-anchor="middle" class="graph-label-muted">h = σ(W₁x)</text>
+            <text x="256" y="230" text-anchor="middle" class="graph-label-muted">ŷ = W₂h</text>
+            <text x="350" y="230" text-anchor="middle" class="graph-label-muted">L(ŷ, y)</text>
+
+            <text x="97" y="250" text-anchor="middle" class="bp-glabel">← ∂L/∂W₁</text>
+            <text x="203" y="250" text-anchor="middle" class="bp-glabel">← ∂L/∂h</text>
+            <text x="303" y="250" text-anchor="middle" class="bp-glabel">← ∂L/∂ŷ</text>
+
+            <line class="bp-rule" x1="44" y1="263" x2="356" y2="263"/>
+            <text x="200" y="283" text-anchor="middle" class="bp-eq">∂L/∂w = Σₖ ∂L/∂ŷₖ · ∂ŷₖ/∂h₂ · ∂h₂/∂w</text>
+          </svg>
+  </template>
+
+  <script>
+    (function () {
+      // Draw the backprop diagram into each palette card.
+      var tpl = document.getElementById("bp-diagram");
+      document.querySelectorAll("[data-diagram]").forEach(function (slot) {
+        var node = tpl.content.cloneNode(true);
+        var svg = node.querySelector("svg");
+        svg.removeAttribute("role");
+        svg.removeAttribute("aria-label");
+        svg.setAttribute("aria-hidden", "true");
+        slot.appendChild(node);
+      });
+
+      document.querySelectorAll("[data-use-palette]").forEach(function (b) {
+        b.addEventListener("click", function () { window.bp.setPalette(b.dataset.usePalette); });
+      });
+
+      // Computed colours come back as rgb()/rgba() or, for color-mix, color(srgb r g b / a).
+      function toHex(css) {
+        var m = css.match(/color\(srgb ([\d.]+) ([\d.]+) ([\d.]+)(?: \/ ([\d.]+))?\)/);
+        var r, g, b, a;
+        if (m) { r = m[1] * 255; g = m[2] * 255; b = m[3] * 255; a = m[4] === undefined ? 1 : +m[4]; }
+        else {
+          m = css.match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/);
+          if (!m) return css;
+          r = +m[1]; g = +m[2]; b = +m[3]; a = m[4] === undefined ? 1 : +m[4];
+        }
+        var hex = "#" + [r, g, b].map(function (v) { return Math.round(v).toString(16).padStart(2, "0"); }).join("");
+        return a < 1 ? hex + " @ " + Math.round(a * 100) + "%" : hex;
+      }
+
+      function refresh() {
+        var cur = window.bp.currentPalette();
+        document.getElementById("active-name").textContent = cur;
+        document.querySelectorAll(".pal-card").forEach(function (c) {
+          c.classList.toggle("is-active", c.dataset.palette === cur);
+        });
+        document.querySelectorAll("[data-swatch]").forEach(function (sw) {
+          sw.parentElement.querySelector(".tok-val").textContent = toHex(getComputedStyle(sw).backgroundColor);
+        });
+      }
+
+      document.addEventListener("bp:palette", refresh);
+      new MutationObserver(refresh).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-palette"] });
+      window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", refresh);
+      refresh();
+    })();
+  </script>
+</body>
+</html>

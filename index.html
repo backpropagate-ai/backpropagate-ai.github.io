@@ -23,6 +23,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="palettes.css">
+  <script src="theme.js"></script>
 </head>
 <body>
   <div class="bg-grid" aria-hidden="true"></div>
@@ -32,7 +34,7 @@
       <a href="#" class="brand" aria-label="backpropagate.ai home">
         <svg class="brand-mark" viewBox="0 0 144 128" fill="none" aria-hidden="true">
         <svg class="brand-mark" viewBox="0 0 144 128" fill="none" aria-hidden="true">
-    <g opacity="0.6">
+    <g class="mark-grad" opacity="0.6">
       <line x1="65.34" y1="32.18" x2="32.11" y2="24.14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
       <polygon points="25.89,22.63 34.81,20.58 32.11,24.14 32.88,28.54" fill="currentColor"/>
       <line x1="66.13" y1="40.08" x2="30.95" y2="56.54" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
@@ -46,7 +48,7 @@
       <line x1="65.34" y1="95.82" x2="32.11" y2="103.86" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
       <polygon points="25.89,105.37 32.88,99.46 32.11,103.86 34.81,107.42" fill="currentColor"/>
     </g>
-    <g>
+    <g class="mark-grad">
       <line x1="116.00" y1="57.18" x2="94.52" y2="44.97" stroke="currentColor" stroke-width="3.1" stroke-linecap="round"/>
       <polygon points="87.95,41.23 98.74,41.80 94.52,44.97 93.96,50.20" fill="currentColor"/>
       <line x1="116.00" y1="70.82" x2="94.52" y2="83.03" stroke="currentColor" stroke-width="3.1" stroke-linecap="round"/>
@@ -406,23 +408,5 @@
     </div>
   </footer>
 
-  <script>
-    // Minimal light/dark theme switcher (persists choice, respects system preference)
-    (function () {
-      const root = document.documentElement;
-      const btn = document.getElementById("theme-toggle");
-      const saved = localStorage.getItem("bp-theme");
-      if (saved === "light" || saved === "dark") {
-        root.dataset.theme = saved;
-      }
-      btn.addEventListener("click", function () {
-        const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-        const current = root.dataset.theme || (systemDark ? "dark" : "light");
-        const next = current === "dark" ? "light" : "dark";
-        root.dataset.theme = next;
-        localStorage.setItem("bp-theme", next);
-      });
-    })();
-  </script>
 </body>
 </html>

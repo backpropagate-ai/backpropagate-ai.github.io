@@ -1,0 +1,108 @@
+# backpropagate.ai design system (v0, draft)
+
+Status: **palette decision pending** (Surya Ganesh and Prabakaran Chandran).
+Live reference: [`design-system.html`](design-system.html).
+
+## The idea
+
+The forward pass stays quiet. The backward pass carries the signal.
+
+Everything on the page is neutral ink and paper except what stands for the backward pass:
+what we learned. That gets the one signal colour, `--gradient`. Where the signal starts, the
+loss, can get a second colour, `--loss`.
+
+## Files
+
+| File | What it is |
+|---|---|
+| `design/palettes.py` | Source of truth for every palette option. Edit this, not the CSS. |
+| `palettes.css` | Generated from `palettes.py`. One block per palette, light and dark. |
+| `styles.css` | Semantic roles with Carbon as the default, plus all components. |
+| `theme.js` | Loads the saved theme and palette before first paint. On localhost it adds a palette switcher. |
+| `design-system.html` | Generated from `design/design-system.template.html`. Palettes, tokens, type, motifs, components, rules. |
+
+Rebuild after changing a palette or the template:
+
+```sh
+python3 design/palettes.py && python3 design/build_design_page.py
+```
+
+## Roles
+
+Components use roles, never raw hex.
+
+| Role | Meaning | Used for |
+|---|---|---|
+| `--forward` | Forward pass | Diagram edges and nodes. Always quiet. `--forward-faint` is 14%. |
+| `--gradient` | Backward pass: what we learned | Section tags, card numbers, headline accent, diagram gradients, logo arrows |
+| `--gradient-soft` | 9% tint of `--gradient` | Pills, highlights |
+| `--loss` | Where the signal starts | Loss node; later, "what broke" markers in notes |
+| `--decay-1…4` | `--gradient` fading into `--surface` at 100 / 70 / 45 / 24% | Depth in diagrams and lists |
+| `--bg`, `--surface`, `--surface-subtle` | Paper | Page, cards, hover and insets |
+| `--border`, `--border-strong` | Edges | Dividers, hover edges, dashed placeholders |
+| `--text`, `--text-muted` | Ink | Headings and body; secondary copy and metadata |
+| `--action`, `--action-hover`, `--action-fg` | Primary buttons | Ink, so the accent keeps one meaning |
+
+## Palette options
+
+| Palette | Idea | `--gradient` light / dark | `--loss` light / dark |
+|---|---|---|---|
+| **Carbon** (current) | Ink on paper; the gradient is shown only by decay | `#141517` / `#f3f4f6` | same as text |
+| **Ember** | The error signal as heat | `#c2410c` / `#ff7a45` | same as text |
+| **Notebook** | Shared lab notebook: pen blue, red pencil, graph paper | `#2347d0` / `#86a1ff` | `#c0352b` / `#ff8a7a` |
+| **Chalk** | The seminar blackboard; whiteboard in light mode | `#a15800` / `#f2c94c` | `#b3261e` / `#f4978e` |
+
+All eight variants (four palettes × light/dark) were checked against WCAG AA (4.5:1): `--text`,
+`--text-muted` and `--gradient` pass on both `--bg` and `--surface`. `--decay-2` does not pass
+in the coloured palettes (2.8–4.5:1), so decay steps are for lines and fills only.
+
+Trade-offs are listed on `design-system.html` under "07 · Decision".
+
+### Previewing
+
+- Run `python3 -m http.server 8000` and open `http://127.0.0.1:8000`. A switcher at the bottom
+  right changes palettes. It only appears on localhost.
+- Any page takes `?palette=carbon|ember|notebook|chalk`, which is saved for later visits.
+- `design-system.html` shows all four side by side. Toggle ◐ for dark.
+
+### When a palette is chosen
+
+1. Copy its light and dark values into the `:root` blocks at the top of `styles.css`.
+2. Delete `palettes.css`, its `<link>` tags, the switcher code in `theme.js`, and the other options in `design/palettes.py`.
+3. Replace the Palettes section of `design-system.html` with the chosen palette, and record the decision below.
+
+## Type
+
+- **Inter** for everything people read: display 700 at `clamp(2rem, 4.2vw, 3.1rem)` with −0.035em
+  tracking, section headings 700, body 400 at 16px / 1.6.
+- **JetBrains Mono** for labels (600, 0.78rem, uppercase, 0.08em, in `--gradient`), metadata and maths.
+- Open: a reading face (likely a serif) for long notes. Decide when the first note ships.
+
+## Motifs
+
+- **Decay:** gradients fade as they travel back. Use the ramp for depth.
+- **Backward arrow:** arrows point back, with the logo's notched head. The forward pass is a
+  plain faint line with no arrowhead.
+- **Real notation:** maths in mono, only where it is true.
+- **Paper:** a dot grid under the hero (graph paper in Notebook).
+
+## Rules
+
+Do:
+- Give `--gradient` one meaning: the backward pass.
+- Keep primary buttons ink (`--action`).
+- Use `--loss` only for a loss or a failure.
+- Draw diagrams with real maths, using the forward / gradient / loss roles.
+
+Don't:
+- No decorative gradients, glows or purple-to-blue "AI" washes.
+- No second accent for variety; use weight or position.
+- No text in `--decay-2` to `--decay-4`.
+- No raw hex in components; add a role in `design/palettes.py` if one is missing.
+- No icons standing in for words, and no hype words in copy.
+
+## Decisions
+
+| Date | Decision | By |
+|---|---|---|
+| — | Palette: pending | Surya, Prabakaran |
