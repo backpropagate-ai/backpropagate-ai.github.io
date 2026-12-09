@@ -294,6 +294,13 @@ h1 {
   background: var(--surface-subtle);
 }
 
+/* Placeholder button until a real link exists (e.g. Luma RSVP) */
+.btn[aria-disabled="true"] {
+  opacity: 0.45;
+  pointer-events: none;
+  cursor: default;
+}
+
 /* Graph Visual Card */
 
 .graph-card {
@@ -309,6 +316,108 @@ h1 {
   display: block;
   width: 100%;
   height: auto;
+  color: var(--accent);
+}
+
+.graph-caption {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+/* Backprop diagram: forward edges are faint, gradients flow right-to-left
+   and fade layer by layer (a nod to the logo's "Solid + Decay"). */
+
+.bp-fwd line,
+.bp-fwd-sample {
+  stroke: currentColor;
+  stroke-opacity: 0.13;
+  stroke-width: 1;
+}
+
+.bp-fwd-sample {
+  stroke-opacity: 0.4;
+}
+
+.bp-grad line,
+.bp-grad-sample {
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-dasharray: 2 6;
+  animation: bp-flow 1.6s linear infinite;
+}
+
+.bp-grad.l3 line,
+.bp-grad-sample { stroke-opacity: 0.75; }
+.bp-grad.l2 line { stroke-opacity: 0.45; }
+.bp-grad.l1 line { stroke-opacity: 0.24; }
+
+/* Lines are drawn left-to-right, so a growing dash offset moves dashes leftward. */
+@keyframes bp-flow {
+  to { stroke-dashoffset: 16; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bp-grad line,
+  .bp-grad-sample { animation: none; }
+}
+
+.bp-path {
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.bp-head,
+.bp-loss {
+  fill: currentColor;
+}
+
+.bp-node {
+  fill: var(--surface);
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.bp-node.on {
+  fill: currentColor;
+}
+
+.bp-w {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 700;
+  fill: currentColor;
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.bp-glabel {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  fill: currentColor;
+  fill-opacity: 0.8;
+}
+
+.bp-rule {
+  stroke: var(--border);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+}
+
+.bp-eq {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  fill: currentColor;
 }
 
 .graph-label-muted {
@@ -344,6 +453,7 @@ h1 {
 
 .section {
   padding: 44px 0;
+  scroll-margin-top: 40px;
 }
 
 .section-head {
@@ -435,6 +545,51 @@ h2 {
   color: var(--accent);
 }
 
+.session-fine {
+  margin: -8px 0 24px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  max-width: 70ch;
+}
+
+.session-fine strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.next-up {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 14px;
+  padding: 14px 20px;
+  border-radius: var(--radius);
+  border: 1px dashed var(--border-strong);
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.next-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.next-up a {
+  margin-left: auto;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.next-up a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .session-actions {
   display: flex;
   flex-wrap: wrap;
@@ -482,6 +637,119 @@ h2 {
   margin: 0;
   font-size: 0.94rem;
   color: var(--text-muted);
+}
+
+/* About / story */
+
+.story {
+  margin: 0 0 28px;
+  font-size: 1.08rem;
+  line-height: 1.7;
+  max-width: 68ch;
+}
+
+.story a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+}
+
+.story a:hover {
+  text-decoration-color: var(--accent);
+}
+
+.pillar {
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.pillar:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.card-link {
+  margin-top: auto;
+  padding-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Notes + Open experiments */
+
+.split-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  scroll-margin-top: 84px;
+}
+
+.panel h2 {
+  font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+}
+
+.panel-desc {
+  margin: 10px 0 20px;
+  font-size: 0.94rem;
+  color: var(--text-muted);
+}
+
+.entry-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.entry-kind {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.entry-title {
+  font-weight: 600;
+}
+
+.entry-status {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.entry.is-placeholder .entry-title {
+  color: var(--text-muted);
+}
+
+.panel-btn {
+  align-self: flex-start;
+  margin-top: 20px;
 }
 
 /* CTA Box */
@@ -570,7 +838,8 @@ h2 {
     gap: 28px;
   }
 
-  .cards-grid {
+  .cards-grid,
+  .split-grid {
     grid-template-columns: 1fr;
   }
 
@@ -586,8 +855,18 @@ h2 {
   }
 
   .session-card,
-  .cta-box {
+  .cta-box,
+  .panel {
     padding: 22px;
+  }
+
+  .entry {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .next-up a {
+    margin-left: 0;
   }
 
   .session-meta {
