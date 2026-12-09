@@ -119,14 +119,12 @@ def main() -> None:
     cards = "\n".join(card(k) for k in order)
     assert set(META) == set(palettes.PALETTES), "META and PALETTES disagree"
 
-    annotated = between(index, '<figure class="plate plate--print">', "</figure>", include=True)
     plates = json.loads((HERE / "plates.json").read_text())
     gallery = "\n".join(plate_figure(p) for p in plates)
 
     tpl = (HERE / "design-system.template.html").read_text()
     out = (
         tpl.replace("{{BRAND}}", brand)
-        .replace("{{ANNOTATED}}", "          " + annotated)
         .replace("{{PLATE_GALLERY}}", gallery)
         .replace("{{DIAGRAM}}", "    " + diagram)
         .replace("{{PALETTE_CARDS}}", cards)

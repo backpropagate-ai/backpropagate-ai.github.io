@@ -116,13 +116,15 @@ loss landscape with gradient-descent paths in accent).
 Rules:
 - **One ink by default.** A second ink only when it means something: Rosenblatt's red cells, the
   descent paths, the field lines.
-- **At most one annotated plate per page** (`.plate--print` with `svg.plate-ann` marks and
-  `.ann-label` labels). One-ink plate, marks in `--gradient`, and every label must be true.
+- **At most one annotated figure and one pasted print per page.** On the homepage both are the
+  hero diagram: numbered steps (1 measure the error, 2 send it back, 3 nudge w), read right to left
+  like the backward pass. Other pages can annotate a plate instead (`.plate--print` with
+  `svg.plate-ann` marks and `.ann-label` labels). Marks in `--gradient`; every label must be true.
 - **Credit every plate:** title, maker, year and a link to its Commons page. Public domain or
   computed by us, nothing else.
 - **Two shapes:** 2:1 for figures and panels, 5:1 strips for section bands. Masks under ~30 KB.
 
-On the homepage: the annotated 1873 field-lines print (About), the Flammarion strip (Sessions),
+On the homepage: the annotated hero diagram, the 1873 field-lines plate (About), the Flammarion strip (Sessions),
 Dürer's Rhinoceros (Notes) and the computed loss landscape (Open experiments).
 
 ## Rules

@@ -354,14 +354,28 @@
 
         <div class="plate-rules">
           <div class="motif"><h3>One ink by default</h3><p>A second ink only when it means something: Rosenblatt's own red cells, the descent paths, the field lines.</p></div>
-          <div class="motif"><h3>One annotated plate per page</h3><p>One-ink plate, marks in <code>--gradient</code>. Every label must be true and checkable.</p></div>
+          <div class="motif"><h3>One annotated figure per page</h3><p>On the homepage that is the hero diagram. Marks in <code>--gradient</code> on one ink; every label must be true and checkable.</p></div>
           <div class="motif"><h3>Credit every plate</h3><p>Title, maker, year and a link to the Commons page. Public domain or computed by us, nothing else.</p></div>
           <div class="motif"><h3>Two shapes</h3><p>2:1 for figures and panels, 5:1 strips for section bands. Each mask stays under ~30 KB.</p></div>
         </div>
 
-        <h3 class="ds-h3">Annotated plate (explainer style)</h3>
+        <h3 class="ds-h3">Annotated plate (explainer style, for pages without a hero diagram)</h3>
         <div class="annotated-demo">
-{{ANNOTATED}}
+          <figure class="plate plate--print">
+            <div class="plate-art" style="--ar: 2 / 1" role="img" aria-label="Lines of force and equipotential surfaces, annotated: a saddle point where the gradient is zero, and a field line equal to minus the gradient of the potential">
+              <span class="plate-ink" style="--m: url(assets/plates/field-lines-1873-ink.png)"></span>
+              <svg class="plate-ann" viewBox="0 0 960 480" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M 352 168 C 346 128, 300 116, 266 132 C 232 148, 226 196, 248 222 C 270 248, 318 250, 342 228 C 360 210, 362 186, 352 164 C 348 156, 342 150, 334 146"/>
+                <path d="M 168 300 C 200 286, 228 264, 246 238"/>
+                <polygon points="253,226 236,236 246,238 248,249"/>
+                <path d="M 706 62 C 700 116, 668 160, 626 190"/>
+                <polygon points="612,199 624,182 626,190 636,195"/>
+              </svg>
+              <span class="ann-label" style="left: 2%; top: 63%">saddle: ∇φ = 0<em>gradient descent stalls here</em></span>
+              <span class="ann-label" style="left: 61%; top: 3%">field line = −∇φ</span>
+            </div>
+            <figcaption class="plate-cap"><b>Lines of force and equipotential surfaces</b> · Engraving, 1873 · Library of Congress · <a href="https://commons.wikimedia.org/wiki/File:Lines_of_force_and_equipotential_surfaces_LCCN92518977.jpg" target="_blank" rel="noopener noreferrer">Public domain, Wikimedia Commons</a></figcaption>
+          </figure>
           <div class="annotated-notes">
             <p><b>What it is.</b> A one-ink plate as a pasted print, with a hand-drawn circle, arrows and two labels in <code>--gradient</code>, plus a highlighter mark on one phrase in the heading.</p>
             <p><b>Why.</b> It turns decoration into a small lesson: the circled point is a saddle, where the gradient is zero and gradient descent stalls.</p>

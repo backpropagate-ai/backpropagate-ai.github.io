@@ -453,6 +453,60 @@ h1 {
   fill: var(--text);
 }
 
+/* Explainer annotations on the hero diagram (the one annotated figure on the page) */
+.bp-ann text {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  fill: var(--text);
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.bp-ann text .n {
+  fill: var(--gradient);
+}
+
+.bp-ann text.sub {
+  font-weight: 600;
+  fill: var(--gradient);
+}
+
+.bp-ann .mark {
+  fill: none;
+  stroke: var(--gradient);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bp-ann .head {
+  fill: var(--gradient);
+}
+
+/* The hero card as a pasted print, with one strip of tape */
+.graph-card--print {
+  position: relative;
+  border-radius: 2px;
+  transform: rotate(-1.2deg);
+  box-shadow: 0 1px 0 var(--border), 0 18px 40px rgba(0, 0, 0, 0.12);
+}
+
+.graph-card--print::before {
+  content: "";
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 96px;
+  height: 22px;
+  margin-left: -48px;
+  background: color-mix(in srgb, var(--gradient) 16%, var(--surface));
+  opacity: 0.92;
+  transform: rotate(-3deg);
+}
+
 /* Logo mark: nodes stay ink, the backward arrows take the gradient colour. */
 .mark-grad {
   color: var(--gradient);
