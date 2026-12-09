@@ -19,7 +19,7 @@ numbered and captioned.
 |---|---|
 | `styles.css` | Colour roles (Tomato as the default), type, the reading layout, figures, components |
 | `design/palettes.py` | Source of truth for the palette options; generates `palettes.css` |
-| `design/figures.py` | Trains reference experiment 00 and writes the SVG figures to `design/figures/` |
+| `design/figures.py` | Computes the plates (Figures 2–6) and writes them as SVG to `design/figures/` |
 | `design/build_design_page.py` | Inlines the figures into both pages and builds `design-system.html` |
 | `theme.js` | Loads the saved theme and palette before first paint; localhost-only palette switcher |
 | `.github/ISSUE_TEMPLATE/propose-a-session.yml` | The form behind "Propose a topic" and "Offer a talk" |
@@ -42,7 +42,7 @@ The homepage is a short document in five numbered sections.
 | 1 Introduction | Results travel as the forward pass; the group works on the backward pass. Who convenes it, and how the rest of the page is organised |
 | 2 Sessions | The hour in three parts (seminar 25, teardown 20, open gradients 15), Session 01 (abstract, convenors, venue, attendance), how to propose the next |
 | 3 Notes | The fixed structure of a note: question, method, result, open problems |
-| 4 Experiments | How experiments run, and reference experiment 00 with Figures 2 and 3 |
+| 4 Experiments | How experiments run, Figure 5 (a controlled sweep), and placeholders for experiments in preparation |
 | 5 Participation | Register, propose a topic, offer a talk, follow on GitHub |
 
 Each section uses `.doc-grid`: the section number in the left gutter (`.sec-n`), one reading
@@ -66,19 +66,27 @@ EB Garamond 0.414, Martian Mono 0.610 em), so sizes in the CSS mean "the size In
 
 ## Figures
 
-Figures are computed, not drawn. `design/figures.py` trains reference experiment 00, a 2-16-16-1
-tanh MLP on two moons (seeded, full-batch gradient descent with momentum), and writes:
+Figures are computed, not drawn. `design/figures.py` writes each one as SVG from a small,
+stated computation, and `build_design_page.py` inlines it between `<!-- fig:NAME -->` markers.
+Every section has one plate:
 
-- **Figure 2**, `fig-loss-landscape.svg`: log-loss contours on the plane of the top two principal
-  directions of the weight trajectory (91% + 8% of its variance), with the optimisation path.
-- **Figure 3**, `fig-decision-boundary.svg`: the training data, probability contours, and the
-  learned boundary p = 0.5.
+| Figure | Where | What it computes |
+|---|---|---|
+| 1 | Title | Backpropagation in a two-layer network: (1) loss, (2) backpropagate, (3) update |
+| 2 `flow` | Introduction | Heavy-ball gradient descent from 352 starting points on one landscape of four wells; runs that reach the deepest well in colour |
+| 3 `landscape` | Sessions | The same landscape in perspective: a wireframe with hidden lines removed (floating horizon), with 40 runs on the surface |
+| 4 `simplex` | Notes, margin | Shannon entropy on the simplex of three outcomes, with 90 paths of softmax(z/T) as T falls |
+| 5 `sweep` | Experiments | Heavy-ball momentum on a quadratic, step size × momentum, 8 runs per panel; divergence (ηλ ≥ 2(1+β)) in colour |
+| 6 `perceptron` | Participation | 24 runs of the perceptron rule in different orders; every update drawn, each final separator in colour |
 
-Figure 1 is the hero diagram: backpropagation in a two-layer network, labelled (1) loss,
-(2) backpropagate, (3) update.
+Rules:
 
-Rules: vector only; structure in `--forward`, the one thing to notice in `--gradient`; every
-figure is numbered and captioned with what it shows; the code that made it is linked.
+- Vector only, and dense: lines are separate elements under one styled group, so overlapping runs
+  accumulate ink.
+- Structure in `--forward`; the one thing to notice in `--gradient`.
+- Every figure is numbered and captioned with what it computes, in the order it appears.
+- Plates are illustrations of methods, not results. Experiment results appear in §4 only when an
+  experiment has run.
 
 ## Roles
 
@@ -138,3 +146,4 @@ Don't:
 | 2026-12-09 | Academic register | Prabakaran |
 | 2026-12-09 | Inter for reading; EB Garamond only for titles and the one accent | Prabakaran |
 | 2026-12-09 | Sections: Introduction, Sessions, Notes, Experiments, Participation | Prabakaran |
+| 2026-12-09 | Reference experiment 00 removed; one computed plate per section | Prabakaran |

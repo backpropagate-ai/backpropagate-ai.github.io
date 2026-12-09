@@ -171,7 +171,7 @@
           <li><span class="c-num">1</span><span class="c-name">Introduction</span><span class="c-dots"></span><span class="c-what">the forward and backward pass, who convenes, how the page is organised</span></li>
           <li><span class="c-num">2</span><span class="c-name">Sessions</span><span class="c-dots"></span><span class="c-what">the hour in three parts, Session 01, how to propose the next</span></li>
           <li><span class="c-num">3</span><span class="c-name">Notes</span><span class="c-dots"></span><span class="c-what">question, method, result, open problems</span></li>
-          <li><span class="c-num">4</span><span class="c-name">Experiments</span><span class="c-dots"></span><span class="c-what">reference experiment 00, Figures 2 and 3</span></li>
+          <li><span class="c-num">4</span><span class="c-name">Experiments</span><span class="c-dots"></span><span class="c-what">how they run, Figure 5, work in progress</span></li>
           <li><span class="c-num">5</span><span class="c-name">Participation</span><span class="c-dots"></span><span class="c-what">register, propose, offer a talk, follow</span></li>
         </ol>
         <h3 class="ds-h3">A section, live</h3>
@@ -278,7 +278,7 @@
         </div>
         <div class="type-row">
           <div class="type-meta"><b>Subsection · h3</b>EB Garamond 500 · 1.4rem</div>
-          <h3 style="margin:0">Reference experiment 00</h3>
+          <h3 style="margin:0">Formal verification</h3>
         </div>
         <div class="type-row">
           <div class="type-meta"><b>Body</b>Inter 400 · 1rem / 1.65 · measure about 64 characters</div>
@@ -286,7 +286,7 @@
         </div>
         <div class="type-row">
           <div class="type-meta"><b>Caption</b>Inter 400 · 0.88rem, muted · figure number in Martian Mono</div>
-          <p class="fig-cap" style="margin:0"><span class="fig-n">Figure 2.</span> Log-loss contours on the principal plane of the weight trajectory.</p>
+          <p class="fig-cap" style="margin:0"><span class="fig-n">Figure 2.</span> Gradient descent with momentum from 352 starting points on one landscape with four wells.</p>
         </div>
         <div class="type-row">
           <div class="type-meta"><b>Metadata &amp; maths</b>Martian Mono, condensed · section numbers, durations, equations</div>
@@ -303,22 +303,29 @@
     <section id="figures" class="section">
       <div class="container">
         <p class="sec-n">5</p>
-        <h2>Figures are computed, numbered and captioned</h2>
+        <h2>Plates: computed, dense, one per section</h2>
         <p class="ds-sub">
-          Figures are vector graphics generated from real models by <code>design/figures.py</code>;
-          nothing is hand-placed. Structure is drawn in <code>--forward</code>; the one thing to notice
-          is drawn in <code>--gradient</code>. They follow the palette and dark mode.
+          Every figure is drawn by <code>design/figures.py</code> from a small, stated computation;
+          nothing is placed by hand. Structure is drawn in <code>--forward</code> and the one thing
+          to notice in <code>--gradient</code>. Lines are separate elements under one styled group,
+          so where many runs overlap the ink accumulates. Wide plates fade at their edges and may run
+          into the margin; small ones sit in the margin in place of a note.
         </p>
-        <div class="fig-row" style="margin-top:28px">
-          <figure class="fig fig--wide">
-            <!-- fig:loss-landscape --><!-- /fig -->
-            <figcaption class="fig-cap"><span class="fig-n">Figure 2.</span> Log-loss contours on the principal plane of the weight trajectory, with the optimisation path.</figcaption>
-          </figure>
-          <figure class="fig">
-            <!-- fig:decision-boundary --><!-- /fig -->
-            <figcaption class="fig-cap"><span class="fig-n">Figure 3.</span> Training data and the learned boundary, p = 0.5.</figcaption>
-          </figure>
-        </div>
+        <ol class="contents" style="margin-top:18px">
+          <li><span class="c-num">Fig 2</span><span class="c-name">Gradient flow</span><span class="c-dots"></span><span class="c-what">Introduction · 352 momentum runs on one landscape</span></li>
+          <li><span class="c-num">Fig 3</span><span class="c-name">The landscape in perspective</span><span class="c-dots"></span><span class="c-what">Sessions · wireframe, hidden lines removed</span></li>
+          <li><span class="c-num">Fig 4</span><span class="c-name">Entropy on the simplex</span><span class="c-dots"></span><span class="c-what">Notes, in the margin · softmax temperature paths</span></li>
+          <li><span class="c-num">Fig 5</span><span class="c-name">A controlled sweep</span><span class="c-dots"></span><span class="c-what">Experiments · step size × momentum, divergence in colour</span></li>
+          <li><span class="c-num">Fig 6</span><span class="c-name">Perceptron runs</span><span class="c-dots"></span><span class="c-what">Participation · 24 orders, 24 valid separators</span></li>
+        </ol>
+        <figure class="fig plate">
+          <!-- fig:flow --><!-- /fig -->
+          <figcaption class="fig-cap"><span class="fig-n">Figure 2.</span> Gradient descent with momentum from 352 starting points; runs that reach the deepest well in colour.</figcaption>
+        </figure>
+        <figure class="fig plate">
+          <!-- fig:landscape --><!-- /fig -->
+          <figcaption class="fig-cap"><span class="fig-n">Figure 3.</span> The same landscape in perspective, hidden lines removed.</figcaption>
+        </figure>
       </div>
     </section>
 

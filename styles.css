@@ -782,6 +782,30 @@ code {
   width: calc(100% + 14rem);
 }
 
+/* A plate: one wide computed figure, allowed to run into the margin */
+.plate {
+  margin: 34px 0 10px;
+}
+
+.doc-main .plate {
+  width: calc(100% + 14rem);
+}
+
+.plate .fig-cap {
+  max-width: 40rem;
+}
+
+/* A figure set in the margin instead of a note */
+.doc-aside--fig {
+  border-left: 0;
+  padding-left: 0;
+  padding-top: 0.6rem;
+}
+
+.doc-aside--fig .fig-cap {
+  font-size: 0.82rem;
+}
+
 .fig-svg {
   display: block;
   width: 100%;
@@ -859,6 +883,125 @@ code {
 
 .fig-label {
   fill: var(--text);
+}
+
+/* Plates: dense computed drawings. Lines are separate elements under one styled group,
+   so where many runs overlap the ink accumulates. */
+.fig-contours {
+  fill: none;
+  stroke: var(--forward);
+  stroke-width: 0.7;
+  stroke-linejoin: round;
+}
+
+.fig-runs {
+  fill: none;
+  stroke: var(--forward);
+  stroke-width: 0.75;
+  stroke-opacity: 0.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fig-runs.hit {
+  stroke: var(--gradient);
+  stroke-opacity: 0.42;
+}
+
+.fig-seeds {
+  fill: none;
+  stroke: var(--forward);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-opacity: 0.6;
+}
+
+.fig-min {
+  fill: var(--forward);
+}
+
+.fig-mesh {
+  fill: none;
+  stroke: var(--forward);
+  stroke-width: 0.7;
+  stroke-linejoin: round;
+}
+
+.fig-surface-runs {
+  fill: none;
+  stroke: var(--forward);
+  stroke-width: 1.1;
+  stroke-opacity: 0.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fig-surface-runs.hit {
+  stroke: var(--gradient);
+  stroke-width: 1.5;
+  stroke-opacity: 0.85;
+}
+
+.fig-cell {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.fig-cell-contour {
+  fill: none;
+  stroke: var(--forward);
+  stroke-width: 0.6;
+  stroke-opacity: 0.3;
+}
+
+.fig-cell-run {
+  fill: none;
+  stroke: var(--forward);
+  stroke-width: 0.6;
+  stroke-opacity: 0.75;
+  stroke-linejoin: round;
+}
+
+.fig-cell-run.hit {
+  stroke: var(--gradient);
+  stroke-opacity: 0.9;
+}
+
+.fig-dots {
+  fill: none;
+  stroke: var(--forward);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-opacity: 0.7;
+}
+
+.fig-rings {
+  fill: var(--bg);
+  stroke: var(--forward);
+  stroke-width: 0.9;
+  stroke-opacity: 0.7;
+}
+
+.fig-frame-tri {
+  fill: none;
+  stroke: var(--border-strong);
+  stroke-width: 1;
+}
+
+.fig-path.thin {
+  stroke-width: 1.6;
+}
+
+.fig-planes {
+  stroke: var(--forward);
+  stroke-width: 0.8;
+}
+
+.fig-planes.hit {
+  stroke: var(--gradient);
+  stroke-opacity: 0.6;
+  stroke-width: 1.1;
 }
 
 /* Hero: the diagram as Figure 1, without a card */
@@ -1136,7 +1279,8 @@ code {
    ========================================================================== */
 
 @media (max-width: 1100px) {
-  .doc-main .fig-row {
+  .doc-main .fig-row,
+  .doc-main .plate {
     width: 100%;
   }
 }
