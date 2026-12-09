@@ -104,6 +104,10 @@
 
 html {
   scroll-behavior: smooth;
+  /* One optical scale for three voices: every face is drawn at Inter's x-height (0.546 em,
+     measured). Garamond scales up ~32%, Martian Mono's caps land on Inter's cap height.
+     Font sizes below therefore mean "the size Inter would be". */
+  font-size-adjust: 0.546;
 }
 
 body {
@@ -236,7 +240,7 @@ a {
 
 .hero-grid {
   display: grid;
-  grid-template-columns: 1.2fr 0.95fr;
+  grid-template-columns: 1.3fr 0.9fr;
   gap: 44px;
   align-items: center;
 }
@@ -267,7 +271,7 @@ a {
 
 h1 {
   margin: 0 0 20px;
-  font-size: clamp(2rem, 4.2vw, 3.1rem);
+  font-size: clamp(2rem, 4.2vw, 2.95rem);
   line-height: 1.12;
   letter-spacing: -0.035em;
   font-weight: 700;
@@ -438,7 +442,7 @@ h1 {
 
 .bp-glabel {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11.5px;
   fill: var(--gradient);
 }
 
@@ -450,7 +454,7 @@ h1 {
 
 .bp-eq {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 12.5px;
   font-weight: 600;
   fill: var(--text);
 }
@@ -458,7 +462,7 @@ h1 {
 /* Explainer annotations on the hero diagram (the one annotated figure on the page) */
 .bp-ann text {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 11.5px;
   font-weight: 700;
   fill: var(--text);
   paint-order: stroke;
@@ -516,7 +520,7 @@ h1 {
 
 .graph-label-muted {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 12px;
   fill: var(--text-muted);
 }
 
@@ -927,17 +931,20 @@ h2 {
   font-family: var(--font-serif);
   font-style: italic;
   font-weight: 400;
-  font-size: 1.12em;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.005em;
   color: var(--gradient);
   font-stretch: 100%;
+}
+
+@supports not (font-size-adjust: 0.5) {
+  .classic { font-size: 1.3em; }
 }
 
 /* Roman numerals for sections and pillars */
 .numeral {
   font-family: var(--font-serif);
   font-weight: 600;
-  font-size: 1.18em;
+  font-size: 0.86em; /* Garamond caps land on the mono label's cap height */
   letter-spacing: 0.02em;
   text-transform: none;
   color: var(--gradient);
@@ -958,7 +965,7 @@ h2 {
   margin: 8px auto 0;
   text-align: center;
   font-family: var(--font-serif);
-  font-size: 1.6rem;
+  font-size: 1.3rem;
   line-height: 1;
   color: var(--gradient);
 }
@@ -1001,7 +1008,7 @@ h2 {
 
 .contents .c-num {
   font-family: var(--font-serif);
-  font-size: 1.15rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--gradient);
   font-stretch: 100%;
@@ -1035,7 +1042,7 @@ h2 {
   margin-bottom: 10px;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   color: var(--text-muted);
   font-stretch: 100%;
 }
@@ -1058,7 +1065,7 @@ h2 {
 .hinge-year {
   font-family: var(--font-serif);
   font-variant-numeric: oldstyle-nums;
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   color: var(--text-muted);
   font-stretch: 100%;
 }
@@ -1068,11 +1075,42 @@ h2 {
   transform: rotate(180deg);
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.1rem;
+  font-size: 0.95rem;
   line-height: 1;
   white-space: nowrap;
   color: var(--gradient);
   font-stretch: 100%;
+}
+
+.chapter + .chapter {
+  border-top: 1px solid var(--border);
+}
+
+.chapter .session-card {
+  margin-top: 36px;
+}
+
+.contents a {
+  display: contents;
+}
+
+.contents a:hover .c-name {
+  color: var(--gradient);
+}
+
+.contents-title {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+}
+
+.section-sub {
+  margin: 10px 0 0;
+  max-width: 68ch;
+  color: var(--text-muted);
 }
 
 /* Cabinet of curiosities: abundance, in date order */
@@ -1099,7 +1137,7 @@ h2 {
 .cab-year {
   font-family: var(--font-serif);
   font-variant-numeric: oldstyle-nums;
-  font-size: 1.05rem;
+  font-size: 0.9rem;
   line-height: 1;
   color: var(--text);
   font-stretch: 100%;
@@ -1111,7 +1149,7 @@ h2 {
 
 .cab-title {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.72rem;
   line-height: 1.35;
   color: var(--text-muted);
 }
@@ -1121,8 +1159,8 @@ h2 {
 .plate--fill .plate-accent {
   -webkit-mask-size: cover;
   mask-size: cover;
-  -webkit-mask-position: center;
-  mask-position: center;
+  -webkit-mask-position: var(--focus, 50%) 50%;
+  mask-position: var(--focus, 50%) 50%;
 }
 
 /* Colophon: how the book was made, with the printer's mark */
@@ -1142,8 +1180,8 @@ h2 {
 .colophon p {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: 1.05rem;
-  line-height: 1.55;
+  font-size: 0.95rem;
+  line-height: 1.6;
   color: var(--text-muted);
   font-stretch: 100%;
 }
@@ -1222,7 +1260,7 @@ h2 {
 .plate-cap {
   margin-top: 10px;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   line-height: 1.5;
   color: var(--text-muted);
 }
@@ -1315,6 +1353,10 @@ h2 {
 
 .about-grid .story {
   margin: 0;
+}
+
+.about-grid .story + .story {
+  margin-top: 16px;
 }
 
 .band-plate {

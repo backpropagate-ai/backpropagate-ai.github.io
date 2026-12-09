@@ -139,7 +139,7 @@ def cabinet(plates: list) -> str:
         target = ' target="_blank" rel="noopener noreferrer"' if p.get("commons") else ""
         cells.append(
             f'          <a class="cab-item{now}" href="{href}"{target} title="{html.escape(p["title"])}, {html.escape(p["credit"])}">\n'
-            f'            <div class="plate-art plate--fill" style="--ar: 1 / 1">{layers_html(p["id"])}</div>\n'
+            f'            <div class="plate-art plate--fill" style="--ar: 1 / 1; --focus: {p.get("focus", "50%")}">{layers_html(p["id"])}</div>\n'
             f'            <span class="cab-year">{html.escape(p["year"])}</span>\n'
             f'            <span class="cab-title">{html.escape(p["title"])}</span>\n'
             f'          </a>')
@@ -194,6 +194,15 @@ def main() -> None:
     )
     assert "{{" not in out
     (ROOT / "design-system.html").write_text(out)
+
+    # The homepage cabinet comes from the same manifest
+    start, end = "<!-- cabinet:start", "<!-- cabinet:end -->"
+    i = index.index(start)
+    i = index.index("-->", i) + 3
+    j = index.index(end)
+    index = index[:i] + "\n" + cabinet(plates) + "\n        " + index[j:]
+    (ROOT / "index.html").write_text(index)
+    print("updated the cabinet in index.html")
     print(f"wrote design-system.html ({len(out.splitlines())} lines)")
 
 

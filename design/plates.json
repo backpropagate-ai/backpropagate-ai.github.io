@@ -23,7 +23,8 @@
     ],
     "aspect": "2:1",
     "treatment": "mono",
-    "year": "1873"
+    "year": "1873",
+    "focus": "38%"
   },
   {
     "id": "field-lines-1873-riso",
@@ -61,7 +62,8 @@
     "source": null,
     "aspect": "2:1",
     "treatment": "generated-contour",
-    "year": "2026"
+    "year": "2026",
+    "focus": "26%"
   },
   {
     "id": "loss-landscape-hachure",
@@ -99,7 +101,8 @@
     ],
     "aspect": "5:1",
     "treatment": "mono",
-    "year": "1888"
+    "year": "1888",
+    "focus": "22%"
   },
   {
     "id": "durer-rhinoceros-1515",
@@ -125,7 +128,8 @@
     ],
     "aspect": "2:1",
     "treatment": "mono",
-    "year": "1515"
+    "year": "1515",
+    "focus": "82%"
   },
   {
     "id": "rosenblatt-perceptron-1958",
@@ -143,7 +147,8 @@
     ],
     "aspect": "2:1",
     "treatment": "duotone",
-    "year": "1958"
+    "year": "1958",
+    "focus": "30%"
   },
   {
     "id": "hokusai-great-wave",
@@ -161,11 +166,12 @@
     ],
     "cutoff": [
       1,
-      6
+      10
     ],
     "aspect": "2:1",
-    "treatment": "riso",
-    "year": "c. 1831"
+    "treatment": "mono",
+    "year": "c. 1831",
+    "focus": "28%"
   },
   {
     "id": "muybridge-horse-1878",
@@ -183,11 +189,12 @@
     ],
     "cutoff": [
       1,
-      6
+      10
     ],
     "aspect": "2:1",
-    "treatment": "riso",
-    "year": "1878"
+    "treatment": "mono",
+    "year": "1878",
+    "focus": "20%"
   },
   {
     "id": "kandinsky-several-circles-1926",
@@ -203,11 +210,12 @@
     ],
     "cutoff": [
       1,
-      6
+      8
     ],
     "aspect": "2:1",
-    "treatment": "riso",
-    "year": "1926"
+    "treatment": "mono",
+    "year": "1926",
+    "focus": "38%"
   },
   {
     "id": "knobby-adaline-1963",
@@ -229,7 +237,8 @@
     ],
     "aspect": "2:1",
     "treatment": "mono",
-    "year": "1963"
+    "year": "1963",
+    "focus": "72%"
   },
   {
     "id": "haeckel-stephoidea-1904",
@@ -249,7 +258,8 @@
     ],
     "aspect": "2:1",
     "treatment": "mono",
-    "year": "1904"
+    "year": "1904",
+    "focus": "50%"
   },
   {
     "id": "lena-delta-2000",
@@ -272,7 +282,8 @@
     ],
     "aspect": "2:1",
     "treatment": "mono",
-    "year": "2000"
+    "year": "2000",
+    "focus": "40%"
   },
   {
     "id": "leibniz-nova-methodus-1684",
@@ -294,7 +305,8 @@
     ],
     "aspect": "3:1",
     "treatment": "mono",
-    "year": "1684"
+    "year": "1684",
+    "focus": "8%"
   },
   {
     "id": "durer-lute-1525",
@@ -320,7 +332,8 @@
     ],
     "aspect": "2:1",
     "treatment": "mono",
-    "year": "1525"
+    "year": "1525",
+    "focus": "48%"
   },
   {
     "id": "vitruvian-man-1490",
@@ -340,7 +353,8 @@
     ],
     "aspect": "2:1",
     "treatment": "mono",
-    "year": "c. 1490"
+    "year": "c. 1490",
+    "focus": "50%"
   },
   {
     "id": "hypnerotomachia-1499",
@@ -366,7 +380,8 @@
     ],
     "aspect": "2:1",
     "treatment": "mono",
-    "year": "1499"
+    "year": "1499",
+    "focus": "50%"
   },
   {
     "id": "leonardo-codex-atlanticus",
@@ -386,7 +401,8 @@
     ],
     "aspect": "2:1",
     "treatment": "mono",
-    "year": "c. 1500"
+    "year": "c. 1500",
+    "focus": "48%"
   },
   {
     "id": "besler-sunflower-1613",
@@ -406,6 +422,7 @@
     ],
     "aspect": "2:1",
     "treatment": "mono",
-    "year": "1613"
+    "year": "1613",
+    "focus": "45%"
   }
 ]

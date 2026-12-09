@@ -52,9 +52,11 @@ and mono, the gradient colour). Chapters:
 | II · Notes | Dürer, *The Rhinoceros*, 1515: drawn from a letter and a sketch | a model built from shared notes | Our notes |
 | III · Open experiments | Muybridge, *The Horse in Motion*, 1878: settled by measurement | settle it by measurement | Open experiments, computed loss landscape |
 
-The live diptych, cabinet (`.cabinet`, `.cab-item`) and colophon (`.colophon`) are on
-`design-system.html` under "01 · Structure". Status: shown on the design page; the homepage has
-not been restructured yet.
+The homepage is built this way: preface with a contents list (`.contents`), three diptych
+chapters, the cabinet (`.cabinet`, generated from `design/plates.json` by
+`design/build_design_page.py`, with a per-plate `focus` for the square crop), Letters, and the
+colophon as the footer. The same pieces are documented live on `design-system.html` under
+"01 · Structure".
 
 ## Roles
 
@@ -103,7 +105,10 @@ Trade-offs are listed on `design-system.html` under "07 · Decision".
 
 ## Type
 
-Three voices, one meaning each:
+Three voices, one meaning each, on **one optical scale**: `font-size-adjust: 0.546` on `<html>`
+draws every face at Inter's x-height (measured: Inter 0.546, EB Garamond 0.414, Martian Mono
+0.610 em). Garamond scales up about 32%; Martian Mono's caps land on Inter's cap height. Font
+sizes in the CSS therefore mean "the size Inter would be".
 - **Inter** for everything people read: the modern page.
 - **Martian Mono** (condensed) for the machine: labels, metadata, maths.
 - **EB Garamond**, a revival of Claude Garamond's 16th-century types, for the classics: one
@@ -161,8 +166,10 @@ Rules:
   computed by us, nothing else.
 - **Two shapes:** 2:1 for figures and panels, 5:1 strips for section bands. Masks under ~30 KB.
 
-On the homepage: the annotated hero diagram, the 1873 field-lines plate (About), the Flammarion strip (Sessions),
-Dürer's Rhinoceros (Notes) and the computed loss landscape (Open experiments).
+On the homepage: the annotated hero diagram, the 1873 field-lines plate (Preface), the three
+diptych plates (Dürer's lute, Dürer's rhinoceros, Muybridge) and the cabinet of every plate.
+Tomato appears in plates only where it means something: Rosenblatt's own red cells and our
+descent paths.
 
 ## Rules
 
