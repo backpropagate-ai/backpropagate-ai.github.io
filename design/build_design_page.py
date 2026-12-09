@@ -82,7 +82,7 @@ def card(key: str) -> str:
           </article>"""
 
 
-ON_HOMEPAGE = {"field-lines-1873", "flammarion-1888", "durer-rhinoceros-1515", "loss-landscape-contour"}
+ON_HOMEPAGE = {"durer-lute-1525", "leonardo-codex-atlanticus", "loss-landscape-contour"}
 
 
 def plate_figure(p: dict) -> str:
@@ -124,52 +124,13 @@ def commons_link(p: dict) -> str:
     return f' · <a href="{url}" target="_blank" rel="noopener noreferrer">{p["license"]}, Wikimedia Commons</a>'
 
 
-def year_key(y: str) -> int:
-    return int("".join(ch for ch in y if ch.isdigit())[:4])
-
-
-def cabinet(plates: list) -> str:
+def notes_plate(plates: list) -> str:
     import html
-    items = [p for p in plates if not p["id"].endswith("-riso") and p["id"] != "loss-landscape-hachure"]
-    items.sort(key=lambda p: year_key(p["year"]))
-    cells = []
-    for p in items:
-        now = " is-now" if p["license"] == "Ours" else ""
-        href = ("https://commons.wikimedia.org/wiki/" + p["commons"].replace(" ", "_")) if p.get("commons") else "#plates"
-        target = ' target="_blank" rel="noopener noreferrer"' if p.get("commons") else ""
-        cells.append(
-            f'          <a class="cab-item{now}" href="{href}"{target} title="{html.escape(p["title"])}, {html.escape(p["credit"])}">\n'
-            f'            <div class="plate-art plate--fill" style="--ar: 1 / 1; --focus: {p.get("focus", "50%")}">{layers_html(p["id"])}</div>\n'
-            f'            <span class="cab-year">{html.escape(p["year"])}</span>\n'
-            f'            <span class="cab-title">{html.escape(p["title"])}</span>\n'
-            f'          </a>')
-    return '        <div class="cabinet">\n' + "\n".join(cells) + "\n        </div>"
-
-
-def diptych(plates: list) -> str:
-    import html
-    p = next(x for x in plates if x["id"] == "durer-rhinoceros-1515")
-    return f"""        <div class="diptych">
-          <figure class="plate diptych-then">
-            <span class="diptych-label">Then</span>
+    p = next(x for x in plates if x["id"] == "leonardo-codex-atlanticus")
+    return f"""          <figure class="plate">
             <div class="plate-art" style="--ar: 2 / 1" role="img" aria-label="{html.escape(p['title'])}">{layers_html(p['id'])}</div>
             <figcaption class="plate-cap"><b>{html.escape(p['title'])}</b> · {html.escape(p['credit'])}{commons_link(p)}</figcaption>
-          </figure>
-          <div class="hinge" aria-hidden="true">
-            <span class="hinge-year">1515</span>
-            <span class="hinge-idea">a model built from shared notes</span>
-            <span class="hinge-year">2026</span>
-          </div>
-          <div class="diptych-now">
-            <span class="diptych-label">Now</span>
-            <p class="section-tag"><span class="numeral">II</span> Notes &amp; blog</p>
-            <h2>What we learned, <em class="classic">written down</em></h2>
-            <p class="panel-desc">Dürer never saw a rhinoceros; he drew one from a letter and a sketch. Our notes do the same job: what we tried, what happened, and what we would test next, written so someone else can build on it.</p>
-            <ul class="entry-list">
-              <li class="entry is-placeholder"><span class="entry-kind">Note</span><span class="entry-title">Session #01 recap: Formal Verification</span><span class="entry-status">After the session</span></li>
-            </ul>
-          </div>
-        </div>"""
+          </figure>"""
 
 
 def main() -> None:
@@ -185,7 +146,7 @@ def main() -> None:
     gallery = "\n".join(plate_figure(p) for p in plates)
 
     tpl = (HERE / "design-system.template.html").read_text()
-    tpl = tpl.replace("{{DIPTYCH}}", diptych(plates)).replace("{{CABINET}}", cabinet(plates))
+    tpl = tpl.replace("{{NOTES_PLATE}}", notes_plate(plates))
     out = (
         tpl.replace("{{BRAND}}", brand)
         .replace("{{PLATE_GALLERY}}", gallery)
@@ -195,14 +156,6 @@ def main() -> None:
     assert "{{" not in out
     (ROOT / "design-system.html").write_text(out)
 
-    # The homepage cabinet comes from the same manifest
-    start, end = "<!-- cabinet:start", "<!-- cabinet:end -->"
-    i = index.index(start)
-    i = index.index("-->", i) + 3
-    j = index.index(end)
-    index = index[:i] + "\n" + cabinet(plates) + "\n        " + index[j:]
-    (ROOT / "index.html").write_text(index)
-    print("updated the cabinet in index.html")
     print(f"wrote design-system.html ({len(out.splitlines())} lines)")
 
 

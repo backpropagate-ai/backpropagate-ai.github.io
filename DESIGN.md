@@ -31,33 +31,23 @@ python3 design/palettes.py && python3 design/build_design_page.py
 
 ## Structure
 
-**The page is a book; every chapter is a diptych.** One structure at the intersection of the
-classic and the modern, so every other part of the system has one job inside it.
+**Every section answers one visitor question.** The page is built around what someone who builds
+or studies ML needs to do. Plates sit beside the content as quiet visuals; content comes first.
 
-| Part | On the page | Holds |
+| Section | Visitor question | What it shows |
 |---|---|---|
-| Frontispiece | Hero | Title and the annotated backprop plate |
-| Preface | About | Who we are; why the backward pass |
-| I · II · III | Sessions, Notes, Open experiments | One diptych each |
-| Cabinet | Every plate | Abundance, in date order, c. 1490 → 2026 |
-| Letters | Get involved | Correspondence: write to us |
-| Colophon | Footer | How the site is made, with the logo as printer's mark |
+| Hero | What is this? Is it for me? When is the next one? | One-line description, the annotated backprop diagram, the next-session line |
+| How it works | What happens? | Session → note → open experiment, each with specifics (`.cards-grid`) |
+| I · Sessions | How do I attend? | Session card (hosts, when & where, format, who), next topic, propose or lead one |
+| II · Notes | What can I read? | The four questions every note answers (`.note-format`): question, tried, result, next |
+| III · Open experiments | What can I work on? | Three steps to contribute (`.steps`): pick a task, reproduce the baseline, change one thing |
+| Join | How do I get involved? | Four ways in (`.join-grid`), each linking somewhere real |
+| Footer | Who made this? | Colophon (`.colophon`) and links |
 
-**The diptych** (`.diptych`): a *then* panel (an archival plate, Garamond, charcoal ink), a hinge
-(`.hinge`: two years and the shared idea in Garamond italic), and a *now* panel (our work, Inter
-and mono, the gradient colour). Chapters:
-
-| Chapter | Then | Hinge | Now |
-|---|---|---|---|
-| I · Sessions | Dürer, *Man Drawing a Lute*, 1525: two people work one apparatus | working it out together | Session #01 |
-| II · Notes | Dürer, *The Rhinoceros*, 1515: drawn from a letter and a sketch | a model built from shared notes | Our notes |
-| III · Open experiments | Muybridge, *The Horse in Motion*, 1878: settled by measurement | settle it by measurement | Open experiments, computed loss landscape |
-
-The homepage is built this way: preface with a contents list (`.contents`), three diptych
-chapters, the cabinet (`.cabinet`, generated from `design/plates.json` by
-`design/build_design_page.py`, with a per-plate `focus` for the square crop), Letters, and the
-colophon as the footer. The same pieces are documented live on `design-system.html` under
-"01 · Structure".
+Sections with a plate use `.with-plate` (text left, plate right; stacked on mobile, text first).
+"Propose a topic" and "Lead a session" open the issue form in
+`.github/ISSUE_TEMPLATE/propose-a-session.yml`. GitHub reads issue forms from the default branch,
+so those links work once this is merged.
 
 ## Roles
 
@@ -115,7 +105,7 @@ sizes in the CSS therefore mean "the size Inter would be".
 - **EB Garamond**, a revival of Claude Garamond's 16th-century types, for the classics: one
   italic accent word per heading (`.classic`), Roman numerals for sections (`.numeral`), the ⁂
   divider (`.fleuron`) and drop caps in long-form notes (`.dropcap`). Never body text on the
-  homepage. The red of the accent sits close to the red chalk (sanguine) of Renaissance drawings.
+  homepage.
 
 
 - **Inter** for everything people read: display 700 at `clamp(2rem, 4.2vw, 3.1rem)` with −0.035em
@@ -167,10 +157,10 @@ Rules:
   computed by us, nothing else.
 - **Two shapes:** 2:1 for figures and panels, 5:1 strips for section bands. Masks under ~30 KB.
 
-On the homepage: the annotated hero diagram, the 1873 field-lines plate (Preface), the three
-diptych plates (Dürer's lute, Dürer's rhinoceros, Muybridge) and the cabinet of every plate.
-Tomato appears in plates only where it means something: Rosenblatt's own red cells and our
-descent paths.
+On the homepage: the annotated hero diagram, Dürer's lute (Sessions), a page of Leonardo's
+Codex Atlanticus (Notes) and the computed loss landscape (Open experiments). The rest of the
+manifest is the design page's gallery. Tomato appears in plates only where it means something:
+Rosenblatt's own red cells and our descent paths.
 
 ## Rules
 

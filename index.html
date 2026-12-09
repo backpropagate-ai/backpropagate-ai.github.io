@@ -64,11 +64,11 @@
       </a>
 
       <nav class="nav" aria-label="Primary">
-        <a href="#about">About</a>
+        <a href="#how">How it works</a>
         <a href="#sessions">Sessions</a>
         <a href="#notes">Notes</a>
         <a href="#experiments">Experiments</a>
-        <a href="#cabinet">Cabinet</a>
+        <a href="#involved">Join</a>
         <a href="https://github.com/backpropagate-ai" target="_blank" rel="noopener noreferrer">GitHub</a>
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light / dark theme">
           <span class="theme-icon" aria-hidden="true">◐</span>
@@ -84,21 +84,21 @@
         <div class="hero-copy">
           <p class="eyebrow">
             <span class="dot" aria-hidden="true"></span>
-            Open ML Working Group · MMXXVI
+            Open ML Working Group
           </p>
           <h1>
             Everyone shares the forward pass.<br>
             We share the <em class="classic">gradients.</em>
           </h1>
           <p class="lead">
-            backpropagate.ai is an open ML working group. We explore ideas, new avenues and
-            opportunities in machine learning through monthly seminars and discussion sessions,
-            and we publish what we learn as notes and open experiments.
+            An open working group for people who build and study machine learning. Once a month we
+            take one topic apart together, then publish what we learned as notes and open experiments.
           </p>
           <div class="hero-actions">
             <a href="#sessions" class="btn btn-primary">Session #01: Formal Verification</a>
-            <a href="#involved" class="btn btn-secondary">Get involved &rarr;</a>
+            <a href="#how" class="btn btn-secondary">How it works &rarr;</a>
           </div>
+          <p class="hero-meta">Monthly · Session #01 in mid-December 2026, date TBA · open to anyone</p>
         </div>
 
         <!-- Backpropagation diagram -->
@@ -222,74 +222,63 @@
       </div>
     </section>
 
-    <div class="fleuron" aria-hidden="true">⁂</div>
-
-    <!-- Preface -->
-    <section id="about" class="section">
+    <!-- How it works -->
+    <section id="how" class="section">
       <div class="container">
         <div class="section-head">
-          <p class="section-tag">Preface</p>
-          <h2>A workshop for <span class="hl">the backward pass</span></h2>
+          <p class="section-tag">How it works</p>
+          <h2>One topic a month, <em class="classic">worked through together</em></h2>
+          <p class="section-sub">Every month starts with a session and ends with something other people can use.</p>
         </div>
 
-        <div class="about-grid">
-          <div>
-            <p class="story">
-              backpropagate.ai is run by
-              <a href="https://subygan.com/" target="_blank" rel="noopener noreferrer">Surya Ganesh</a> and
-              <a href="https://pracha.me/" target="_blank" rel="noopener noreferrer">Prabakaran Chandran</a>.
-              It borrows from the Renaissance twice: from the workshop, where people learned by working
-              on real commissions side by side, and from the printing press, which made what one person
-              worked out cheap for everyone else to copy and check.
-            </p>
-            <p class="story">
-              That is where abundance comes from. Models are getting cheap and plentiful; understanding
-              them is not. Most of what gets shared in ML is the forward pass, the finished result. We
-              share the backward pass: what clicked, what broke, and what we are trying next.
-            </p>
-          </div>
-
-          <figure class="plate">
-            <div class="plate-art" style="--ar: 2 / 1" role="img" aria-label="Lines of force and equipotential surfaces"><span class="plate-ink" style="--m: url(assets/plates/field-lines-1873-ink.png)"></span></div>
-            <figcaption class="plate-cap"><b>Lines of force and equipotential surfaces</b> · Engraving, 1873 · Library of Congress · <a href="https://commons.wikimedia.org/wiki/File:Lines_of_force_and_equipotential_surfaces_LCCN92518977.jpg" target="_blank" rel="noopener noreferrer">Public domain, Wikimedia Commons</a></figcaption>
-          </figure>
+        <div class="cards-grid">
+          <a class="info-card pillar" href="#sessions">
+            <span class="card-num numeral">I</span>
+            <h3>A session</h3>
+            <p class="card-meta">monthly · about an hour</p>
+            <p>A 25-minute technical breakdown, a 20-minute teardown of real work (code, papers, failures), then 15 minutes of open gradients: anyone gets 60 seconds for a paper, a project, or a problem they're stuck on.</p>
+            <span class="card-link">Next session &rarr;</span>
+          </a>
+          <a class="info-card pillar" href="#notes">
+            <span class="card-num numeral">II</span>
+            <h3>A note</h3>
+            <p class="card-meta">after every session</p>
+            <p>We write down the question, what we tried, what happened and what we would test next, so anyone who missed the session can pick it up.</p>
+            <span class="card-link">Notes &rarr;</span>
+          </a>
+          <a class="info-card pillar" href="#experiments">
+            <span class="card-num numeral">III</span>
+            <h3>An open experiment</h3>
+            <p class="card-meta">when a question needs more than an hour</p>
+            <p>It becomes a project on GitHub: a baseline you can run, tasks anyone can pick up, and results anyone can rerun.</p>
+            <span class="card-link">Experiments &rarr;</span>
+          </a>
         </div>
 
-        <p class="contents-title">Contents</p>
-        <ol class="contents">
-          <li><a href="#sessions"><span class="c-num">I</span><span class="c-name">Sessions</span><span class="c-dots"></span><span class="c-what">monthly seminars and discussions</span></a></li>
-          <li><a href="#notes"><span class="c-num">II</span><span class="c-name">Notes</span><span class="c-dots"></span><span class="c-what">what we learned, written down</span></a></li>
-          <li><a href="#experiments"><span class="c-num">III</span><span class="c-name">Open experiments</span><span class="c-dots"></span><span class="c-what">projects and shared tasks on GitHub</span></a></li>
-          <li><a href="#cabinet"><span class="c-num">Cabinet</span><span class="c-name">Every plate</span><span class="c-dots"></span><span class="c-what">1490 → 2026, in date order</span></a></li>
-          <li><a href="#involved"><span class="c-num">Letters</span><span class="c-name">Get involved</span><span class="c-dots"></span><span class="c-what">write to us</span></a></li>
-        </ol>
+        <p class="how-who">
+          For anyone building, reading, or curious about ML. You don't need a published paper, just a question.
+          Run by <a href="https://subygan.com/" target="_blank" rel="noopener noreferrer">Surya Ganesh</a> and
+          <a href="https://pracha.me/" target="_blank" rel="noopener noreferrer">Prabakaran Chandran</a>.
+        </p>
       </div>
     </section>
 
     <!-- I · Sessions -->
     <section id="sessions" class="section chapter">
       <div class="container">
-        <div class="diptych">
-          <figure class="plate diptych-then">
-            <span class="diptych-label">Then</span>
+        <div class="with-plate">
+          <div>
+            <p class="section-tag"><span class="numeral">I</span> Sessions · monthly</p>
+            <h2>The next session</h2>
+            <p class="section-sub">
+              One person brings a breakdown; everyone else pulls it apart. Come to listen, to ask, or to use
+              your 60 seconds of open gradients. The RSVP and joining details go on the Luma page.
+            </p>
+          </div>
+          <figure class="plate">
             <div class="plate-art" style="--ar: 2 / 1" role="img" aria-label="Man Drawing a Lute"><span class="plate-ink" style="--m: url(assets/plates/durer-lute-1525-ink.png)"></span></div>
             <figcaption class="plate-cap"><b>Man Drawing a Lute</b> · Albrecht Dürer, woodcut, 1525 · Rijksmuseum · <a href="https://commons.wikimedia.org/wiki/File:Tekenaar_tekent_een_luit,_RP-P-OB-1491.jpg" target="_blank" rel="noopener noreferrer">CC0, Wikimedia Commons</a></figcaption>
           </figure>
-          <div class="hinge" aria-hidden="true">
-            <span class="hinge-year">1525</span>
-            <span class="hinge-idea">working it out together</span>
-            <span class="hinge-year">2026</span>
-          </div>
-          <div class="diptych-now">
-            <span class="diptych-label">Now</span>
-            <p class="section-tag"><span class="numeral">I</span> Sessions · monthly</p>
-            <h2>One topic a month, <em class="classic">worked through together</em></h2>
-            <p class="panel-desc">
-              Monthly seminars and discussion sessions: a technical breakdown, a teardown of real work,
-              then the floor is open. In Dürer's woodcut one person holds the string and the other marks
-              where it crosses the frame. Our sessions split the work the same way.
-            </p>
-          </div>
         </div>
 
         <article class="session-card">
@@ -310,9 +299,9 @@
               </dd>
             </div>
             <div>
-              <dt>When</dt>
-              <!-- TODO: Replace with exact date, time, and timezone -->
-              <dd>Mid-December 2026 · Date TBA</dd>
+              <dt>When &amp; where</dt>
+              <!-- TODO: Replace with exact date, time, timezone and place (or link) -->
+              <dd>Mid-December 2026 · date, time and place TBA</dd>
             </div>
             <div>
               <dt>Format</dt>
@@ -338,10 +327,17 @@
           </div>
         </article>
 
-        <div class="next-up">
-          <span class="next-tag">Next</span>
-          <span>Session #02 · January 2027 · Topic open</span>
-          <a href="https://github.com/backpropagate-ai" target="_blank" rel="noopener noreferrer">Suggest a topic &rarr;</a>
+        <div class="session-more">
+          <div class="next-up">
+            <span class="next-tag">Next</span>
+            <span>Session #02 · January 2027 · topic open</span>
+            <a href="https://github.com/backpropagate-ai/backpropagate-ai.github.io/issues/new?template=propose-a-session.yml" target="_blank" rel="noopener noreferrer">Propose a topic &rarr;</a>
+          </div>
+          <div class="next-up">
+            <span class="next-tag">Lead one</span>
+            <span>Bring a 25-minute breakdown of something you built or studied</span>
+            <a href="https://github.com/backpropagate-ai/backpropagate-ai.github.io/issues/new?template=propose-a-session.yml" target="_blank" rel="noopener noreferrer">Offer a session &rarr;</a>
+          </div>
         </div>
       </div>
     </section>
@@ -349,26 +345,17 @@
     <!-- II · Notes -->
     <section id="notes" class="section chapter">
       <div class="container">
-        <div class="diptych">
-          <figure class="plate diptych-then">
-            <span class="diptych-label">Then</span>
-            <div class="plate-art" style="--ar: 2 / 1" role="img" aria-label="The Rhinoceros"><span class="plate-ink" style="--m: url(assets/plates/durer-rhinoceros-1515-ink.png)"></span></div>
-            <figcaption class="plate-cap"><b>The Rhinoceros</b> · Albrecht Dürer, woodcut, 1515 · National Gallery of Art · <a href="https://commons.wikimedia.org/wiki/File:The_Rhinoceros_(NGA_1964.8.697)_enhanced.png" target="_blank" rel="noopener noreferrer">Public domain, Wikimedia Commons</a></figcaption>
-          </figure>
-          <div class="hinge" aria-hidden="true">
-            <span class="hinge-year">1515</span>
-            <span class="hinge-idea">a model built from shared notes</span>
-            <span class="hinge-year">2026</span>
-          </div>
-          <div class="diptych-now">
-            <span class="diptych-label">Now</span>
-            <p class="section-tag"><span class="numeral">II</span> Notes &amp; blog</p>
+        <div class="with-plate">
+          <div>
+            <p class="section-tag"><span class="numeral">II</span> Notes</p>
             <h2>What we learned, <em class="classic">written down</em></h2>
-            <p class="panel-desc">
-              Dürer never saw a rhinoceros; he drew one from a letter and a sketch. Our notes do the same
-              job for sessions, experiments and projects: what we tried, what happened, and what we would
-              test next, written so someone else can build on it.
-            </p>
+            <p class="section-sub">One note per session, and one per experiment once it has a result. Every note answers the same four questions:</p>
+            <ol class="note-format">
+              <li><b>Question</b><span>what we wanted to know</span></li>
+              <li><b>Tried</b><span>the setup: code, data, method</span></li>
+              <li><b>Result</b><span>what happened, including what broke</span></li>
+              <li><b>Next</b><span>what we would test next</span></li>
+            </ol>
             <!-- TODO: Replace placeholder rows with real notes as they publish -->
             <ul class="entry-list">
               <li class="entry is-placeholder">
@@ -378,6 +365,10 @@
               </li>
             </ul>
           </div>
+          <figure class="plate">
+            <div class="plate-art" style="--ar: 2 / 1" role="img" aria-label="Codex Atlanticus, folio 307v"><span class="plate-ink" style="--m: url(assets/plates/leonardo-codex-atlanticus-ink.png)"></span></div>
+            <figcaption class="plate-cap"><b>Codex Atlanticus, folio 307v</b> · Leonardo da Vinci, c. 1478–1519 · Biblioteca Ambrosiana · <a href="https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_–_Codex_Atlanticus_folio_307v.jpg" target="_blank" rel="noopener noreferrer">Public domain, Wikimedia Commons</a></figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -385,26 +376,16 @@
     <!-- III · Open experiments -->
     <section id="experiments" class="section chapter">
       <div class="container">
-        <div class="diptych">
-          <figure class="plate diptych-then">
-            <span class="diptych-label">Then</span>
-            <div class="plate-art" style="--ar: 2 / 1" role="img" aria-label="The Horse in Motion"><span class="plate-ink" style="--m: url(assets/plates/muybridge-horse-1878-ink.png)"></span></div>
-            <figcaption class="plate-cap"><b>The Horse in Motion</b> · Eadweard Muybridge, 1878 · <a href="https://commons.wikimedia.org/wiki/File:The_Horse_in_Motion_high_res.jpg" target="_blank" rel="noopener noreferrer">Public domain, Wikimedia Commons</a></figcaption>
-          </figure>
-          <div class="hinge" aria-hidden="true">
-            <span class="hinge-year">1878</span>
-            <span class="hinge-idea">settle it by measurement</span>
-            <span class="hinge-year">2026</span>
-          </div>
-          <div class="diptych-now">
-            <span class="diptych-label">Now</span>
+        <div class="with-plate">
+          <div>
             <p class="section-tag"><span class="numeral">III</span> Open experiments</p>
             <h2>Projects and shared tasks, <em class="classic">in the open</em></h2>
-            <p class="panel-desc">
-              Muybridge settled a question about a galloping horse with a row of cameras. We try to settle
-              ours with code, data and a result anyone can rerun. Projects we are building and tasks anyone
-              can pick up live on GitHub.
-            </p>
+            <p class="section-sub">When a question needs more than a session, it becomes a project on GitHub. To take part:</p>
+            <ol class="steps">
+              <li><b>Pick a task</b> from the project's open issues.</li>
+              <li><b>Reproduce the baseline</b> and check you get the same numbers.</li>
+              <li><b>Change one thing</b> and post the result, even if it got worse.</li>
+            </ol>
             <!-- TODO: Replace placeholder rows with links to GitHub repos / issues -->
             <ul class="entry-list">
               <li class="entry is-placeholder">
@@ -413,140 +394,44 @@
                 <span class="entry-status">Soon</span>
               </li>
             </ul>
-            <a href="https://github.com/backpropagate-ai" target="_blank" rel="noopener noreferrer" class="btn btn-secondary panel-btn">
-              Browse on GitHub &rarr;
-            </a>
+            <a href="https://github.com/backpropagate-ai" target="_blank" rel="noopener noreferrer" class="btn btn-secondary panel-btn">Browse on GitHub &rarr;</a>
           </div>
+          <figure class="plate">
+            <div class="plate-art" style="--ar: 2 / 1" role="img" aria-label="Loss landscape with gradient descent"><span class="plate-ink" style="--m: url(assets/plates/loss-landscape-contour-ink.png)"></span><span class="plate-accent" style="--m: url(assets/plates/loss-landscape-contour-accent.png)"></span></div>
+            <figcaption class="plate-cap"><b>Loss landscape with gradient descent</b> · Generated: Himmelblau&#x27;s function, contours of log(1 + L)</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- Cabinet -->
-    <section id="cabinet" class="section">
-      <div class="container">
-        <div class="section-head">
-          <p class="section-tag">Cabinet</p>
-          <h2>Every plate on this site, <em class="classic">in date order</em></h2>
-          <p class="section-sub">
-            Renaissance collectors kept cabinets of curiosities so things could be compared side by side.
-            Ours holds the images this site is built from: drawings, machines and figures from c. 1490 to
-            a loss landscape we computed this year. Each one links to its source.
-          </p>
-        </div>
-        <!-- cabinet:start (generated by design/build_design_page.py from design/plates.json) -->
-        <div class="cabinet">
-          <a class="cab-item" href="https://commons.wikimedia.org/wiki/File:Vitruvian.jpg" target="_blank" rel="noopener noreferrer" title="Vitruvian Man, Leonardo da Vinci, c. 1490 · Gallerie dell&#x27;Accademia">
-            <div class="plate-art plate--fill" style="--ar: 1 / 1; --focus: 50%"><span class="plate-ink" style="--m: url(assets/plates/vitruvian-man-1490-ink.png)"></span></div>
-            <span class="cab-year">c. 1490</span>
-            <span class="cab-title">Vitruvian Man</span>
-          </a>
-          <a class="cab-item" href="https://commons.wikimedia.org/wiki/File:Hypnerotomachia_Poliphili_MET_DP102574.jpg" target="_blank" rel="noopener noreferrer" title="Hypnerotomachia Poliphili, Aldus Manutius, Venice, 1499 · Metropolitan Museum of Art">
-            <div class="plate-art plate--fill" style="--ar: 1 / 1; --focus: 50%"><span class="plate-ink" style="--m: url(assets/plates/hypnerotomachia-1499-ink.png)"></span></div>
-            <span class="cab-year">1499</span>
-            <span class="cab-title">Hypnerotomachia Poliphili</span>
-          </a>
-          <a class="cab-item" href="https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_–_Codex_Atlanticus_folio_307v.jpg" target="_blank" rel="noopener noreferrer" title="Codex Atlanticus, folio 307v, Leonardo da Vinci, c. 1478–1519 · Biblioteca Ambrosiana">
-            <div class="plate-art plate--fill" style="--ar: 1 / 1; --focus: 48%"><span class="plate-ink" style="--m: url(assets/plates/leonardo-codex-atlanticus-ink.png)"></span></div>
-            <span class="cab-year">c. 1500</span>
-            <span class="cab-title">Codex Atlanticus, folio 307v</span>
-          </a>
-          <a class="cab-item" href="https://commons.wikimedia.org/wiki/File:The_Rhinoceros_(NGA_1964.8.697)_enhanced.png" target="_blank" rel="noopener noreferrer" title="The Rhinoceros, Albrecht Dürer, woodcut, 1515 · National Gallery of Art">
-            <div class="plate-art plate--fill" style="--ar: 1 / 1; --focus: 82%"><span class="plate-ink" style="--m: url(assets/plates/durer-rhinoceros-1515-ink.png)"></span></div>
-            <span class="cab-year">1515</span>
-            <span class="cab-title">The Rhinoceros</span>
-          </a>
-          <a class="cab-item" href="https://commons.wikimedia.org/wiki/File:Tekenaar_tekent_een_luit,_RP-P-OB-1491.jpg" target="_blank" rel="noopener noreferrer" title="Man Drawing a Lute, Albrecht Dürer, woodcut, 1525 · Rijksmuseum">
-            <div class="plate-art plate--fill" style="--ar: 1 / 1; --focus: 48%"><span class="plate-ink" style="--m: url(assets/plates/durer-lute-1525-ink.png)"></span></div>
-            <span class="cab-year">1525</span>
-            <span class="cab-title">Man Drawing a Lute</span>
-          </a>
-          <a class="cab-item" href="https://commons.wikimedia.org/wiki/File:Unidentified_artist_-_Large_Sunflower_(Flos_Solis_Maior),_plate_1_from_part_5,_B._Besler,_"Hortus_Eystettensis",_1713_edit..._-_Google_Art_Project.jpg" target="_blank" rel="noopener noreferrer" title="Large Sunflower (Flos Solis Maior), Basilius Besler, Hortus Eystettensis, 1613 (1713 edition)">
-            <div class="plate-art plate--fill" style="--ar: 1 / 1; --focus: 45%"><span class="plate-ink" style="--m: url(assets/plates/besler-sunflower-1613-ink.png)"></span></div>
-            <span class="cab-year">1613</span>
-            <span class="cab-title">Large Sunflower (Flos Solis Maior)</span>
-          </a>
-          <a class="cab-item" href="https://commons.wikimedia.org/wiki/File:Leibniz-Acta-1684-NovaMethodus.jpg" target="_blank" rel="noopener noreferrer" title="Nova Methodus pro Maximis et Minimis, G. W. Leibniz, Acta Eruditorum, 1684">
-            <div class="plate-art plate--fill" style="--ar: 1 / 1; --focus: 8%"><span class="plate-ink" style="--m: url(assets/plates/leibniz-nova-methodus-1684-ink.png)"></span></div>
-            <span class="cab-year">1684</span>
-            <span class="cab-title">Nova Methodus pro Maximis et Minimis</span>
-          </a>
-          <a class="cab-item" href="https://commons.wikimedia.org/wiki/File:Tsunami_by_hokusai_19th_century.jpg" target="_blank" rel="noopener noreferrer" title="The Great Wave off Kanagawa, Katsushika Hokusai, c. 1831">
-            <div class="plate-art plate--fill" style="--ar: 1 / 1; --focus: 28%"><span class="plate-ink" style="--m: url(assets/plates/hokusai-great-wave-ink.png)"></span></div>
-            <span class="cab-year">c. 1831</span>
-            <span class="cab-title">The Great Wave off Kanagawa</span>
-          </a>
-          <a class="cab-item" href="https://commons.wikimedia.org/wiki/File:Lines_of_force_and_equipotential_surfaces_LCCN92518977.jpg" target="_blank" rel="noopener noreferrer" title="Lines of force and equipotential surfaces, Engraving, 1873 · Library of Congress">
-            <div class="plate-art plate--fill" style="--ar: 1 / 1; --focus: 38%"><span class="plate-ink" style="--m: url(assets/plates/field-lines-1873-ink.png)"></span></div>
-            <span class="cab-year">1873</span>
-            <span class="cab-title">Lines of force and equipotential surfaces</span>
-          </a>
-          <a class="cab-item" href="https://commons.wikimedia.org/wiki/File:The_Horse_in_Motion_high_res.jpg" target="_blank" rel="noopener noreferrer" title="The Horse in Motion, Eadweard Muybridge, 1878">
-            <div class="plate-art plate--fill" style="--ar: 1 / 1; --focus: 20%"><span class="plate-ink" style="--m: url(assets/plates/muybridge-horse-1878-ink.png)"></span></div>
-            <span class="cab-year">1878</span>
-            <span class="cab-title">The Horse in Motion</span>
-          </a>
-          <a class="cab-item" href="https://commons.wikimedia.org/wiki/File:FlammarionWoodcut.jpg" target="_blank" rel="noopener noreferrer" title="The Flammarion engraving, From Flammarion, L&#x27;atmosphère, 1888">
-            <div class="plate-art plate--fill" style="--ar: 1 / 1; --focus: 22%"><span class="plate-ink" style="--m: url(assets/plates/flammarion-1888-ink.png)"></span></div>
-            <span class="cab-year">1888</span>
-            <span class="cab-title">The Flammarion engraving</span>
-          </a>
-          <a class="cab-item" href="https://commons.wikimedia.org/wiki/File:Haeckel_Stephoidea.jpg" target="_blank" rel="noopener noreferrer" title="Stephoidea, Ernst Haeckel, Kunstformen der Natur, 1904">
-            <div class="plate-art plate--fill" style="--ar: 1 / 1; --focus: 50%"><span class="plate-ink" style="--m: url(assets/plates/haeckel-stephoidea-1904-ink.png)"></span></div>
-            <span class="cab-year">1904</span>
-            <span class="cab-title">Stephoidea</span>
-          </a>
-          <a class="cab-item" href="https://commons.wikimedia.org/wiki/File:Vassily_Kandinsky,_1926_-_Several_Circles,_Gugg_0910_25.jpg" target="_blank" rel="noopener noreferrer" title="Several Circles, Wassily Kandinsky, 1926 · Guggenheim">
-            <div class="plate-art plate--fill" style="--ar: 1 / 1; --focus: 38%"><span class="plate-ink" style="--m: url(assets/plates/kandinsky-several-circles-1926-ink.png)"></span></div>
-            <span class="cab-year">1926</span>
-            <span class="cab-title">Several Circles</span>
-          </a>
-          <a class="cab-item" href="https://commons.wikimedia.org/wiki/File:Organization_of_a_biological_brain_and_a_perceptron.png" target="_blank" rel="noopener noreferrer" title="Organization of a perceptron, Frank Rosenblatt, 1958">
-            <div class="plate-art plate--fill" style="--ar: 1 / 1; --focus: 30%"><span class="plate-ink" style="--m: url(assets/plates/rosenblatt-perceptron-1958-ink.png)"></span><span class="plate-accent" style="--m: url(assets/plates/rosenblatt-perceptron-1958-accent.png)"></span></div>
-            <span class="cab-year">1958</span>
-            <span class="cab-title">Organization of a perceptron</span>
-          </a>
-          <a class="cab-item" href="https://commons.wikimedia.org/wiki/File:Knobby_ADALINE.jpg" target="_blank" rel="noopener noreferrer" title="Knobby ADALINE, Stanford Electronics Laboratories, 1963">
-            <div class="plate-art plate--fill" style="--ar: 1 / 1; --focus: 72%"><span class="plate-ink" style="--m: url(assets/plates/knobby-adaline-1963-ink.png)"></span></div>
-            <span class="cab-year">1963</span>
-            <span class="cab-title">Knobby ADALINE</span>
-          </a>
-          <a class="cab-item" href="https://commons.wikimedia.org/wiki/File:Lena_River_Delta_-_Landsat_2000.jpg" target="_blank" rel="noopener noreferrer" title="Lena River Delta, Landsat 7, NASA / USGS, 2000">
-            <div class="plate-art plate--fill" style="--ar: 1 / 1; --focus: 40%"><span class="plate-ink" style="--m: url(assets/plates/lena-delta-2000-ink.png)"></span></div>
-            <span class="cab-year">2000</span>
-            <span class="cab-title">Lena River Delta</span>
-          </a>
-          <a class="cab-item is-now" href="#plates" title="Loss landscape with gradient descent, Generated: Himmelblau&#x27;s function, contours of log(1 + L)">
-            <div class="plate-art plate--fill" style="--ar: 1 / 1; --focus: 26%"><span class="plate-ink" style="--m: url(assets/plates/loss-landscape-contour-ink.png)"></span><span class="plate-accent" style="--m: url(assets/plates/loss-landscape-contour-accent.png)"></span></div>
-            <span class="cab-year">2026</span>
-            <span class="cab-title">Loss landscape with gradient descent</span>
-          </a>
-        </div>
-        <!-- cabinet:end -->
-      </div>
-    </section>
-
-    <!-- Letters -->
+    <!-- Join -->
     <section id="involved" class="section">
       <div class="container">
-        <div class="cta-box">
-          <div>
-            <p class="section-tag">Letters</p>
-            <h2>Bring a question, a project, or a <em class="classic">ten-minute learning</em></h2>
-            <p>
-              Scholars of the 1600s and 1700s shared their work by letter, across what they called the
-              Republic of Letters. Ours runs on GitHub. You don't need a published paper to take part:
-              come to a session, suggest a topic for January, write a note with us, or pick up an open
-              experiment.
-            </p>
-          </div>
-          <div class="cta-actions">
-            <a href="https://github.com/backpropagate-ai" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-              Join on GitHub
-            </a>
-            <a href="#sessions" class="btn btn-secondary">
-              RSVP for Session #01
-            </a>
-          </div>
+        <div class="section-head">
+          <p class="section-tag">Join</p>
+          <h2>Bring a question, a project, or a <em class="classic">ten-minute learning</em></h2>
+        </div>
+        <div class="join-grid">
+          <a class="join-card" href="#sessions">
+            <h3>Come to a session</h3>
+            <p>RSVP on Luma, then listen, ask, or take your 60 seconds of open gradients.</p>
+            <span class="card-link">RSVP opens soon</span>
+          </a>
+          <a class="join-card" href="https://github.com/backpropagate-ai/backpropagate-ai.github.io/issues/new?template=propose-a-session.yml" target="_blank" rel="noopener noreferrer">
+            <h3>Propose a topic</h3>
+            <p>Something you want taken apart next month? Open an issue with the question and one good starting point.</p>
+            <span class="card-link">Propose on GitHub &rarr;</span>
+          </a>
+          <a class="join-card" href="https://github.com/backpropagate-ai/backpropagate-ai.github.io/issues/new?template=propose-a-session.yml" target="_blank" rel="noopener noreferrer">
+            <h3>Lead a session</h3>
+            <p>Bring a 25-minute breakdown of something you built or studied. Failures count.</p>
+            <span class="card-link">Offer a session &rarr;</span>
+          </a>
+          <a class="join-card" href="https://github.com/backpropagate-ai" target="_blank" rel="noopener noreferrer">
+            <h3>Follow the work</h3>
+            <p>Notes and experiments are published on GitHub. Watch the organisation to get them as they land.</p>
+            <span class="card-link">GitHub &rarr;</span>
+          </a>
         </div>
       </div>
     </section>
@@ -583,7 +468,7 @@
     <circle cx="77.0" cy="93.0" r="8.8" fill="currentColor"/>
     <circle cx="128.0" cy="64.0" r="10.6" fill="currentColor"/>
         </svg>
-        <p>Set in <em>Inter</em>, <em>Martian Mono</em> and <em>EB Garamond</em>. Plates are public-domain images from Wikimedia Commons, rasterized to one bit, and figures we compute. Made in the open by Surya Ganesh and Prabakaran Chandran, MMXXVI.</p>
+        <p><em>backpropagate.ai</em>, an open ML working group. Set in Inter, Martian Mono and EB Garamond. Plates are public-domain images from Wikimedia Commons and figures we compute.</p>
       </div>
       <div class="footer-links">
         <a href="design-system.html">Design system</a>
