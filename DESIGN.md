@@ -53,12 +53,13 @@ figures may extend past the column into the margin (`.fig-row`).
 
 Three faces, one job each, on **one optical scale**:
 
-- **EB Garamond** (a revival of Claude Garamond's 16th-century types) for everything that is
-  read: headings (500), body (400, 1.02rem / 1.62), figure captions (italic). The hero title has
-  the only italic accent on the page (`.classic`).
+- **Inter** for everything that is read (body 400, 1rem / 1.65; captions and margin notes
+  0.88-0.9rem, muted) and for every control (navigation, buttons, footer links).
+- **EB Garamond** (a revival of Claude Garamond's 16th-century types) only where it matters:
+  the title, section and session headings (500), and the one italic accent in the hero title
+  (`.classic`). The classic face marks structure; it is never used for running text.
 - **Martian Mono**, condensed (width axis at 75%), for technical metadata: section numbers,
   durations, definition terms, figure numbers, labels inside figures, equations.
-- **Inter** for interface controls only: navigation, buttons, footer links.
 
 `font-size-adjust: 0.546` on `<html>` draws every face at Inter's x-height (measured: Inter 0.546,
 EB Garamond 0.414, Martian Mono 0.610 em), so sizes in the CSS mean "the size Inter would be".
@@ -134,4 +135,6 @@ Don't:
 |---|---|---|
 | 2026-12-09 | Palette: Tomato | Prabakaran (Surya to confirm) |
 | 2026-12-09 | No rasterised plates; figures are computed vector graphics | Prabakaran |
-| 2026-12-09 | Academic register; EB Garamond for reading | Prabakaran |
+| 2026-12-09 | Academic register | Prabakaran |
+| 2026-12-09 | Inter for reading; EB Garamond only for titles and the one accent | Prabakaran |
+| 2026-12-09 | Sections: Introduction, Sessions, Notes, Experiments, Participation | Prabakaran |
