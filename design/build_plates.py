@@ -16,6 +16,7 @@ Treatments:
   duotone            line work in ink, the source's own red marks in accent
   generated-contour  computed loss landscape: contours in ink, descent paths in accent
   generated-hachure  computed loss landscape: strokes along -grad in ink, paths in accent
+  external           masks written by design/specimens.py (a real trained network); skipped here
 """
 
 import json
@@ -164,6 +165,8 @@ TREATMENTS = {"mono": mono, "riso": riso, "duotone": duotone}
 
 def build(spec):
     t = spec["treatment"]
+    if t == "external":  # written by design/specimens.py from a real trained network
+        return (OUT / f"{spec['id']}-accent.png").exists()
     if t.startswith("generated-"):
         ink, accent = landscape(t.split("-", 1)[1])
     else:

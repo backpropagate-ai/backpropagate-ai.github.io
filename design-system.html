@@ -94,8 +94,8 @@
     }
     .type-meta { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); line-height: 1.5; }
     .type-meta b { display: block; color: var(--text); font-weight: 600; }
-    .t-display { font-size: clamp(2rem, 4.2vw, 3.1rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.12; }
-    .t-h2 { font-size: clamp(1.5rem, 2.8vw, 2rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
+    .t-display { font-family: var(--font-serif); font-size: clamp(2.2rem, 4.2vw, 3.05rem); font-weight: 500; letter-spacing: -0.012em; line-height: 1.12; font-stretch: 100%; }
+    .t-h2 { font-family: var(--font-serif); font-size: clamp(1.6rem, 2.8vw, 2.15rem); font-weight: 500; letter-spacing: -0.01em; line-height: 1.12; font-stretch: 100%; }
     .t-h3 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.025em; }
     .t-body { max-width: 60ch; }
     .t-label { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gradient); }
@@ -553,15 +553,15 @@
       <div class="container">
         <div class="section-head">
           <p class="section-tag">04 · Type</p>
-          <h2>Three voices: Inter for reading, Martian Mono for the machine, Garamond for the classics</h2>
+          <h2>Three voices: Garamond for headlines, Inter for reading, Martian Mono for the machine</h2>
         </div>
 
         <div class="type-row">
-          <div class="type-meta"><b>Display</b>Inter 700 · clamp(2rem, 4.2vw, 3.1rem) · −0.035em</div>
+          <div class="type-meta"><b>Display</b>EB Garamond 500 · clamp(2.2rem, 4.2vw, 3.05rem) · −0.012em</div>
           <div class="t-display">Everyone shares the forward pass. <span class="accent">We share the gradients.</span></div>
         </div>
         <div class="type-row">
-          <div class="type-meta"><b>Section heading</b>Inter 700 · clamp(1.5rem, 2.8vw, 2rem) · −0.03em</div>
+          <div class="type-meta"><b>Section heading</b>EB Garamond 500 · clamp(1.6rem, 2.8vw, 2.15rem) · −0.01em</div>
           <div class="t-h2">One deep dive before the holidays</div>
         </div>
         <div class="type-row">
@@ -926,6 +926,30 @@
             <div class="plate-meta"><span class="plate-tag">mono</span><span class="plate-tag">2:1</span></div>
             <p class="plate-idea">A machine for searching a huge space of keys, built to break Enigma.</p>
           </figure>
+          <figure class="plate">
+            <div class="plate-art" style="--ar: 2 / 1" role="img" aria-label="Loss landscape of a small network, and its training path">
+              <span class="plate-ink" style="--m: url(assets/plates/mlp-loss-landscape-ink.png)"></span><span class="plate-accent" style="--m: url(assets/plates/mlp-loss-landscape-accent.png)"></span>
+            </div>
+            <figcaption class="plate-cap"><b>Loss landscape of a small network, and its training path</b> · Computed: a 2-16-16-1 MLP trained on two moons; the plane of the top two PCA directions of its weight trajectory (99% of the variance)</figcaption>
+            <div class="plate-meta"><span class="plate-tag">external</span><span class="plate-tag">2:1</span></div>
+            <p class="plate-idea">A real loss surface and the path the weights took downhill.</p>
+          </figure>
+          <figure class="plate">
+            <div class="plate-art" style="--ar: 79 / 19" role="img" aria-label="Activation fields of 16 neurons">
+              <span class="plate-ink" style="--m: url(assets/plates/mlp-activation-fields-ink.png)"></span>
+            </div>
+            <figcaption class="plate-cap"><b>Activation fields of 16 neurons</b> · Computed: second-layer neurons of the same network, over the input plane</figcaption>
+            <div class="plate-meta"><span class="plate-tag">external</span><span class="plate-tag">79:19</span></div>
+            <p class="plate-idea">What each neuron responds to: ink where it fires.</p>
+          </figure>
+          <figure class="plate">
+            <div class="plate-art" style="--ar: 2 / 1" role="img" aria-label="Wiring of the trained network">
+              <span class="plate-ink" style="--m: url(assets/plates/mlp-wiring-ink.png)"></span><span class="plate-accent" style="--m: url(assets/plates/mlp-wiring-accent.png)"></span>
+            </div>
+            <figcaption class="plate-cap"><b>Wiring of the trained network</b> · Computed: line weight follows |w|; the strongest input-to-output path is in the accent ink</figcaption>
+            <div class="plate-meta"><span class="plate-tag">external</span><span class="plate-tag">2:1</span></div>
+            <p class="plate-idea">A circuit diagram drawn from real weights.</p>
+          </figure>
         </div>
       </div>
     </section>
@@ -1062,7 +1086,7 @@
   </footer>
 
   <template id="bp-diagram">
-    <svg class="hero-graph" viewBox="0 0 400 314" fill="none" role="img"
+    <svg class="hero-graph" viewBox="0 0 400 276" fill="none" role="img"
                aria-label="Backpropagation in three steps on a small neural network: 1, measure the error at the loss L; 2, send it back along the connections; 3, nudge the weight w by minus eta times dL/dw. The gradient of w is a sum with one term per path back to w.">
 
             <!-- forward edges -->
@@ -1141,18 +1165,14 @@
             <text class="graph-node-loss" x="350" y="133" text-anchor="middle">L</text>
             <text class="bp-w" x="99.3" y="86.3" text-anchor="middle">w</text>
 
-            <!-- layer and gradient labels -->
-            <text x="44" y="230" text-anchor="middle" class="graph-label-muted">x</text>
-            <text x="150" y="230" text-anchor="middle" class="graph-label-muted">h = σ(W₁x)</text>
-            <text x="256" y="230" text-anchor="middle" class="graph-label-muted">ŷ = W₂h</text>
-            <text x="350" y="230" text-anchor="middle" class="graph-label-muted">L(ŷ, y)</text>
 
-            <text x="97" y="250" text-anchor="middle" class="bp-glabel">← ∂L/∂W₁</text>
-            <text x="203" y="250" text-anchor="middle" class="bp-glabel">← ∂L/∂h</text>
-            <text x="303" y="250" text-anchor="middle" class="bp-glabel">← ∂L/∂ŷ</text>
 
-            <line class="bp-rule" x1="44" y1="263" x2="356" y2="263"/>
-            <text x="200" y="283" text-anchor="middle" class="bp-eq">∂L/∂w = Σₖ ∂L/∂ŷₖ · ∂ŷₖ/∂h₂ · ∂h₂/∂w</text>
+
+
+
+
+
+            <text x="200" y="244" text-anchor="middle" class="bp-eq">∂L/∂w = Σₖ ∂L/∂ŷₖ · ∂ŷₖ/∂h₂ · ∂h₂/∂w</text>
 
             <!-- explainer annotations: numbered right to left, the direction of the backward pass -->
             <g class="bp-ann">
@@ -1170,8 +1190,8 @@
               <polygon class="head" points="90,75 80,73 84,71 83,66"/>
               <path class="mark" d="M 112 77 C 110 66, 93 65, 88 74 C 83 83, 90 93, 100 93 C 109 93, 114 86, 112 79"/>
 
-              <path class="mark" d="M 86 291 C 140 294, 220 288, 314 292"/>
-              <text x="200" y="307" text-anchor="middle" class="sub">one term per path back to w</text>
+              <path class="mark" d="M 86 252 C 140 255, 220 249, 314 253"/>
+              <text x="200" y="268" text-anchor="middle" class="sub">one term per path back to w</text>
             </g>
           </svg>
   </template>

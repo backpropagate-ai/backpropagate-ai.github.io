@@ -103,8 +103,8 @@
         </div>
 
         <!-- Backpropagation diagram -->
-        <figure class="graph-card graph-card--print">
-          <svg class="hero-graph" viewBox="0 0 400 314" fill="none" role="img"
+        <figure class="graph-card">
+          <svg class="hero-graph" viewBox="0 0 400 276" fill="none" role="img"
                aria-label="Backpropagation in three steps on a small neural network: 1, measure the error at the loss L; 2, send it back along the connections; 3, nudge the weight w by minus eta times dL/dw. The gradient of w is a sum with one term per path back to w.">
 
             <!-- forward edges -->
@@ -183,18 +183,14 @@
             <text class="graph-node-loss" x="350" y="133" text-anchor="middle">L</text>
             <text class="bp-w" x="99.3" y="86.3" text-anchor="middle">w</text>
 
-            <!-- layer and gradient labels -->
-            <text x="44" y="230" text-anchor="middle" class="graph-label-muted">x</text>
-            <text x="150" y="230" text-anchor="middle" class="graph-label-muted">h = σ(W₁x)</text>
-            <text x="256" y="230" text-anchor="middle" class="graph-label-muted">ŷ = W₂h</text>
-            <text x="350" y="230" text-anchor="middle" class="graph-label-muted">L(ŷ, y)</text>
 
-            <text x="97" y="250" text-anchor="middle" class="bp-glabel">← ∂L/∂W₁</text>
-            <text x="203" y="250" text-anchor="middle" class="bp-glabel">← ∂L/∂h</text>
-            <text x="303" y="250" text-anchor="middle" class="bp-glabel">← ∂L/∂ŷ</text>
 
-            <line class="bp-rule" x1="44" y1="263" x2="356" y2="263"/>
-            <text x="200" y="283" text-anchor="middle" class="bp-eq">∂L/∂w = Σₖ ∂L/∂ŷₖ · ∂ŷₖ/∂h₂ · ∂h₂/∂w</text>
+
+
+
+
+
+            <text x="200" y="244" text-anchor="middle" class="bp-eq">∂L/∂w = Σₖ ∂L/∂ŷₖ · ∂ŷₖ/∂h₂ · ∂h₂/∂w</text>
 
             <!-- explainer annotations: numbered right to left, the direction of the backward pass -->
             <g class="bp-ann">
@@ -212,13 +208,22 @@
               <polygon class="head" points="90,75 80,73 84,71 83,66"/>
               <path class="mark" d="M 112 77 C 110 66, 93 65, 88 74 C 83 83, 90 93, 100 93 C 109 93, 114 86, 112 79"/>
 
-              <path class="mark" d="M 86 291 C 140 294, 220 288, 314 292"/>
-              <text x="200" y="307" text-anchor="middle" class="sub">one term per path back to w</text>
+              <path class="mark" d="M 86 252 C 140 255, 220 249, 314 253"/>
+              <text x="200" y="268" text-anchor="middle" class="sub">one term per path back to w</text>
             </g>
           </svg>
-          <figcaption class="graph-caption">
-            Backpropagation in three steps: measure the error, send it back, nudge every weight.
-          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Specimens: what a small network's neurons respond to -->
+    <section class="band" aria-label="Activation fields of 16 neurons">
+      <div class="container">
+        <figure class="plate">
+          <div class="plate-art" style="--ar: 79 / 19" role="img" aria-label="Activation fields of 16 neurons"><span class="plate-ink" style="--m: url(assets/plates/mlp-activation-fields-ink.png)"></span></div>
+
+          <p class="plate-why">Sixteen neurons from a small network we trained to separate two interleaved moons. Each tile shows where in the input one of them fires.</p>
+          <figcaption class="plate-cap"><b>Activation fields</b> · 16 neurons, one small network · computed by us</figcaption>
         </figure>
       </div>
     </section>
@@ -241,8 +246,9 @@
           </div>
           <figure class="plate plate--square">
             <div class="plate-art" style="--ar: 1 / 1" role="img" aria-label="Figura A, from the Ars Magna"><span class="plate-ink" style="--m: url(assets/plates/llull-figura-a-ink.png)"></span></div>
-            <figcaption class="plate-cap"><b>Figura A, from the Ars Magna</b> · Ramon Llull, written c. 1305 · <a href="https://commons.wikimedia.org/wiki/File:Ramon_Llull_-_Ars_Magna_Fig_1.png" target="_blank" rel="noopener noreferrer">Public domain, Wikimedia Commons</a></figcaption>
+
             <p class="plate-why">Ramon Llull drew every idea joined to every other, around 1300. Seven centuries later it looks a lot like a fully connected layer.</p>
+            <figcaption class="plate-cap"><b>Figura A</b> · Ramon Llull, c. 1305 · <a href="https://commons.wikimedia.org/wiki/File:Ramon_Llull_-_Ars_Magna_Fig_1.png" target="_blank" rel="noopener noreferrer">Public domain</a></figcaption>
           </figure>
         </div>
 
@@ -283,8 +289,9 @@
           </div>
           <figure class="plate plate--square">
             <div class="plate-art" style="--ar: 1 / 1" role="img" aria-label="Diagram of the I Ching hexagrams"><span class="plate-ink" style="--m: url(assets/plates/leibniz-iching-1701-ink.png)"></span></div>
-            <figcaption class="plate-cap"><b>Diagram of the I Ching hexagrams</b> · sent to G. W. Leibniz by Joachim Bouvet, 1701 · <a href="https://commons.wikimedia.org/wiki/File:Diagram_of_I_Ching_hexagrams_owned_by_Gottfried_Wilhelm_Leibniz,_1701.jpg" target="_blank" rel="noopener noreferrer">Public domain, Wikimedia Commons</a></figcaption>
+
             <p class="plate-why">A friend in China mailed Leibniz this diagram, and he found his binary numbers hiding in it. That's what comparing notes can do.</p>
+            <figcaption class="plate-cap"><b>The I Ching hexagrams</b> · sent to Leibniz from China, 1701 · <a href="https://commons.wikimedia.org/wiki/File:Diagram_of_I_Ching_hexagrams_owned_by_Gottfried_Wilhelm_Leibniz,_1701.jpg" target="_blank" rel="noopener noreferrer">Public domain</a></figcaption>
           </figure>
         </div>
 
@@ -342,7 +349,7 @@
           </div>
           <div class="next-up">
             <span class="next-tag">Lead one</span>
-            <span>Have something you've built or studied? Walk us through it.</span>
+            <span>Walk us through something you've built.</span>
             <a href="https://github.com/backpropagate-ai/backpropagate-ai.github.io/issues/new?template=propose-a-session.yml" target="_blank" rel="noopener noreferrer">Offer to lead &rarr;</a>
           </div>
         </div>
@@ -374,8 +381,9 @@
           </div>
           <figure class="plate">
             <div class="plate-art" style="--ar: 2 / 1" role="img" aria-label="Note G: diagram for the computation of Bernoulli numbers"><span class="plate-ink" style="--m: url(assets/plates/lovelace-note-g-1843-ink.png)"></span></div>
-            <figcaption class="plate-cap"><b>Note G: diagram for the computation of Bernoulli numbers</b> · Ada Lovelace, 1843 · <a href="https://commons.wikimedia.org/wiki/File:Diagram_for_the_computation_of_Bernoulli_numbers.jpg" target="_blank" rel="noopener noreferrer">Public domain, Wikimedia Commons</a></figcaption>
+
             <p class="plate-why">The first published computer program wasn't a paper. It was a note, the last of seven Lovelace added to a translation.</p>
+            <figcaption class="plate-cap"><b>Note G</b> · Ada Lovelace, 1843 · <a href="https://commons.wikimedia.org/wiki/File:Diagram_for_the_computation_of_Bernoulli_numbers.jpg" target="_blank" rel="noopener noreferrer">Public domain</a></figcaption>
           </figure>
         </div>
       </div>
@@ -394,20 +402,14 @@
               <li><b>Run the baseline</b> and check you get the same numbers we did.</li>
               <li><b>Change one thing</b> and post what happened, even if it made things worse.</li>
             </ol>
-            <!-- TODO: Replace placeholder rows with links to GitHub repos / issues -->
-            <ul class="entry-list">
-              <li class="entry is-placeholder">
-                <span class="entry-kind">Project</span>
-                <span class="entry-title">First projects</span>
-                <span class="entry-status">Soon</span>
-              </li>
-            </ul>
+            <!-- TODO: List projects here (links to GitHub repos / issues) once they exist -->
             <a href="https://github.com/backpropagate-ai" target="_blank" rel="noopener noreferrer" class="btn btn-secondary panel-btn">Browse on GitHub &rarr;</a>
           </div>
-          <figure class="plate plate--square">
-            <div class="plate-art" style="--ar: 1 / 1" role="img" aria-label="Model of the planets from Mysterium Cosmographicum"><span class="plate-ink" style="--m: url(assets/plates/kepler-solids-1596-ink.png)"></span></div>
-            <figcaption class="plate-cap"><b>Model of the planets from Mysterium Cosmographicum</b> · Johannes Kepler, 1596 · <a href="https://commons.wikimedia.org/wiki/File:Kepler_Platonic_Solids.tif" target="_blank" rel="noopener noreferrer">Public domain, Wikimedia Commons</a></figcaption>
-            <p class="plate-why">Kepler's nested solids were beautiful, and the measurements didn't fit them. Working from Tycho Brahe's data, he found elliptical orbits instead.</p>
+          <figure class="plate">
+            <div class="plate-art" style="--ar: 2 / 1" role="img" aria-label="Loss landscape of a small network, and its training path"><span class="plate-ink" style="--m: url(assets/plates/mlp-loss-landscape-ink.png)"></span><span class="plate-accent" style="--m: url(assets/plates/mlp-loss-landscape-accent.png)"></span></div>
+
+            <p class="plate-why">This one is real: the loss surface of that same small network, and the path its weights took downhill to the answer.</p>
+            <figcaption class="plate-cap"><b>Loss landscape and training path</b> · a 2-16-16-1 network on two moons · computed by us</figcaption>
           </figure>
         </div>
       </div>
@@ -424,8 +426,9 @@
           </div>
           <figure class="plate plate--square">
             <div class="plate-art" style="--ar: 1 / 1" role="img" aria-label="Claude Shannon"><span class="plate-ink" style="--m: url(assets/plates/shannon-1956-ink.png)"></span></div>
-            <figcaption class="plate-cap"><b>Claude Shannon</b> · Bell Telephone Laboratories, c. 1956 · Tekniska museet · <a href="https://commons.wikimedia.org/wiki/File:C.E._Shannon._Tekniska_museet_43069.jpg" target="_blank" rel="noopener noreferrer">Public domain, Wikimedia Commons</a></figcaption>
+
             <p class="plate-why">Claude Shannon founded information theory, and in 1950 he built a mechanical mouse that learned its way through a maze. Small experiments count.</p>
+            <figcaption class="plate-cap"><b>Claude Shannon</b> · Bell Labs, c. 1956 · <a href="https://commons.wikimedia.org/wiki/File:C.E._Shannon._Tekniska_museet_43069.jpg" target="_blank" rel="noopener noreferrer">Public domain</a></figcaption>
           </figure>
         </div>
         <div class="join-grid">

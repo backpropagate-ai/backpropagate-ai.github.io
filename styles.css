@@ -270,11 +270,13 @@ a {
 }
 
 h1 {
-  margin: 0 0 20px;
-  font-size: clamp(2rem, 4.2vw, 2.95rem);
+  margin: 0 0 22px;
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 4.2vw, 3.05rem);
   line-height: 1.12;
-  letter-spacing: -0.035em;
-  font-weight: 700;
+  letter-spacing: -0.012em;
+  font-weight: 500;
+  font-stretch: 100%;
 }
 
 .lead {
@@ -550,7 +552,7 @@ h1 {
    ========================================================================== */
 
 .section {
-  padding: 44px 0;
+  padding: 76px 0;
   scroll-margin-top: 40px;
 }
 
@@ -570,9 +572,12 @@ h1 {
 
 h2 {
   margin: 0;
-  font-size: clamp(1.5rem, 2.8vw, 2rem);
-  letter-spacing: -0.03em;
-  line-height: 1.2;
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 2.8vw, 2.15rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.12;
+  font-stretch: 100%;
 }
 
 /* Session Card */
@@ -1112,8 +1117,8 @@ h2 {
 .with-plate {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-  gap: 48px;
-  align-items: center;
+  gap: 56px;
+  align-items: start;
 }
 
 .with-plate .section-sub {
@@ -1434,6 +1439,96 @@ h2 {
 
 .panel .plate {
   margin-bottom: 18px;
+}
+
+/* ==========================================================================
+   Editorial pass: restraint. Rules instead of boxes, a figure without a card,
+   no background texture. If an element adds no meaning or beauty, it goes.
+   ========================================================================== */
+
+.bg-grid { display: none; }
+
+.eyebrow {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.graph-card {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.session-card {
+  box-shadow: none;
+}
+
+.session-card h3 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 1.9rem;
+  letter-spacing: -0.01em;
+  font-stretch: 100%;
+}
+
+.how-cards .info-card,
+.join-card {
+  padding: 18px 0 0;
+  border: 0;
+  border-top: 1px solid var(--border-strong);
+  border-radius: 0;
+  background: transparent;
+}
+
+.how-cards .info-card:hover,
+.join-card:hover {
+  transform: none;
+  border-top-color: var(--gradient);
+}
+
+.how-cards {
+  gap: 36px;
+}
+
+.join-grid {
+  gap: 28px;
+}
+
+.note-format li {
+  padding: 10px 0 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+}
+
+.session-more .next-up {
+  padding: 14px 0 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+}
+
+/* Caption: the reason first, in the classic voice; then one short credit line */
+.plate-why {
+  margin: 12px 0 0;
+  font-size: 1rem;
+}
+
+.plate-why + .plate-cap {
+  margin-top: 6px;
+}
+
+/* A full-width band of specimens */
+.band {
+  padding: 8px 0 0;
+}
+
+.band .plate-why {
+  max-width: 62ch;
 }
 
 /* ==========================================================================

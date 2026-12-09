@@ -446,7 +446,9 @@
     ],
     "aspect": "1:1",
     "treatment": "mono",
-    "year": "1701"
+    "year": "1701",
+    "short_title": "The I Ching hexagrams",
+    "short": "sent to Leibniz from China, 1701"
   },
   {
     "id": "lovelace-note-g-1843",
@@ -469,7 +471,9 @@
     ],
     "aspect": "2:1",
     "treatment": "mono",
-    "year": "1843"
+    "year": "1843",
+    "short_title": "Note G",
+    "short": "Ada Lovelace, 1843"
   },
   {
     "id": "kepler-solids-1596",
@@ -496,7 +500,9 @@
     ],
     "aspect": "1:1",
     "treatment": "mono",
-    "year": "1596"
+    "year": "1596",
+    "short_title": "Mysterium Cosmographicum",
+    "short": "Johannes Kepler, 1596"
   },
   {
     "id": "eniac-1946",
@@ -607,7 +613,9 @@
     ],
     "aspect": "1:1",
     "treatment": "mono",
-    "year": "c. 1305"
+    "year": "c. 1305",
+    "short_title": "Figura A",
+    "short": "Ramon Llull, c. 1305"
   },
   {
     "id": "shannon-1956",
@@ -634,7 +642,9 @@
     ],
     "aspect": "1:1",
     "treatment": "mono",
-    "year": "1956"
+    "year": "1956",
+    "short_title": "Claude Shannon",
+    "short": "Bell Labs, c. 1956"
   },
   {
     "id": "bombe-1945",
@@ -657,5 +667,47 @@
     "aspect": "2:1",
     "treatment": "mono",
     "year": "1945"
+  },
+  {
+    "id": "mlp-loss-landscape",
+    "title": "Loss landscape of a small network, and its training path",
+    "credit": "Computed: a 2-16-16-1 MLP trained on two moons; the plane of the top two PCA directions of its weight trajectory (99% of the variance)",
+    "commons": null,
+    "license": "Ours",
+    "idea": "A real loss surface and the path the weights took downhill.",
+    "why": "This one is real: the loss surface of that same small network, and the path its weights took downhill to the answer.",
+    "source": null,
+    "aspect": "2:1",
+    "treatment": "external",
+    "year": "2026",
+    "short_title": "Loss landscape and training path",
+    "short": "a 2-16-16-1 network on two moons"
+  },
+  {
+    "id": "mlp-activation-fields",
+    "title": "Activation fields of 16 neurons",
+    "credit": "Computed: second-layer neurons of the same network, over the input plane",
+    "commons": null,
+    "license": "Ours",
+    "idea": "What each neuron responds to: ink where it fires.",
+    "why": "Sixteen neurons from a small network we trained to separate two interleaved moons. Each tile shows where in the input one of them fires.",
+    "source": null,
+    "aspect": "79:19",
+    "treatment": "external",
+    "year": "2026",
+    "short_title": "Activation fields",
+    "short": "16 neurons, one small network"
+  },
+  {
+    "id": "mlp-wiring",
+    "title": "Wiring of the trained network",
+    "credit": "Computed: line weight follows |w|; the strongest input-to-output path is in the accent ink",
+    "commons": null,
+    "license": "Ours",
+    "idea": "A circuit diagram drawn from real weights.",
+    "source": null,
+    "aspect": "2:1",
+    "treatment": "external",
+    "year": "2026"
   }
 ]

@@ -96,7 +96,8 @@ Trade-offs are listed on `design-system.html` under "07 · Decision".
 
 ## Type
 
-Three voices, one meaning each, on **one optical scale**: `font-size-adjust: 0.546` on `<html>`
+Three voices, one meaning each, on **one optical scale**. Headlines (h1, h2) are set in EB Garamond
+500; Inter carries everything people read; Martian Mono the labels and maths. `font-size-adjust: 0.546` on `<html>`
 draws every face at Inter's x-height (measured: Inter 0.546, EB Garamond 0.414, Martian Mono
 0.610 em). Garamond scales up about 32%; Martian Mono's caps land on Inter's cap height. Font
 sizes in the CSS therefore mean "the size Inter would be".
@@ -165,6 +166,21 @@ comparing notes), Lovelace's Note G (Notes: the first program was a note), Keple
 (Experiments: the data beat the beautiful model) and Claude Shannon (Join: small experiments
 count). The rest of the manifest is the design page's gallery. Tomato appears in plates only where it means something:
 Rosenblatt's own red cells and our descent paths.
+
+## Specimens
+
+`design/specimens.py` trains one small network (a 2-16-16-1 tanh MLP on two moons, seeded) and
+draws three plates from it: the loss landscape on the PCA plane of its weight trajectory with the
+real training path, the activation fields of its 16 second-layer neurons, and its wiring with the
+strongest input-to-output path in the accent. They sit beside the historical plates in the same
+one-bit style. On the homepage: the activation band under the hero and the loss landscape in
+Experiments.
+
+## Restraint
+
+If an element adds no meaning or beauty, it goes. Rules instead of boxes; the hero figure without a
+card; no background texture; one image per section; captions give the reason first and a short
+credit second.
 
 ## Rules
 
