@@ -202,9 +202,9 @@
         <h1>The forward pass stays quiet. The backward pass carries the signal.</h1>
         <p class="lead">
           Colours, type and components for backpropagate.ai, built from that one idea.
-          Five palette directions are open. Pick one; the others get deleted.
+          The palette is Tomato: charcoal ink with a tomato-red gradient. The other options stay below for review and get deleted before merge.
         </p>
-        <p class="ds-status">Status: <b>palette decision pending</b> · Surya Ganesh &amp; Prabakaran Chandran</p>
+        <p class="ds-status">Status: <b>palette: Tomato</b> · chosen 2026-12-09 by Prabakaran · Surya to confirm in PR #1</p>
       </div>
     </section>
 
@@ -222,6 +222,38 @@
         </div>
 
         <div class="pal-grid">
+          <article class="pal-card" data-palette="tomato">
+            <div class="pal-head">
+              <h3>Tomato</h3>
+              <span class="pal-kind"><span class="pal-active-tag">active · </span>chosen · charcoal</span>
+            </div>
+            <p class="pal-idea">Tomato red on charcoal. Softer than black ink, with a red that reads as signal. Dark mode is true charcoal grey, not near-black.</p>
+            <div class="pal-figure" data-diagram></div>
+            <div class="pal-sample">
+              <span class="section-tag">Sessions · monthly</span>
+              <p class="pal-h">Everyone shares the forward pass. <span class="accent">We share the gradients.</span></p>
+              <span class="pill">Seminar + discussion · Dec 2026</span>
+              <div class="pal-row">
+                <a class="btn btn-primary" href="#palettes">Primary</a>
+                <a class="btn btn-secondary" href="#palettes">Secondary &rarr;</a>
+              </div>
+            </div>
+            <div class="pal-chips">
+              <div><div class="chip" style="background: var(--bg)"></div><span class="chip-label">bg</span></div>
+              <div><div class="chip" style="background: var(--surface)"></div><span class="chip-label">surface</span></div>
+              <div><div class="chip" style="background: var(--text)"></div><span class="chip-label">text</span></div>
+              <div><div class="chip" style="background: var(--gradient)"></div><span class="chip-label">gradient</span></div>
+              <div><div class="chip" style="background: var(--loss)"></div><span class="chip-label">loss</span></div>
+            </div>
+            <div>
+              <div class="ramp" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+              <div class="ramp-label"><span>decay-1</span><span>decay-4</span></div>
+            </div>
+            <div class="pal-actions">
+              <button type="button" class="btn btn-primary" data-use-palette="tomato">Use on this page</button>
+              <a class="btn btn-secondary" href="index.html?palette=tomato">Preview homepage &rarr;</a>
+            </div>
+          </article>
           <article class="pal-card" data-palette="carbon">
             <div class="pal-head">
               <h3>Carbon</h3>
@@ -350,38 +382,6 @@
               <a class="btn btn-secondary" href="index.html?palette=chalk">Preview homepage &rarr;</a>
             </div>
           </article>
-          <article class="pal-card" data-palette="tomato">
-            <div class="pal-head">
-              <h3>Tomato</h3>
-              <span class="pal-kind"><span class="pal-active-tag">active · </span>charcoal · one accent</span>
-            </div>
-            <p class="pal-idea">Tomato red on charcoal. Softer than black ink, with a red that reads as signal. Dark mode is true charcoal grey, not near-black.</p>
-            <div class="pal-figure" data-diagram></div>
-            <div class="pal-sample">
-              <span class="section-tag">Sessions · monthly</span>
-              <p class="pal-h">Everyone shares the forward pass. <span class="accent">We share the gradients.</span></p>
-              <span class="pill">Seminar + discussion · Dec 2026</span>
-              <div class="pal-row">
-                <a class="btn btn-primary" href="#palettes">Primary</a>
-                <a class="btn btn-secondary" href="#palettes">Secondary &rarr;</a>
-              </div>
-            </div>
-            <div class="pal-chips">
-              <div><div class="chip" style="background: var(--bg)"></div><span class="chip-label">bg</span></div>
-              <div><div class="chip" style="background: var(--surface)"></div><span class="chip-label">surface</span></div>
-              <div><div class="chip" style="background: var(--text)"></div><span class="chip-label">text</span></div>
-              <div><div class="chip" style="background: var(--gradient)"></div><span class="chip-label">gradient</span></div>
-              <div><div class="chip" style="background: var(--loss)"></div><span class="chip-label">loss</span></div>
-            </div>
-            <div>
-              <div class="ramp" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-              <div class="ramp-label"><span>decay-1</span><span>decay-4</span></div>
-            </div>
-            <div class="pal-actions">
-              <button type="button" class="btn btn-primary" data-use-palette="tomato">Use on this page</button>
-              <a class="btn btn-secondary" href="index.html?palette=tomato">Preview homepage &rarr;</a>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -391,7 +391,7 @@
       <div class="container">
         <div class="section-head">
           <p class="section-tag">02 · Tokens</p>
-          <h2>Roles in the active palette: <span id="active-name" class="accent">carbon</span></h2>
+          <h2>Roles in the active palette: <span id="active-name" class="accent">tomato</span></h2>
           <p class="ds-sub">Values update when you switch palette or theme. Use roles in CSS, never raw hex.</p>
         </div>
 
@@ -603,10 +603,10 @@
       <div class="container">
         <div class="section-head">
           <p class="section-tag">07 · Decision</p>
-          <h2>Pick one palette</h2>
+          <h2>Palette: Tomato</h2>
           <p class="ds-sub">
-            When chosen: copy its values into the <code>:root</code> defaults in styles.css, delete
-            palettes.css and the switcher, and record the choice in DESIGN.md.
+            Tomato's values are now the <code>:root</code> defaults in styles.css. After review: delete
+            palettes.css, the switcher and the other options.
           </p>
         </div>
         <div class="table-wrap">
@@ -617,7 +617,7 @@
               <tr><td>Ember</td><td>The error signal as heat</td><td>Distinctive; one colour with one meaning; warm</td><td>Orange can read as "warning"; needs care in dark mode</td></tr>
               <tr><td>Notebook</td><td>Shared lab notebook: pen blue + red pencil</td><td>Two colours map to the story (what clicked / what broke); suits notes</td><td>Blue is the most common web accent; two colours need discipline</td></tr>
               <tr><td>Chalk</td><td>The seminar blackboard</td><td>Matches the sessions; unusual for an ML site</td><td>Dark-first: the light "whiteboard" version has less character</td></tr>
-              <tr><td>Tomato</td><td>Tomato red on charcoal</td><td>Bold and confident; charcoal is softer than black, and the dark mode has a character of its own</td><td>Red reads as "error" in most interfaces; close in spirit to Ember, so probably keep one of the two</td></tr>
+              <tr><td>Tomato · chosen</td><td>Tomato red on charcoal</td><td>Bold and confident; charcoal is softer than black, and the dark mode has a character of its own</td><td>Red reads as "error" in most interfaces; close in spirit to Ember, so probably keep one of the two</td></tr>
             </tbody>
           </table>
         </div>

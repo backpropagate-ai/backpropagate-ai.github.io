@@ -29,7 +29,7 @@ META = {
     "chalk": ("Chalk", "dark-first",
               "The seminar blackboard. Chalk white on slate, chalk yellow for gradients, chalk "
               "pink for the loss. Light mode becomes a whiteboard with amber marker."),
-    "tomato": ("Tomato", "charcoal · one accent",
+    "tomato": ("Tomato", "chosen · charcoal",
                "Tomato red on charcoal. Softer than black ink, with a red that reads as signal. "
                "Dark mode is true charcoal grey, not near-black."),
 }
@@ -86,7 +86,8 @@ def main() -> None:
     index = (ROOT / "index.html").read_text()
     brand = between(index, '<svg class="brand-mark"', "</svg>", include=False).strip("\n")
     diagram = between(index, '<svg class="hero-graph"', "</svg>", include=True)
-    cards = "\n".join(card(k) for k in palettes.PALETTES)
+    order = ["tomato"] + [k for k in palettes.PALETTES if k != "tomato"]  # chosen palette first
+    cards = "\n".join(card(k) for k in order)
     assert set(META) == set(palettes.PALETTES), "META and PALETTES disagree"
 
     tpl = (HERE / "design-system.template.html").read_text()

@@ -1,6 +1,7 @@
 # backpropagate.ai design system (v0, draft)
 
-Status: **palette decision pending** (Surya Ganesh and Prabakaran Chandran).
+Status: **palette: Tomato** (chosen by Prabakaran, 2026-12-09; Surya to confirm in PR #1).
+The other options stay in `palettes.css` for review and get deleted before merge.
 Live reference: [`design-system.html`](design-system.html).
 
 ## The idea
@@ -17,7 +18,7 @@ loss, can get a second colour, `--loss`.
 |---|---|
 | `design/palettes.py` | Source of truth for every palette option. Edit this, not the CSS. |
 | `palettes.css` | Generated from `palettes.py`. One block per palette, light and dark. |
-| `styles.css` | Semantic roles with Carbon as the default, plus all components. |
+| `styles.css` | Semantic roles with Tomato as the default, plus all components. |
 | `theme.js` | Loads the saved theme and palette before first paint. On localhost it adds a palette switcher. |
 | `design-system.html` | Generated from `design/design-system.template.html`. Palettes, tokens, type, motifs, components, rules. |
 
@@ -47,11 +48,11 @@ Components use roles, never raw hex.
 
 | Palette | Idea | `--gradient` light / dark | `--loss` light / dark |
 |---|---|---|---|
-| **Carbon** (current) | Ink on paper; the gradient is shown only by decay | `#141517` / `#f3f4f6` | same as text |
+| **Carbon** (previous default) | Ink on paper; the gradient is shown only by decay | `#141517` / `#f3f4f6` | same as text |
 | **Ember** | The error signal as heat | `#c2410c` / `#ff7a45` | same as text |
 | **Notebook** | Shared lab notebook: pen blue, red pencil, graph paper | `#2347d0` / `#86a1ff` | `#c0352b` / `#ff8a7a` |
 | **Chalk** | The seminar blackboard; whiteboard in light mode | `#a15800` / `#f2c94c` | `#b3261e` / `#f4978e` |
-| **Tomato** | Tomato red on charcoal; dark mode is charcoal grey, not near-black | `#cc3820` / `#ff6347` | same as text |
+| **Tomato** (chosen) | Tomato red on charcoal; dark mode is charcoal grey, not near-black | `#cc3820` / `#ff6347` | same as text |
 
 All ten variants (five palettes × light/dark) were checked against WCAG AA (4.5:1): `--text`,
 `--text-muted` and `--gradient` pass on both `--bg` and `--surface`. `--decay-2` does not pass
@@ -110,4 +111,4 @@ Don't:
 
 | Date | Decision | By |
 |---|---|---|
-| — | Palette: pending | Surya, Prabakaran |
+| 2026-12-09 | Palette: Tomato | Prabakaran (Surya to confirm in PR #1) |

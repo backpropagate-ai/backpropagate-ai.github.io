@@ -3,7 +3,7 @@
 //
 // - Theme: light / dark, saved in localStorage ("bp-theme"); otherwise follows the system.
 // - Palette: one of the options in palettes.css. Set with ?palette=<name> (saved in
-//   localStorage as "bp-palette") or from design-system.html. Without one, the
+//   localStorage as "bp-palette-v2") or from design-system.html. Without one, the
 //   defaults in styles.css apply.
 // - On localhost only, a small switcher is shown so palettes can be compared on
 //   the real page. It never appears on the live site.
@@ -22,8 +22,8 @@
   if (theme === "light" || theme === "dark") root.dataset.theme = theme;
 
   var fromUrl = new URLSearchParams(window.location.search).get("palette");
-  if (fromUrl && PALETTES.indexOf(fromUrl) !== -1) write("bp-palette", fromUrl);
-  var palette = read("bp-palette");
+  if (fromUrl && PALETTES.indexOf(fromUrl) !== -1) write("bp-palette-v2", fromUrl);
+  var palette = read("bp-palette-v2");
   if (palette && PALETTES.indexOf(palette) !== -1) root.dataset.palette = palette;
 
   window.bp = {
@@ -31,11 +31,11 @@
     setPalette: function (name) {
       if (PALETTES.indexOf(name) === -1) return;
       root.dataset.palette = name;
-      write("bp-palette", name);
+      write("bp-palette-v2", name);
       document.dispatchEvent(new CustomEvent("bp:palette", { detail: name }));
     },
     currentPalette: function () {
-      return root.dataset.palette || "carbon";
+      return root.dataset.palette || "tomato";
     },
   };
 
