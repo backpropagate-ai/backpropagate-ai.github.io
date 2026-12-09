@@ -64,11 +64,11 @@
       </a>
 
       <nav class="nav" aria-label="Primary">
-        <a href="#format">Format</a>
+        <a href="#introduction">Introduction</a>
         <a href="#sessions">Sessions</a>
         <a href="#notes">Notes</a>
         <a href="#experiments">Experiments</a>
-        <a href="#involved">Participate</a>
+        <a href="#participation">Participation</a>
         <a href="https://github.com/backpropagate-ai" target="_blank" rel="noopener noreferrer">GitHub</a>
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle light / dark theme">
           <span class="theme-icon" aria-hidden="true">◐</span>
@@ -94,7 +94,7 @@
           </p>
           <div class="hero-actions">
             <a href="#sessions" class="btn btn-primary">Session 01: Formal verification</a>
-            <a href="#format" class="btn btn-secondary">Format &rarr;</a>
+            <a href="#introduction" class="btn btn-secondary">Introduction &rarr;</a>
           </div>
           <p class="hero-meta">December 2026 · free · online or in person</p>
         </div>
@@ -206,15 +206,41 @@
         </figure>
       </div>
     </section>
-    <section id="format" class="section doc">
+    <section id="introduction" class="section doc">
       <div class="container doc-grid">
         <p class="sec-n" aria-hidden="true">1</p>
         <div class="doc-main">
-          <h2>Format</h2>
+          <h2>Introduction</h2>
           <p>
-            Each session examines one result in depth. A presenter sets up the problem and derives the
-            result; the group then reads the code, the proofs and the cases where it breaks; and the hour
-            closes with short contributions from anyone present.
+            Results in machine learning usually travel in finished form: a paper, a checkpoint, a number
+            on a benchmark. That is the forward pass. The backward pass travels less well: the derivation
+            that has to be redone by hand, the baseline that will not reproduce, the assumption that only
+            shows itself when a method fails. It is the part one learns most from, and the part best
+            worked through with other people.
+          </p>
+          <p>
+            <em>backpropagate.ai</em> is a working group for that second part. It is convened by
+            Surya Ganesh and Prabakaran Chandran, and it is open to anyone working on, or curious about,
+            machine learning.
+          </p>
+          <p>
+            The rest of this page follows the order in which the work happens.
+            <a href="#sessions">Section 2</a> describes the monthly sessions, beginning with formal
+            verification; <a href="#notes">Section 3</a>, the technical notes that record them;
+            <a href="#experiments">Section 4</a>, the experiments that continue their open questions;
+            and <a href="#participation">Section 5</a>, how to take part.
+          </p>
+        </div>
+          <aside class="doc-aside">The name is the algorithm in Figure 1. The forward pass computes a prediction; the backward pass returns the error to every weight that contributed to it.</aside>
+      </div>
+    </section>
+    <section id="sessions" class="section doc">
+      <div class="container doc-grid">
+        <p class="sec-n" aria-hidden="true">2</p>
+        <div class="doc-main">
+          <h2>Sessions</h2>
+          <p>
+            One topic a month, chosen by the group. Each session runs for an hour in three parts.
           </p>
           <dl class="defs">
             <dt>Seminar <span>25 min</span></dt>
@@ -224,23 +250,6 @@
             <dt>Open gradients <span>15 min</span></dt>
             <dd>One minute each: a paper, a result, or a problem that has not yet yielded.</dd>
           </dl>
-          <p>
-            Every session is written up as a technical note (<a href="#notes">§3</a>). Questions that
-            outlast the hour continue as reproducible experiments (<a href="#experiments">§4</a>).
-          </p>
-        </div>
-          <aside class="doc-aside">Free and open to anyone working on, or curious about, machine learning. Sessions are held online or in person; each announcement says which.</aside>
-      </div>
-    </section>
-    <section id="sessions" class="section doc">
-      <div class="container doc-grid">
-        <p class="sec-n" aria-hidden="true">2</p>
-        <div class="doc-main">
-          <h2>Seminar series</h2>
-          <p>
-            One topic a month, chosen by the group. Proposals for topics and for talks are welcome
-            from anyone.
-          </p>
           <article class="session">
             <p class="session-meta-line">Session 01 · December 2026, date to be announced</p>
             <h3>Formal verification</h3>
@@ -252,8 +261,6 @@
             <dl class="defs defs--compact">
               <dt>Convenors</dt>
               <dd><a href="https://subygan.com/" target="_blank" rel="noopener noreferrer">Surya Ganesh</a> and <a href="https://pracha.me/" target="_blank" rel="noopener noreferrer">Prabakaran Chandran</a></dd>
-              <dt>Format</dt>
-              <dd>Seminar 25 min · teardown 20 min · open gradients 15 min</dd>
               <!-- TODO: Replace with exact date, time, timezone and place (online or in person) -->
               <dt>Venue</dt>
               <dd>Online or in person, announced with the date</dd>
@@ -278,7 +285,7 @@
       <div class="container doc-grid">
         <p class="sec-n" aria-hidden="true">3</p>
         <div class="doc-main">
-          <h2>Technical notes</h2>
+          <h2>Notes</h2>
           <p>
             Each session is written up as a short technical note with a fixed structure, so that it can
             be read in a few minutes and extended by anyone.
@@ -304,7 +311,7 @@
       <div class="container doc-grid">
         <p class="sec-n" aria-hidden="true">4</p>
         <div class="doc-main">
-          <h2>Reproducible experiments</h2>
+          <h2>Experiments</h2>
           <p>
             When a question outlasts a session, we continue it as a small experiment on GitHub: a stated
             question, a baseline that reproduces, and one controlled change at a time. Contributions are
@@ -772,14 +779,14 @@
         </div>
       </div>
     </section>
-    <section id="involved" class="section doc">
+    <section id="participation" class="section doc">
       <div class="container doc-grid">
         <p class="sec-n" aria-hidden="true">5</p>
         <div class="doc-main">
           <h2>Participation</h2>
           <p>
-            Attendance is free and open to anyone working on, or curious about, machine learning. You do
-            not need a publication to take part; a good question is enough.
+            Attendance is free, online or in person. You do not need a publication to take part; a good
+            question is enough.
           </p>
           <ul class="links">
             <li><a href="#sessions">Register for Session 01</a><span>Luma, opening with the date</span></li>

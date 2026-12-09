@@ -39,10 +39,10 @@ The homepage is a short document in five numbered sections.
 | Section | What it holds |
 |---|---|
 | Title | Title, a one-paragraph abstract, Figure 1 (the backprop diagram) |
-| 1 Format | Seminar 25 min, teardown 20 min, open gradients 15 min, as a definition list |
-| 2 Seminar series | The next session (abstract, convenors, format, venue, attendance) and how to propose one |
-| 3 Technical notes | The fixed structure of a note: question, method, result, open problems |
-| 4 Reproducible experiments | How experiments run, and reference experiment 00 with Figures 2 and 3 |
+| 1 Introduction | Results travel as the forward pass; the group works on the backward pass. Who convenes it, and how the rest of the page is organised |
+| 2 Sessions | The hour in three parts (seminar 25, teardown 20, open gradients 15), Session 01 (abstract, convenors, venue, attendance), how to propose the next |
+| 3 Notes | The fixed structure of a note: question, method, result, open problems |
+| 4 Experiments | How experiments run, and reference experiment 00 with Figures 2 and 3 |
 | 5 Participation | Register, propose a topic, offer a talk, follow on GitHub |
 
 Each section uses `.doc-grid`: the section number in the left gutter (`.sec-n`), one reading
