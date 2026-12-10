@@ -1,0 +1,48 @@
+name: Propose a session
+description: Suggest a topic for a monthly session, or offer to lead one.
+title: "Session proposal: "
+labels: ["session-proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Sessions run monthly: a 25-minute technical breakdown, a 20-minute teardown of real work,
+        then 15 minutes of open gradients. Tell us what you'd like taken apart, or offer to lead it.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What are you proposing?
+      options:
+        - A topic I'd like someone to take apart
+        - A session I'd like to lead
+    validations:
+      required: true
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+      placeholder: "e.g. Why do small transformers grok modular arithmetic?"
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: The question
+      description: What should people understand, or be able to do, after the session?
+    validations:
+      required: true
+  - type: textarea
+    id: starting-point
+    attributes:
+      label: One good starting point
+      description: A paper, post, repo or notebook people could look at beforehand.
+  - type: textarea
+    id: breakdown
+    attributes:
+      label: If you're leading it, what would the 25-minute breakdown cover?
+      description: A rough outline is fine. Failures and dead ends are welcome.
+  - type: input
+    id: month
+    attributes:
+      label: Preferred month (optional)
+      placeholder: "e.g. February 2027"
