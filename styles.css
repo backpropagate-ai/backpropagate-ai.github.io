@@ -653,7 +653,7 @@ code {
 /* Definition list: term in mono, definition in serif */
 .defs {
   display: grid;
-  grid-template-columns: 10.5rem minmax(0, 1fr);
+  grid-template-columns: 11.5rem minmax(0, 1fr);
   gap: 10px 20px;
   margin: 18px 0 22px;
 }
@@ -665,6 +665,11 @@ code {
   font-weight: 600;
   font-stretch: 75%;
   color: var(--text);
+}
+
+.defs dt b {
+  margin-right: 5px;
+  color: var(--gradient);
 }
 
 .defs dt span {
@@ -791,10 +796,6 @@ code {
   width: calc(100% + 14rem);
 }
 
-.plate .fig-cap {
-  max-width: 40rem;
-}
-
 /* A figure set in the margin instead of a note */
 .doc-aside--fig {
   border-left: 0;
@@ -802,8 +803,109 @@ code {
   padding-top: 0.6rem;
 }
 
-.doc-aside--fig .fig-cap {
-  font-size: 0.82rem;
+/* The field: a full-bleed band between the title and the document */
+.band {
+  margin: 0;
+}
+
+.fig-band {
+  display: block;
+  width: 100%;
+  height: 200px;
+}
+
+/* Which step of the loop a section belongs to */
+.stage {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-stretch: 75%;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+}
+
+.stage b {
+  margin-right: 6px;
+  font-weight: 600;
+  color: var(--gradient);
+}
+
+/* The loop: the method, one step per row, on a single rail */
+.loop {
+  list-style: none;
+  margin: 22px 0 24px 4px;
+  padding: 0;
+  border-left: 1px solid var(--border-strong);
+}
+
+.loop li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 10.5rem minmax(0, 1fr);
+  gap: 16px;
+  padding: 13px 0 13px 22px;
+}
+
+.loop li + li {
+  border-top: 1px solid var(--border);
+}
+
+.loop li::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 19px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 1.5px solid var(--gradient);
+}
+
+.loop li.is-backward::before {
+  background: var(--gradient);
+}
+
+.loop p {
+  margin: 0;
+}
+
+.loop-step {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  font-stretch: 75%;
+  color: var(--text);
+}
+
+.loop-step b {
+  margin-right: 6px;
+  color: var(--gradient);
+}
+
+.loop-math {
+  display: block;
+  margin-top: 5px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.loop-what strong {
+  font-weight: 600;
+}
+
+.loop-out {
+  display: block;
+  margin-top: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-stretch: 75%;
+  color: var(--text-muted);
+}
+
+.loop-out::before {
+  content: "→ ";
+  color: var(--gradient);
 }
 
 .fig-svg {
@@ -918,6 +1020,33 @@ code {
 
 .fig-min {
   fill: var(--forward);
+}
+
+.fig-streams {
+  fill: none;
+  stroke: var(--forward);
+  stroke-width: 0.8;
+  stroke-opacity: 0.45;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fig-streams.hit {
+  stroke: var(--gradient);
+  stroke-opacity: 0.7;
+}
+
+.fig-chev {
+  stroke-width: 0.8;
+}
+
+.fig-contours.critical {
+  stroke-width: 1.1;
+}
+
+.fig-runs.core {
+  stroke-width: 0.6;
+  stroke-opacity: 0.16;
 }
 
 .fig-mesh {
@@ -1309,6 +1438,15 @@ code {
 
   .fig-row {
     grid-template-columns: 1fr;
+  }
+
+  .loop li {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .fig-band {
+    height: 120px;
   }
 
   .contents li {

@@ -19,10 +19,13 @@ numbered and captioned.
 |---|---|
 | `styles.css` | Colour roles (Tomato as the default), type, the reading layout, figures, components |
 | `design/palettes.py` | Source of truth for the palette options; generates `palettes.css` |
-| `design/figures.py` | Computes the plates (Figures 2–6) and writes them as SVG to `design/figures/` |
+| `design/figures.py` | Computes every view of the landscape (and two companions) and writes them as SVG to `design/figures/` |
 | `design/build_design_page.py` | Inlines the figures into both pages and builds `design-system.html` |
 | `theme.js` | Loads the saved theme and palette before first paint; localhost-only palette switcher |
-| `.github/ISSUE_TEMPLATE/propose-a-session.yml` | The form behind "Propose a topic" and "Offer a talk" |
+| `.github/ISSUE_TEMPLATE/propose-a-session.yml` | The form behind "Propose a topic" and "Offer a talk" (step 05) |
+| `.github/ISSUE_TEMPLATE/send-a-gradient.yml` | The form behind "Send a gradient" (step 03) |
+| `HOW-WE-WORK.md` | The method in full: the loop, gradients, roles, outputs, rules, cadence |
+| `notes/TEMPLATE.md`, `experiments/TEMPLATE.md` | The outputs of step 04 |
 
 Rebuild after changing palettes, figures or the template:
 
@@ -34,16 +37,21 @@ python3 design/palettes.py && python3 design/figures.py && python3 design/build_
 
 ## Structure
 
-The homepage is a short document in five numbered sections.
+The group runs as a training loop, one step a month (see `HOW-WE-WORK.md`):
+**01 forward** (seminar) · **02 loss** (teardown) · **03 backward** (open gradients) ·
+**04 update** (note and experiment) · **05 step** (the next proposal). The homepage is organised
+around it, and every section after the Method carries a step tag (`.stage`).
 
-| Section | What it holds |
-|---|---|
-| Title | Title, a one-paragraph abstract, Figure 1 (the backprop diagram) |
-| 1 Introduction | Results travel as the forward pass; the group works on the backward pass. Who convenes it, and how the rest of the page is organised |
-| 2 Sessions | The hour in three parts (seminar 25, teardown 20, open gradients 15), Session 01 (abstract, convenors, venue, attendance), how to propose the next |
-| 3 Notes | The fixed structure of a note: question, method, result, open problems |
-| 4 Experiments | How experiments run, Figure 5 (a controlled sweep), and placeholders for experiments in preparation |
-| 5 Participation | Register, propose a topic, offer a talk, follow on GitHub |
+| Section | Step | What it holds | Image |
+|---|---|---|---|
+| Title | | Title, abstract, the backprop diagram | the diagram |
+| Band | | | the field: streamlines of −∇L, full bleed |
+| 1 Introduction | | Results travel as the forward pass; the group works on the backward pass. Convenors; how the page follows the loop | top view, 352 runs |
+| 2 Method | all | The loop (`.loop`), what counts as a gradient, link to `HOW-WE-WORK.md` | saddle close-up, margin |
+| 3 Sessions | 01–03 | The hour in three parts, numbered by step; Session 01; Session 02 open | perspective |
+| 4 Notes | 04 | The fixed structure of a note, including the credited gradients | simplex, margin |
+| 5 Experiments | 04 | How experiments run; Experiment 01 in preparation | the sweep |
+| 6 Participation | 05 | Register, send a gradient, propose a topic, offer a talk, follow | basin close-up |
 
 Each section uses `.doc-grid`: the section number in the left gutter (`.sec-n`), one reading
 column of about 64 characters (`.doc-main`), and at most one marginal note (`.doc-aside`). Wide
@@ -66,26 +74,29 @@ EB Garamond 0.414, Martian Mono 0.610 em), so sizes in the CSS mean "the size In
 
 ## Figures
 
-Figures are computed, not drawn. `design/figures.py` writes each one as SVG from a small,
-stated computation, and `build_design_page.py` inlines it between `<!-- fig:NAME -->` markers.
-Every section has one plate:
+Every image is computed by `design/figures.py` and inlined by `build_design_page.py` between
+`<!-- fig:NAME -->` markers. Most are views of **one loss landscape** L(x, y), a bowl, a ripple
+and four wells, so the page shows one world from several angles:
 
-| Figure | Where | What it computes |
-|---|---|---|
-| 1 | Title | Backpropagation in a two-layer network: (1) loss, (2) backpropagate, (3) update |
-| 2 `flow` | Introduction | Heavy-ball gradient descent from 352 starting points on one landscape of four wells; runs that reach the deepest well in colour |
-| 3 `landscape` | Sessions | The same landscape in perspective: a wireframe with hidden lines removed (floating horizon), with 40 runs on the surface |
-| 4 `simplex` | Notes, margin | Shannon entropy on the simplex of three outcomes, with 90 paths of softmax(z/T) as T falls |
-| 5 `sweep` | Experiments | Heavy-ball momentum on a quadratic, step size × momentum, 8 runs per panel; divergence (ηλ ≥ 2(1+β)) in colour |
-| 6 `perceptron` | Participation | 24 runs of the perceptron rule in different orders; every update drawn, each final separator in colour |
+| View | File | What it computes | Where |
+|---|---|---|---|
+| The field | `field` | Evenly spaced streamlines of −∇L (simplified Jobard–Lefer), with arrowheads | Band under the title |
+| Top view | `flow` | Heavy-ball descent from 352 starting points over the contours | Introduction |
+| Saddle close-up | `saddle` | Flow lines parting at the saddle between two wells; the critical contour crosses there | Method, margin |
+| Perspective | `landscape` | Wireframe with hidden lines removed (floating horizon), 40 runs on the surface | Sessions |
+| Basin close-up | `basin` | 252 momentum runs spiralling into the deepest minimum; the final turns build up like a long exposure | Participation |
+
+Two companions: `simplex` (Shannon entropy on the probability simplex with softmax(z/T) paths;
+Notes, margin) and `sweep` (heavy-ball momentum on a quadratic, step size × momentum, divergence
+where ηλ ≥ 2(1+β); Experiments). The title diagram is hand-built SVG in `index.html`.
 
 Rules:
 
-- Vector only, and dense: lines are separate elements under one styled group, so overlapping runs
-  accumulate ink.
-- Structure in `--forward`; the one thing to notice in `--gradient`.
-- Every figure is numbered and captioned with what it computes, in the order it appears.
-- Plates are illustrations of methods, not results. Experiment results appear in §4 only when an
+- Colour marks one thing: whatever reaches the deepest well (in the sweep, whatever diverges).
+- Dense, vector, and flat unless the view is a perspective. Lines are separate elements under
+  one styled group, so overlapping runs build up ink.
+- **No captions.** Each SVG has a `<title>`, which is its accessible name and hover tooltip.
+- Images illustrate methods; they are not results. Experiment results appear only when an
   experiment has run.
 
 ## Roles
@@ -147,3 +158,5 @@ Don't:
 | 2026-12-09 | Inter for reading; EB Garamond only for titles and the one accent | Prabakaran |
 | 2026-12-09 | Sections: Introduction, Sessions, Notes, Experiments, Participation | Prabakaran |
 | 2026-12-09 | Reference experiment 00 removed; one computed plate per section | Prabakaran |
+| 2026-12-10 | Images are uncaptioned views of one landscape (field, top view, saddle, perspective, basin) | Prabakaran |
+| 2026-12-10 | Proposed: the group runs as a training loop (forward, loss, backward, update, step); sections tagged by step | Prabakaran (Surya to confirm) |

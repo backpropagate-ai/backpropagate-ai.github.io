@@ -1,24 +1,28 @@
-"""Computed plates for backpropagate.ai.
+"""Computed plates for backpropagate.ai: one landscape, seen many ways.
 
 Run from the repo root:  python3 design/figures.py   (needs numpy and contourpy)
 
-Every line in these figures comes from a small, stated computation; nothing is placed by
-hand. Each figure is written as inline-able SVG to design/figures/ and styled through CSS
-classes (styles.css, "Plates"), so it follows the palette and dark mode. Lines are drawn as
-separate elements under one styled group, so where many of them overlap the ink accumulates.
+Every line comes from a small, stated computation; nothing is placed by hand. Each plate is
+written as inline-able SVG to design/figures/ and styled through CSS classes (styles.css,
+"Plates"), so it follows the palette and dark mode. Plates carry no captions on the page;
+each SVG has a <title>, which is its accessible name and its hover tooltip.
 
-  fig-flow.svg        Figure 2  Gradient descent with momentum from 352 starting points on one
-                                landscape of four wells; runs that reach the deepest well in colour.
-  fig-landscape.svg   Figure 3  The same landscape in perspective, as a wireframe with hidden
-                                lines removed, and a sample of the runs from Figure 2 on its surface.
-  fig-simplex.svg     Figure 4  Shannon entropy on the simplex of three outcomes, with 90 paths of
-                                softmax(z / T) as the temperature falls from 40 to 0.04.
-  fig-sweep.svg       Figure 5  Heavy-ball momentum on an ill-conditioned quadratic, swept over step
-                                size and momentum; runs that diverge, eta*lambda >= 2(1 + beta), in colour.
-  fig-perceptron.svg  Figure 6  Twenty-four runs of the perceptron rule on one separable sample, each
-                                with its own order; every update's boundary is drawn.
+Views of one loss landscape L(x, y) (a bowl, a ripple and four wells):
+  fig-field.svg      the gradient field -grad L as evenly spaced streamlines (full-bleed band)
+  fig-flow.svg       top view: heavy-ball descent from 352 starting points
+  fig-landscape.svg  perspective: a wireframe with hidden lines removed, runs on the surface
+  fig-saddle.svg     close-up of the saddle between two wells: flow lines parting
+  fig-basin.svg      close-up of the deepest basin: momentum runs spiralling in
+
+And two companions:
+  fig-simplex.svg    entropy on the probability simplex, with softmax(z / T) paths
+  fig-sweep.svg      heavy-ball momentum on a quadratic, swept over step size and momentum
+
+Colour marks one thing per plate: whatever reaches the deepest well (or, in the sweep,
+diverges).
 """
 
+import math
 from pathlib import Path
 
 import contourpy
@@ -63,14 +67,23 @@ def runs_of(mask):
     return list(zip(np.where(d == 1)[0], np.where(d == -1)[0]))
 
 
-def fade_mask(mid, w, h, edge=0.06):
-    """A horizontal fade, so a plate dissolves into the page at its left and right edges."""
-    return (
-        f'<defs><linearGradient id="{mid}-g"><stop offset="0" stop-color="#000"/>'
-        f'<stop offset="{edge}" stop-color="#fff"/><stop offset="{1 - edge}" stop-color="#fff"/>'
-        f'<stop offset="1" stop-color="#000"/></linearGradient>'
-        f'<mask id="{mid}"><rect width="{w}" height="{h}" fill="url(#{mid}-g)"/></mask></defs>'
-    )
+def open_svg(w, h, title, cls="fig-svg fig-plate", extra=""):
+    return f'<svg class="{cls}" viewBox="0 0 {w} {h}" role="img"{extra}><title>{title}</title>'
+
+
+def fade(mid, w, h, ex=0.06, ey=0.0):
+    """A mask that fades a plate into the page: ex at the left and right, ey at top and bottom."""
+    def grad_(gid, x2, y2, e):
+        return (f'<linearGradient id="{gid}" x2="{x2}" y2="{y2}"><stop offset="0" stop-color="#000"/>'
+                f'<stop offset="{e}" stop-color="#fff"/><stop offset="{1 - e}" stop-color="#fff"/>'
+                f'<stop offset="1" stop-color="#000"/></linearGradient>')
+    defs = grad_(f"{mid}-x", 1, 0, ex)
+    inner = f'<rect width="{w}" height="{h}" fill="url(#{mid}-x)"/>'
+    if ey:
+        defs += grad_(f"{mid}-y", 0, 1, ey)
+        defs += f'<mask id="{mid}-ym"><rect width="{w}" height="{h}" fill="url(#{mid}-y)"/></mask>'
+        inner = f'<g mask="url(#{mid}-ym)">{inner}</g>'
+    return f'<defs>{defs}<mask id="{mid}">{inner}</mask></defs>'
 
 
 def write(name, parts):
@@ -79,7 +92,17 @@ def write(name, parts):
     print(f"fig-{name}.svg  {len(text) / 1024:.0f} KB")
 
 
-# ---------- the landscape shared by Figures 2 and 3 ------------------------------------
+def contour_lines(gen, levels, to_px, op, eps=0.4, cls=None):
+    out = [f'<g class="{cls or "fig-contours"}">']
+    for i, lv in enumerate(levels):
+        for line in gen.lines(lv):
+            if len(line) > 3:
+                out.append(f'<polyline style="stroke-opacity:{op(i):.2f}" points="{pts(rdp(to_px(line), eps))}"/>')
+    out.append("</g>")
+    return out
+
+
+# ---------- the landscape -----------------------------------------------------------
 # A gentle quadratic bowl, a low ripple, and four Gaussian wells of different depth.
 WELLS = [(-3.3, 0.45, 1.05, 0.75), (-0.7, -0.45, 1.35, 0.85), (1.9, 0.55, 0.95, 0.65), (3.7, -0.5, 0.8, 0.55)]
 XL, YL = 4.8, 1.55
@@ -124,6 +147,98 @@ def trimmed(run, end=None, r=0.05):
 minima = descend([w[0] for w in WELLS], [w[1] for w in WELLS], lr=0.02, beta=0.0, steps=4000)[:, -1]
 deepest = int(np.argmin(f(minima[:, 0], minima[:, 1])))
 
+
+def settle(x, y, lr=0.05, steps=3000):
+    """Index of the minimum that plain gradient flow from (x, y) reaches."""
+    x, y = np.array(x, float), np.array(y, float)
+    for _ in range(steps):
+        gx, gy = grad(x, y)
+        x, y = x - lr * gx, y - lr * gy
+    return np.argmin(np.hypot(x[:, None] - minima[None, :, 0], y[:, None] - minima[None, :, 1]), axis=1)
+
+
+def streamlines(x0, x1, y1, w, h, dsep, dtest, seed, minlen=10, mstop=0.02):
+    """Evenly spaced streamlines of -grad L in a window (x0..x1 wide, top edge y1), in pixels.
+
+    A simplified Jobard-Lefer: candidate seeds are tried in random order; a seed must be at
+    least dsep from every accepted line, and a line stops when it comes within dtest of one.
+    Each line is traced uphill and downhill from its seed and ordered downhill.
+    """
+    k = w / (x1 - x0)
+    GXp, GYp = grad(*np.meshgrid(x0 + np.arange(w + 2) / k, y1 - np.arange(h + 2) / k))
+    FU, FV = -GXp, GYp                       # downhill, in screen coordinates (y down)
+    occ = {}
+
+    def sample(px, py):
+        i, j = int(px), int(py)
+        if i < 0 or j < 0 or i > w or j > h:
+            return 0.0, 0.0
+        a, b = px - i, py - j
+        u = (FU[j, i] * (1 - a) + FU[j, i + 1] * a) * (1 - b) + (FU[j + 1, i] * (1 - a) + FU[j + 1, i + 1] * a) * b
+        v = (FV[j, i] * (1 - a) + FV[j, i + 1] * a) * (1 - b) + (FV[j + 1, i] * (1 - a) + FV[j + 1, i + 1] * a) * b
+        return u, v
+
+    def near(px, py, d):
+        ci, cj, d2 = int(px // dsep), int(py // dsep), d * d
+        for a in (ci - 1, ci, ci + 1):
+            for b in (cj - 1, cj, cj + 1):
+                for qx, qy in occ.get((a, b), ()):
+                    if (qx - px) ** 2 + (qy - py) ** 2 < d2:
+                        return True
+        return False
+
+    def trace(px, py, sign):
+        out = []
+        for _ in range(3000):
+            if not (0 <= px <= w and 0 <= py <= h) or near(px, py, dtest):
+                break
+            u, v = sample(px, py)
+            m = math.hypot(u, v)
+            if m < mstop:
+                break
+            out.append((px, py))
+            u2, v2 = sample(px + 0.5 * sign * u / m, py + 0.5 * sign * v / m)
+            m2 = math.hypot(u2, v2)
+            if m2 < 1e-9:
+                break
+            px, py = px + sign * u2 / m2, py + sign * v2 / m2
+        return out
+
+    rng_ = np.random.default_rng(seed)
+    cand = [(x + rng_.uniform(-2, 2), y + rng_.uniform(-2, 2)) for x in np.arange(3, w, dsep) for y in np.arange(3, h, dsep)]
+    lines = []
+    for idx in rng_.permutation(len(cand)):
+        sx0, sy0 = cand[idx]
+        if near(sx0, sy0, dsep):
+            continue
+        back, fwd = trace(sx0, sy0, -1)[::-1], trace(sx0, sy0, +1)
+        L = back[:-1] + fwd if back and fwd else (back or fwd)
+        if len(L) < minlen:
+            continue
+        for qx, qy in L:
+            occ.setdefault((int(qx // dsep), int(qy // dsep)), []).append((qx, qy))
+        lines.append((np.array(L), (x0 + sx0 / k, y1 - sy0 / k)))
+    return lines, k
+
+
+def chevrons(L, every=90, size=3.2, phase=0.5):
+    """Small arrowheads along a downhill-ordered polyline, one every `every` pixels."""
+    seg = np.hypot(*np.diff(L, axis=0).T)
+    s = np.r_[0, np.cumsum(seg)]
+    d = []
+    for at in np.arange(every * phase, s[-1] - 6, every):
+        i = int(np.searchsorted(s, at))
+        i = min(max(i, 1), len(L) - 2)
+        t = L[i + 1] - L[i - 1]
+        t /= np.hypot(*t) or 1
+        n = np.array([-t[1], t[0]])
+        p = L[i]
+        a, b = p - size * t + 0.7 * size * n, p - size * t - 0.7 * size * n
+        d.append(f"M{a[0]:.1f} {a[1]:.1f}L{p[0]:.1f} {p[1]:.1f}L{b[0]:.1f} {b[1]:.1f}")
+    return "".join(d)
+
+
+# heavy-ball runs from a jittered grid, shared by the top view and the perspective
 rng = np.random.default_rng(11)
 NX, NY = 32, 11
 gx_, gy_ = np.meshgrid(np.linspace(-4.6, 4.6, NX), np.linspace(-1.42, 1.42, NY))
@@ -132,7 +247,36 @@ runs = descend(seeds[:, 0], seeds[:, 1])
 basin = np.argmin(np.linalg.norm(runs[:, -1, None, :] - minima[None], axis=2), axis=1)
 paths = [trimmed(runs[k], minima[basin[k]]) for k in range(len(seeds))]
 
-# ---------- Figure 2: gradient flow ----------------------------------------------------
+# ---------- the field: a full-bleed band of streamlines ---------------------------------
+WB, HB = 1600, 200
+lines, KB = streamlines(-XL, XL, HB / 2 / (WB / (2 * XL)), WB, HB, dsep=8.0, dtest=3.4, seed=4)
+lb = settle([s[0] for _, s in lines], [s[1] for _, s in lines])
+rng_ch = np.random.default_rng(6)        # staggers the arrowheads so they do not line up
+parts = [
+    open_svg(WB, HB, "The gradient field of one loss landscape, drawn as evenly spaced streamlines "
+             "that run downhill into four wells; the lines that drain into the deepest well are in colour.",
+             cls="fig-svg fig-band", extra=' preserveAspectRatio="xMidYMid slice"'),
+    fade("bp-fade-field", WB, HB, ex=0.05, ey=0.18),
+    '<g mask="url(#bp-fade-field)">',
+]
+for hit in (False, True):
+    group, chev = [f'<g class="fig-streams{" hit" if hit else ""}">'], []
+    for (L, _), b in zip(lines, lb):
+        if (b == deepest) != hit:
+            continue
+        group.append(f'<polyline points="{pts(rdp(L, 0.35))}"/>')
+        chev.append(chevrons(L, phase=rng_ch.uniform(0.15, 1.0)))
+    group.append(f'<path class="fig-chev" d="{"".join(chev)}"/>')
+    group.append("</g>")
+    parts += group
+y_top = HB / 2 / KB
+for i, (x, y) in enumerate(minima):
+    if abs(y) < y_top:
+        parts.append(f'<circle class="{"fig-end" if i == deepest else "fig-min"}" cx="{(x + XL) * KB:.1f}" cy="{(y_top - y) * KB:.1f}" r="{4 if i == deepest else 3}"/>')
+parts.append("</g></svg>")
+write("field", parts)
+
+# ---------- top view: heavy-ball descent from 352 starting points -----------------------
 W, H = 880, 284
 sx = lambda x: (x + XL) / (2 * XL) * W
 sy = lambda y: (YL - y) / (2 * YL) * H
@@ -141,26 +285,17 @@ to_px = lambda P: np.c_[sx(P[:, 0]), sy(P[:, 1])]
 gxs, gys = np.linspace(-XL, XL, 340), np.linspace(-YL, YL, 110)
 Z = f(*np.meshgrid(gxs, gys))
 levels = Z.min() + 0.03 + (np.quantile(Z, 0.8) - Z.min()) * np.linspace(0, 1, 26) ** 1.5  # denser in the wells
-gen = contourpy.contour_generator(gxs, gys, Z)
-
 parts = [
-    f'<svg class="fig-svg fig-plate" viewBox="0 0 {W} {H}" role="img" aria-label="Contour lines of a '
-    f'landscape with four wells, and {len(seeds)} momentum gradient-descent runs that curve and spiral '
-    'into them. Runs reaching the deepest well are drawn in colour.">',
-    fade_mask("bp-fade-flow", W, H),
+    open_svg(W, H, f"Top view of the landscape: contour lines, and {len(seeds)} gradient-descent runs with "
+             "momentum curving and spiralling into the four wells; runs that reach the deepest well are in colour."),
+    fade("bp-fade-flow", W, H),
     '<g mask="url(#bp-fade-flow)">',
-    '<g class="fig-contours">',
 ]
-for i, lv in enumerate(levels):
-    op = 0.12 + 0.38 * (1 - i / (len(levels) - 1))
-    for line in gen.lines(lv):
-        if len(line) > 3:
-            parts.append(f'<polyline style="stroke-opacity:{op:.2f}" points="{pts(rdp(to_px(line), 0.4))}"/>')
-parts.append("</g>")
+parts += contour_lines(contourpy.contour_generator(gxs, gys, Z), levels, to_px, lambda i: 0.12 + 0.38 * (1 - i / 25))
 for hit in (False, True):
     parts.append(f'<g class="fig-runs{" hit" if hit else ""}">')
     for k in np.where((basin == deepest) == hit)[0]:
-        parts.append(f'<polyline points="{pts(rdp(to_px(paths[k]), 0.45))}"/>')
+        parts.append(f'<polyline points="{pts(rdp(to_px(paths[k]), 0.5))}"/>')
     parts.append("</g>")
 parts.append('<path class="fig-seeds" d="' + "".join(f"M{sx(x):.1f} {sy(y):.1f}h0" for x, y in seeds) + '"/>')
 parts.append("</g>")
@@ -169,7 +304,7 @@ for i, (x, y) in enumerate(minima):
 parts.append("</svg>")
 write("flow", parts)
 
-# ---------- Figure 3: the same landscape in perspective --------------------------------
+# ---------- perspective: a wireframe with hidden lines removed --------------------------
 # An oblique view from the front and above. Hidden lines are removed with a floating
 # horizon: rows are swept from front to back, and a point is drawn only if it lies above
 # everything in front of it on screen.
@@ -203,9 +338,8 @@ def visible(px, py, j):
 
 
 parts = [
-    f'<svg class="fig-svg fig-plate" viewBox="0 0 {W3} {H3}" role="img" aria-label="The landscape of '
-    'Figure 2 seen in perspective as a wireframe surface with four pits, and descent paths running '
-    'over its surface into them; paths that reach the deepest pit are drawn in colour.">',
+    open_svg(W3, H3, "The same landscape in perspective: a wireframe surface with four pits, hidden lines "
+             "removed, and forty descent runs traced over it; runs that reach the deepest pit are in colour."),
     '<g class="fig-mesh">',
 ]
 for j in np.linspace(0, NYF - 1, NROW).astype(int):            # lines of constant y
@@ -215,14 +349,13 @@ for j in np.linspace(0, NYF - 1, NROW).astype(int):            # lines of consta
         if b - a > 1:
             parts.append(f'<polyline style="stroke-opacity:{op:.2f}" points="{pts(rdp(np.c_[PX[j, a:b], PY[j, a:b]], 0.25))}"/>')
 for i in np.linspace(0, NXF - 1, NCOL).astype(int):            # lines of constant x
-    jj = np.arange(NYF)
-    vis = visible(PX[:, i], PY[:, i], jj)
+    vis = visible(PX[:, i], PY[:, i], np.arange(NYF))
     for a, b in runs_of(vis):
         if b - a > 1:
             parts.append(f'<polyline style="stroke-opacity:0.3" points="{pts(rdp(np.c_[PX[a:b, i], PY[a:b, i]], 0.25))}"/>')
 parts.append("</g>")
-near = np.where(seeds[:, 1] < 0.9)[0]    # runs that start on the visible face, not behind the far edge
-pick = np.random.default_rng(2).choice(near, 40, replace=False)
+near_face = np.where(seeds[:, 1] < 0.9)[0]  # runs that start on the visible face, not behind the far edge
+pick = np.random.default_rng(2).choice(near_face, 40, replace=False)
 for hit in (False, True):
     parts.append(f'<g class="fig-surface-runs{" hit" if hit else ""}">')
     for k in pick[(basin[pick] == deepest) == hit]:
@@ -241,7 +374,95 @@ for i, (x, y) in enumerate(minima):
 parts.append("</svg>")
 write("landscape", parts)
 
-# ---------- Figure 4: entropy on the simplex, softmax temperature paths ----------------
+# ---------- close-up: the saddle between the two left wells -----------------------------
+sgx, sgy = np.meshgrid(np.linspace(-2.9, -1.0, 381), np.linspace(-0.7, 0.9, 321))
+i0 = np.unravel_index(np.argmin(np.hypot(*grad(sgx, sgy))), sgx.shape)
+sad = np.array([sgx[i0], sgy[i0]])
+for _ in range(30):                      # Newton on grad L = 0
+    h = 1e-4
+    Hm = np.array([[(grad(sad[0] + h, sad[1])[a] - grad(sad[0] - h, sad[1])[a]) / (2 * h),
+                    (grad(sad[0], sad[1] + h)[a] - grad(sad[0], sad[1] - h)[a]) / (2 * h)] for a in (0, 1)])
+    sad = sad - np.linalg.solve(Hm, np.array(grad(*sad)))
+assert np.linalg.det(Hm) < 0, "not a saddle"
+WS, HS = 260, 330
+hxS = 0.95
+kS = WS / (2 * hxS)
+x0S, y1S = sad[0] - hxS, sad[1] + HS / 2 / kS
+lines, _ = streamlines(x0S, sad[0] + hxS, y1S, WS, HS, dsep=6.0, dtest=2.6, seed=9, minlen=8, mstop=0.004)
+lb = settle([s[0] for _, s in lines], [s[1] for _, s in lines])
+gxs, gys = np.linspace(x0S, x0S + WS / kS, 200), np.linspace(y1S - HS / kS, y1S, 250)
+Zs = f(*np.meshgrid(gxs, gys))
+toS = lambda P: np.c_[(P[:, 0] - x0S) * kS, (y1S - P[:, 1]) * kS]
+fs = float(f(*sad))
+parts = [
+    open_svg(WS, HS, "Close-up of the saddle between two wells: contour lines cross at the saddle point, and "
+             "the flow lines part on either side of it; lines that drain into the deepest well are in colour.",
+             cls="fig-svg"),
+    fade("bp-fade-saddle", WS, HS, ex=0.1, ey=0.1),
+    '<g mask="url(#bp-fade-saddle)">',
+]
+lv = np.quantile(Zs, np.linspace(0.03, 0.97, 18))
+genS = contourpy.contour_generator(gxs, gys, Zs)
+parts += contour_lines(genS, lv, toS, lambda i: 0.22, eps=0.3)
+parts += contour_lines(genS, [fs], toS, lambda i: 0.6, eps=0.3, cls="fig-contours critical")
+for hit in (False, True):
+    parts.append(f'<g class="fig-streams{" hit" if hit else ""}">')
+    for (L, _), b in zip(lines, lb):
+        if (b == deepest) == hit:
+            parts.append(f'<polyline points="{pts(rdp(L, 0.3))}"/>')
+    parts.append("</g>")
+parts.append("</g>")
+parts.append(f'<circle class="fig-start" cx="{WS / 2:.1f}" cy="{(y1S - sad[1]) * kS:.1f}" r="3.6"/>')
+parts.append("</svg>")
+write("saddle", parts)
+
+# ---------- close-up: the deepest basin -------------------------------------------------
+mx, my = minima[deepest]
+WC, HC = 880, 300
+hxC = 1.75
+kC = WC / (2 * hxC)
+hyC = HC / 2 / kC
+rngc = np.random.default_rng(8)
+cgx, cgy = np.meshgrid(np.linspace(mx - 0.97 * hxC, mx + 0.97 * hxC, 28), np.linspace(my - 0.94 * hyC, my + 0.94 * hyC, 9))
+cs = np.c_[cgx.ravel(), cgy.ravel()] + rngc.uniform(-0.5, 0.5, (252, 2)) * [2 * hxC / 27, 2 * hyC / 8]
+cr = descend(cs[:, 0], cs[:, 1])
+cb = np.argmin(np.linalg.norm(cr[:, -1, None, :] - minima[None], axis=2), axis=1)
+toC = lambda P: np.c_[(P[:, 0] - mx + hxC) * kC, (my + hyC - P[:, 1]) * kC]
+gxs, gys = np.linspace(mx - hxC, mx + hxC, 360), np.linspace(my - hyC, my + hyC, 130)
+Zc = f(*np.meshgrid(gxs, gys))
+lv = Zc.min() + 0.004 + (np.quantile(Zc, 0.97) - Zc.min()) * np.linspace(0, 1, 34) ** 1.8
+parts = [
+    open_svg(WC, HC, f"Close-up of the deepest well: dense contour rings, and {len(cs)} momentum runs "
+             "spiralling into its minimum; the last turns of every run that arrives are in colour, so they build up like a long exposure."),
+    fade("bp-fade-basin", WC, HC),
+    '<g mask="url(#bp-fade-basin)">',
+]
+parts += contour_lines(contourpy.contour_generator(gxs, gys, Zc), lv, toC, lambda i: 0.1 + 0.3 * (1 - i / 33), eps=0.4)
+approach, core = [], []
+for k in range(len(cs)):
+    P = trimmed(cr[k], minima[cb[k]], r=0.03)
+    inwin = (np.abs(P[:, 0] - mx) < 1.08 * hxC) & (np.abs(P[:, 1] - my) < 1.15 * hyC)
+    if cb[k] == deepest:
+        cut = np.where(np.linalg.norm(P - minima[deepest], axis=1) < 0.22)[0]
+        c0 = cut[0] if len(cut) else len(P)
+        for a, b in runs_of(inwin[: c0 + 1]):
+            if b - a > 1:
+                approach.append(rdp(toC(P[a:b]), 0.7))
+        if c0 < len(P) - 1:
+            core.append(rdp(toC(P[c0:c0 + 140]), 0.6))
+    else:
+        for a, b in runs_of(inwin):
+            if b - a > 1:
+                approach.append(rdp(toC(P[a:b]), 0.7))
+parts.append('<g class="fig-runs">' + "".join(f'<polyline points="{pts(P)}"/>' for P in approach) + "</g>")
+parts.append('<g class="fig-runs hit core">' + "".join(f'<polyline points="{pts(P)}"/>' for P in core) + "</g>")
+parts.append('<path class="fig-seeds" d="' + "".join(f"M{p[0]:.1f} {p[1]:.1f}h0" for p in toC(cs)) + '"/>')
+parts.append("</g>")
+parts.append(f'<circle class="fig-end" cx="{WC / 2:.1f}" cy="{HC / 2:.1f}" r="4.4"/>')
+parts.append("</svg>")
+write("basin", parts)
+
+# ---------- companion: entropy on the simplex, softmax temperature paths ----------------
 S = 300
 V = np.array([[S / 2, 12], [12, 12 + (S - 24) * np.sqrt(3) / 2], [S - 12, 12 + (S - 24) * np.sqrt(3) / 2]])
 H4 = int(round(V[1, 1] + 12))
@@ -254,20 +475,14 @@ inside = (bary > -1e-9).all(0)
 pb = np.clip(bary, 1e-12, 1)
 Hn = (-(pb * np.log(pb)).sum(0) / np.log(3)).reshape(GX.shape)
 Hn = np.ma.masked_where(~inside.reshape(GX.shape), Hn)
-gen4 = contourpy.contour_generator(gxs, gys, Hn)
-
 parts = [
-    f'<svg class="fig-svg" viewBox="0 0 {S} {H4}" role="img" aria-label="A triangle of probability '
-    'distributions over three outcomes, with contour lines of entropy and ninety curves running from '
-    'the uniform centre to the corners as the softmax temperature falls.">',
+    open_svg(S, H4, "The probability simplex of three outcomes, with contour lines of entropy and ninety "
+             "softmax paths running from the uniform centre to the corners as the temperature falls from 40 to 0.04.",
+             cls="fig-svg"),
     f'<polygon class="fig-frame-tri" points="{pts(V)}"/>',
-    '<g class="fig-contours">',
 ]
-for i, lv in enumerate(np.linspace(0.1, 0.98, 12)):
-    for line in gen4.lines(lv):
-        if len(line) > 3:
-            parts.append(f'<polyline style="stroke-opacity:{0.15 + 0.03 * i:.2f}" points="{pts(rdp(line, 0.2))}"/>')
-parts.append("</g>")
+parts += contour_lines(contourpy.contour_generator(gxs, gys, Hn), np.linspace(0.1, 0.98, 12), lambda P: P,
+                       lambda i: 0.15 + 0.03 * i, eps=0.2)
 rng4 = np.random.default_rng(5)
 temps = np.geomspace(40, 0.04, 260)
 tpaths = []
@@ -285,10 +500,10 @@ for v in V:
 parts.append("</svg>")
 write("simplex", parts)
 
-# ---------- Figure 5: a controlled sweep of heavy-ball momentum ------------------------
-# f(x, y) = (L1 x^2 + L2 y^2) / 2. Each cell changes one setting: the step size (columns,
+# ---------- companion: a controlled sweep of heavy-ball momentum ------------------------
+# L(x, y) = (L1 x^2 + L2 y^2) / 2. Each panel changes one setting: the step size (columns,
 # as eta * L1) or the momentum beta (rows). On a quadratic the method converges exactly
-# when eta * L1 < 2 (1 + beta); the cells past that boundary diverge and are drawn in colour.
+# when eta * L1 < 2 (1 + beta); the panels past that boundary diverge and are in colour.
 L1, L2 = 1.0, 0.3
 ETAS = [0.25, 0.55, 0.85, 1.15, 1.45, 1.75, 2.05, 2.35, 2.65, 2.95, 3.25, 3.55, 3.85]
 BETAS = [0.0, 0.3, 0.6, 0.85]
@@ -303,7 +518,7 @@ def heavy_ball(p0, eta, beta, steps=45):
         out.append(p.copy())
         v = beta * v - eta * np.array([L1, L2]) * p
         p = p + v
-        if np.abs(p).max() > R:              # left the cell: stop at the edge
+        if np.abs(p).max() > R:              # left the panel: stop at the edge
             q = out[-1]
             s = min((R - abs(q[d])) / abs(p[d] - q[d]) for d in (0, 1) if abs(p[d]) > R)
             out.append(q + s * (p - q))
@@ -311,15 +526,12 @@ def heavy_ball(p0, eta, beta, steps=45):
     return np.array(out)
 
 
-# eight starts on one level set, f = 0.1
-ang = np.linspace(0, 2 * np.pi, 8, endpoint=False) + 0.2
+ang = np.linspace(0, 2 * np.pi, 7, endpoint=False) + 0.2        # seven starts on one level set
 STARTS = np.c_[np.sqrt(0.2 / L1) * np.cos(ang), np.sqrt(0.2 / L2) * np.sin(ang)]
-
 parts = [
-    f'<svg class="fig-svg fig-plate" viewBox="0 0 {W5} {H5}" role="img" aria-label="A grid of '
-    f'{len(ETAS) * len(BETAS)} small panels, step size increasing to the right and momentum '
-    'downward, each showing one optimisation run on an elongated bowl; the runs past the stability '
-    'boundary fly out of their panels and are drawn in colour.">',
+    open_svg(W5, H5, f"A sweep of {len(ETAS) * len(BETAS)} panels: gradient descent with momentum on an elongated "
+             "bowl, step size increasing to the right and momentum downward, seven runs per panel; the panels past "
+             "the stability boundary, where the runs fly apart, are in colour."),
     f'<text class="fig-axis" x="{LEFT - 8}" y="{TOPM - 9}" text-anchor="end">ηλ</text>',
 ]
 for c_, eta in enumerate(ETAS):
@@ -331,88 +543,16 @@ for r_, beta in enumerate(BETAS):
         x0 = LEFT + c_ * (CELL + GAP)
         cx, cy, k = x0 + CELL / 2, y0 + CELL / 2, CELL / (2 * R)
         cell = [f'<rect class="fig-cell" x="{x0}" y="{y0}" width="{CELL}" height="{CELL}"/>']
-        for lv in (0.04, 0.1, 0.2):
-            cell.append(f'<ellipse class="fig-cell-contour" cx="{cx:.1f}" cy="{cy:.1f}" rx="{np.sqrt(2 * lv / L1) * k:.1f}" ry="{np.sqrt(2 * lv / L2) * k:.1f}"/>')
-        diverged = eta * L1 >= 2 * (1 + beta)
-        cell.append(f'<g class="fig-cell-run{" hit" if diverged else ""}">')
+        for lv_ in (0.04, 0.1, 0.2):
+            cell.append(f'<ellipse class="fig-cell-contour" cx="{cx:.1f}" cy="{cy:.1f}" rx="{np.sqrt(2 * lv_ / L1) * k:.1f}" ry="{np.sqrt(2 * lv_ / L2) * k:.1f}"/>')
+        cell.append(f'<g class="fig-cell-run{" hit" if eta * L1 >= 2 * (1 + beta) else ""}">')
         for p0 in STARTS:
             P = heavy_ball(p0, eta, beta)
-            cell.append(f'<polyline points="{pts(rdp(np.c_[cx + P[:, 0] * k, cy - P[:, 1] * k], 0.35))}"/>')
+            cell.append(f'<polyline points="{pts(rdp(np.c_[cx + P[:, 0] * k, cy - P[:, 1] * k], 0.4))}"/>')
         cell.append("</g>")
         parts.append("".join(cell))
 parts.append("</svg>")
 write("sweep", parts)
 
-# ---------- Figure 6: the perceptron rule, twenty-four presentation orders -------------
-W6, H6 = 880, 220
-XR, YR = 4.4, 1.1
-rng6 = np.random.default_rng(3)
-Xd = rng6.uniform([-XR + 0.1, -YR + 0.08], [XR - 0.1, YR - 0.08], (900, 2))
-w_true = np.array([0.15, 0.55, 2.4])             # bias, x, y
-m = (Xd @ w_true[1:] + w_true[0]) / np.linalg.norm(w_true[1:])
-keep = np.abs(m) > 0.16                          # an empty corridor, so the rule has work to do
-Xd, lab = Xd[keep][:260], np.sign(m[keep][:260])
-A = np.c_[np.ones(len(Xd)), Xd]
-s6x = lambda x: (x + XR) / (2 * XR) * W6
-s6y = lambda y: (YR - y) / (2 * YR) * H6
-
-
-def clip_line(w):
-    """Endpoints of {w0 + w1 x + w2 y = 0} inside the plotting rectangle."""
-    b, a1, a2 = w
-    cand = []
-    for x in (-XR, XR):
-        if abs(a2) > 1e-9 and -YR <= -(b + a1 * x) / a2 <= YR:
-            cand.append((x, -(b + a1 * x) / a2))
-    for y in (-YR, YR):
-        if abs(a1) > 1e-9 and -XR <= -(b + a2 * y) / a1 <= XR:
-            cand.append((-(b + a2 * y) / a1, y))
-    return cand[:2] if len(cand) >= 2 else None
-
-
-def line_el(w, op=None):
-    seg = clip_line(w)
-    if not seg:
-        return ""
-    (x1, y1), (x2, y2) = seg
-    style = f' style="stroke-opacity:{op:.2f}"' if op is not None else ""
-    return f'<line{style} x1="{s6x(x1):.1f}" y1="{s6y(y1):.1f}" x2="{s6x(x2):.1f}" y2="{s6y(y2):.1f}"/>'
-
-
-updates, finals = [], []
-for r in range(24):
-    w = rng6.normal(0, 0.3, 3)
-    hist = []
-    for epoch in range(400):
-        errors = 0
-        for i in rng6.permutation(len(A)):
-            if lab[i] * (A[i] @ w) <= 0:
-                w = w + 0.2 * lab[i] * A[i]
-                hist.append(w.copy())
-                errors += 1
-        if errors == 0:
-            break
-    updates += [(i / max(1, len(hist) - 1), h) for i, h in enumerate(hist[:-1])]
-    finals.append(w)
-
-parts = [
-    f'<svg class="fig-svg fig-plate" viewBox="0 0 {W6} {H6}" role="img" aria-label="A field of two '
-    f'classes of points split by an empty corridor; {len(updates)} faint lines from twenty-four '
-    'perceptron runs sweep across it, and the twenty-four final lines, each a valid separator, lie '
-    'inside the corridor in colour.">',
-    fade_mask("bp-fade-perceptron", W6, H6),
-    '<g mask="url(#bp-fade-perceptron)">',
-]
-dots = "".join(f"M{s6x(x):.1f} {s6y(y):.1f}h0" for (x, y), l in zip(Xd, lab) if l > 0)
-rings = "".join(f'<circle cx="{s6x(x):.1f}" cy="{s6y(y):.1f}" r="2.1"/>' for (x, y), l in zip(Xd, lab) if l < 0)
-parts.append(f'<path class="fig-dots" d="{dots}"/>')
-parts.append(f'<g class="fig-rings">{rings}</g>')
-parts.append('<g class="fig-planes">' + "".join(line_el(h, op=0.05 + 0.2 * t) for t, h in updates) + "</g>")
-parts.append('<g class="fig-planes hit">' + "".join(line_el(w) for w in finals) + "</g>")
-parts.append("</g>")
-parts.append("</svg>")
-write("perceptron", parts)
-
-print(f"flow: {int((basin == deepest).sum())} of {len(seeds)} runs reach the deepest well; "
-      f"sweep: {sum(e >= 2 * (1 + b) for e in ETAS for b in BETAS)} cells past the boundary; "
-      f"perceptron: {len(updates) + len(finals)} updates over 24 runs")
+print(f"saddle at ({sad[0]:.2f}, {sad[1]:.2f}), L = {fs:.3f}; "
+      f"{int((basin == deepest).sum())} of {len(seeds)} top-view runs reach the deepest well")

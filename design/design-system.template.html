@@ -147,7 +147,7 @@
         <h1>The forward pass stays quiet. The backward pass carries the <em class="classic">signal.</em></h1>
         <p class="lead">
           Colours, type, figures and components for backpropagate.ai. The page reads like a short
-          technical document: numbered sections, serif text, and figures computed from real models.
+          technical document organised around one loop, with plates computed from one loss landscape.
           Everything is neutral except what stands for the gradient.
         </p>
         <p class="ds-status">Status: <b>draft, open to critique</b> · palette: Tomato</p>
@@ -159,20 +159,24 @@
     <section id="structure" class="section">
       <div class="container">
         <p class="sec-n">1</p>
-        <h2>A short document in five numbered sections</h2>
+        <h2>A short document organised around one loop</h2>
         <p class="ds-sub">
-          The homepage is written like the front matter of a paper. Each section has a number in the
-          left gutter, a single reading column of about 64 characters, and at most one marginal note.
-          Figures are numbered and captioned, and they are computed rather than drawn.
+          The homepage is written like the front matter of a paper. The group runs as a training loop
+          (forward, loss, backward, update, step), and every section after the Method is tagged with
+          the step it serves. Each section has a number in the left gutter, a reading column of about
+          64 characters, and at most one thing in the margin. Images are computed, not drawn, and carry
+          no captions: each has a title for hover and screen readers.
         </p>
         <h3 class="ds-h3">Anatomy</h3>
         <ol class="contents">
-          <li><span class="c-num">Hero</span><span class="c-name">Title, abstract, Figure 1</span><span class="c-dots"></span><span class="c-what">what this is and when the next session is</span></li>
-          <li><span class="c-num">1</span><span class="c-name">Introduction</span><span class="c-dots"></span><span class="c-what">the forward and backward pass, who convenes, how the page is organised</span></li>
-          <li><span class="c-num">2</span><span class="c-name">Sessions</span><span class="c-dots"></span><span class="c-what">the hour in three parts, Session 01, how to propose the next</span></li>
-          <li><span class="c-num">3</span><span class="c-name">Notes</span><span class="c-dots"></span><span class="c-what">question, method, result, open problems</span></li>
-          <li><span class="c-num">4</span><span class="c-name">Experiments</span><span class="c-dots"></span><span class="c-what">how they run, Figure 5, work in progress</span></li>
-          <li><span class="c-num">5</span><span class="c-name">Participation</span><span class="c-dots"></span><span class="c-what">register, propose, offer a talk, follow</span></li>
+          <li><span class="c-num">Hero</span><span class="c-name">Title, abstract, backprop diagram</span><span class="c-dots"></span><span class="c-what">what this is and when the next session is</span></li>
+          <li><span class="c-num">Band</span><span class="c-name">The field</span><span class="c-dots"></span><span class="c-what">streamlines of the gradient, full bleed</span></li>
+          <li><span class="c-num">1</span><span class="c-name">Introduction</span><span class="c-dots"></span><span class="c-what">forward and backward pass, convenors · top view</span></li>
+          <li><span class="c-num">2</span><span class="c-name">Method</span><span class="c-dots"></span><span class="c-what">the loop, what a gradient is · saddle close-up</span></li>
+          <li><span class="c-num">3</span><span class="c-name">Sessions</span><span class="c-dots"></span><span class="c-what">steps 01–03, Session 01 · perspective</span></li>
+          <li><span class="c-num">4</span><span class="c-name">Notes</span><span class="c-dots"></span><span class="c-what">step 04, written · simplex</span></li>
+          <li><span class="c-num">5</span><span class="c-name">Experiments</span><span class="c-dots"></span><span class="c-what">step 04, tested · the sweep</span></li>
+          <li><span class="c-num">6</span><span class="c-name">Participation</span><span class="c-dots"></span><span class="c-what">step 05 · basin close-up</span></li>
         </ol>
         <h3 class="ds-h3">A section, live</h3>
         <p class="ds-note">.doc-grid: section number · reading column · marginal note</p>
@@ -285,8 +289,8 @@
           <p style="margin:0;max-width:64ch">Each session examines one result in depth: its derivation, its implementation, and the cases where it fails.</p>
         </div>
         <div class="type-row">
-          <div class="type-meta"><b>Caption</b>Inter 400 · 0.88rem, muted · figure number in Martian Mono</div>
-          <p class="fig-cap" style="margin:0"><span class="fig-n">Figure 2.</span> Gradient descent with momentum from 352 starting points on one landscape with four wells.</p>
+          <div class="type-meta"><b>Step tag</b>Martian Mono, condensed · 0.74rem · the step in --gradient</div>
+          <p class="stage" style="margin:0"><b>steps 01–03</b> forward · loss · backward</p>
         </div>
         <div class="type-row">
           <div class="type-meta"><b>Metadata &amp; maths</b>Martian Mono, condensed · section numbers, durations, equations</div>
@@ -303,29 +307,34 @@
     <section id="figures" class="section">
       <div class="container">
         <p class="sec-n">5</p>
-        <h2>Plates: computed, dense, one per section</h2>
+        <h2>Views of one landscape</h2>
         <p class="ds-sub">
-          Every figure is drawn by <code>design/figures.py</code> from a small, stated computation;
-          nothing is placed by hand. Structure is drawn in <code>--forward</code> and the one thing
-          to notice in <code>--gradient</code>. Lines are separate elements under one styled group,
-          so where many runs overlap the ink accumulates. Wide plates fade at their edges and may run
-          into the margin; small ones sit in the margin in place of a note.
+          Every image is drawn by <code>design/figures.py</code> from one loss landscape (a bowl, a
+          ripple and four wells) or a close companion; nothing is placed by hand. Structure is in
+          <code>--forward</code>; colour marks one thing: whatever reaches the deepest well, or in the
+          sweep, whatever diverges. Lines are separate elements, so where runs overlap the ink builds
+          up. Images carry no captions; each SVG has a <code>&lt;title&gt;</code>.
         </p>
         <ol class="contents" style="margin-top:18px">
-          <li><span class="c-num">Fig 2</span><span class="c-name">Gradient flow</span><span class="c-dots"></span><span class="c-what">Introduction · 352 momentum runs on one landscape</span></li>
-          <li><span class="c-num">Fig 3</span><span class="c-name">The landscape in perspective</span><span class="c-dots"></span><span class="c-what">Sessions · wireframe, hidden lines removed</span></li>
-          <li><span class="c-num">Fig 4</span><span class="c-name">Entropy on the simplex</span><span class="c-dots"></span><span class="c-what">Notes, in the margin · softmax temperature paths</span></li>
-          <li><span class="c-num">Fig 5</span><span class="c-name">A controlled sweep</span><span class="c-dots"></span><span class="c-what">Experiments · step size × momentum, divergence in colour</span></li>
-          <li><span class="c-num">Fig 6</span><span class="c-name">Perceptron runs</span><span class="c-dots"></span><span class="c-what">Participation · 24 orders, 24 valid separators</span></li>
+          <li><span class="c-num">field</span><span class="c-name">Streamlines of −∇L</span><span class="c-dots"></span><span class="c-what">full-bleed band under the title</span></li>
+          <li><span class="c-num">flow</span><span class="c-name">Top view, 352 momentum runs</span><span class="c-dots"></span><span class="c-what">Introduction, wide</span></li>
+          <li><span class="c-num">saddle</span><span class="c-name">Close-up: runs parting at a saddle</span><span class="c-dots"></span><span class="c-what">Method, margin</span></li>
+          <li><span class="c-num">landscape</span><span class="c-name">Perspective, hidden lines removed</span><span class="c-dots"></span><span class="c-what">Sessions, wide</span></li>
+          <li><span class="c-num">simplex</span><span class="c-name">Entropy, softmax temperature paths</span><span class="c-dots"></span><span class="c-what">Notes, margin</span></li>
+          <li><span class="c-num">sweep</span><span class="c-name">Step size × momentum, divergence in colour</span><span class="c-dots"></span><span class="c-what">Experiments, wide</span></li>
+          <li><span class="c-num">basin</span><span class="c-name">Close-up: the deepest well, long exposure</span><span class="c-dots"></span><span class="c-what">Participation, wide</span></li>
         </ol>
         <figure class="fig plate">
           <!-- fig:flow --><!-- /fig -->
-          <figcaption class="fig-cap"><span class="fig-n">Figure 2.</span> Gradient descent with momentum from 352 starting points; runs that reach the deepest well in colour.</figcaption>
         </figure>
-        <figure class="fig plate">
-          <!-- fig:landscape --><!-- /fig -->
-          <figcaption class="fig-cap"><span class="fig-n">Figure 3.</span> The same landscape in perspective, hidden lines removed.</figcaption>
-        </figure>
+        <div class="fig-row">
+          <figure class="fig">
+            <!-- fig:basin --><!-- /fig -->
+          </figure>
+          <figure class="fig">
+            <!-- fig:saddle --><!-- /fig -->
+          </figure>
+        </div>
       </div>
     </section>
 
@@ -334,6 +343,13 @@
       <div class="container">
         <p class="sec-n">6</p>
         <h2>Components</h2>
+        <div class="comp" style="margin-top:24px;max-width:46rem">
+          <div class="type-meta"><b>The loop</b>.loop · one step per row on a single rail; the backward step is filled</div>
+          <ol class="loop">
+            <li class="is-forward"><p class="loop-step"><b>01</b> forward<span class="loop-math">ŷ = f(x; w)</span></p><p class="loop-what"><strong>Seminar.</strong> One result, derived end to end.<span class="loop-out">the derivation</span></p></li>
+            <li class="is-backward"><p class="loop-step"><b>03</b> backward<span class="loop-math">∂L/∂w</span></p><p class="loop-what"><strong>Open gradients.</strong> Everyone sends back what should change.<span class="loop-out">gradients, credited</span></p></li>
+          </ol>
+        </div>
         <div class="comp-grid" style="margin-top:24px">
           <div class="comp">
             <div class="type-meta"><b>Definition list</b>.defs · term in mono, definition in serif</div>
@@ -377,8 +393,9 @@
             <h3>Do</h3>
             <ul>
               <li><b>Write like a careful paper:</b> precise, first-person plural, no slogans. Say what we do and how.</li>
-              <li><b>Number sections and figures,</b> and caption every figure with what it shows.</li>
-              <li><b>Compute figures from real models</b> and link the code that made them.</li>
+              <li><b>Tie every section to a step of the loop,</b> and say which in its step tag.</li>
+              <li><b>Compute every image</b> from the landscape or a stated companion, and keep the code in <code>design/figures.py</code>.</li>
+              <li><b>Let images stand without captions;</b> give each a <code>&lt;title&gt;</code> that says what it computes.</li>
               <li><b>Give --gradient one meaning:</b> the thing to notice. Everything else is --forward or muted.</li>
               <li><b>Keep the reading column near 64 characters,</b> with generous space between sections.</li>
             </ul>
