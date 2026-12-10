@@ -22,8 +22,8 @@ palettes = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(palettes)
 
 META = {
-    "tomato": ("Tomato", "chosen · charcoal",
-               "Tomato red on charcoal. Softer than black ink, with a red that reads as signal. "
+    "tomato": ("Tomato", "chosen · warm paper",
+               "Tomato red on warm paper. The red reads as signal; the paper suits the plates. "
                "Dark mode is true charcoal grey, not near-black."),
     "carbon": ("Carbon", "previous default",
                "Ink on paper. The gradient is ink too, told apart only by the decay ramp."),

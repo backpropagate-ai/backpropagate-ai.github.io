@@ -554,5 +554,84 @@ for r_, beta in enumerate(BETAS):
 parts.append("</svg>")
 write("sweep", parts)
 
+# ---------- the wheel: the group's loop, one step a month -------------------------------
+# Five stations on a ring, read clockwise from the top. Thirty ticks are the days of a month.
+# The five chords join each step to the steps two away, after the combinatorial wheels of
+# Ramon Llull's Ars magna; the arcs carry the order. At the centre, the update itself:
+# momentum descent on an elongated bowl, spiralling into its minimum.
+WW, WH, WCX, WCY, WR = 660, 520, 330, 262, 196
+STEPS = [("1", "forward", "ŷ = f(x; w)"), ("2", "loss", "L(ŷ, y)"), ("3", "backward", "∂L/∂w"),
+         ("4", "update", "w ← w − η ∂L/∂w"), ("5", "step", "t ← t + 1")]
+HIT = 2                                                    # backward: where the gradients come in
+
+
+def on_ring(deg, r=WR):
+    a = math.radians(deg)
+    return WCX + r * math.cos(a), WCY + r * math.sin(a)
+
+
+angles = [-90 + 72 * k for k in range(5)]
+parts = [open_svg(WW, WH, "The loop the group runs, drawn as a wheel: forward, loss, backward, update and step, "
+                  "one turn a month, with a descent spiralling into a minimum at the centre.",
+                  cls="fig-svg fig-wheel")]
+ticks = []
+for d in range(30):
+    a = -90 + 12 * d
+    x1, y1 = on_ring(a, WR - 6)
+    x2, y2 = on_ring(a, WR - (13 if d % 6 == 0 else 10))
+    ticks.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}"/>')
+parts.append(f'<g class="wh-tick">{"".join(ticks)}</g>')
+chords = []
+for k in range(5):
+    (x1, y1), (x2, y2) = on_ring(angles[k]), on_ring(angles[(k + 2) % 5])
+    chords.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}"/>')
+parts.append(f'<g class="wh-chord">{"".join(chords)}</g>')
+GAP_DEG = 8
+for k in range(5):
+    a0, a1 = angles[k] + GAP_DEG, angles[k] + 72 - GAP_DEG
+    (x0, y0), (x1, y1) = on_ring(a0), on_ring(a1)
+    # an open chevron at the end of the arc, pointing along the direction of travel
+    t = math.radians(a1 + 90)
+    n = math.radians(a1)
+    tip = np.array([x1, y1])
+    back = tip - 9 * np.array([math.cos(t), math.sin(t)])
+    side = 4.2 * np.array([math.cos(n), math.sin(n)])
+    head = f'M{back[0] + side[0]:.1f},{back[1] + side[1]:.1f} L{tip[0]:.1f},{tip[1]:.1f} L{back[0] - side[0]:.1f},{back[1] - side[1]:.1f}'
+    hit = " hit" if k == HIT else ""
+    parts.append(f'<path class="wh-arc{hit}" d="M{x0:.1f},{y0:.1f} A{WR},{WR} 0 0 1 {x1:.1f},{y1:.1f} {head}"/>')
+for k, (num, name, mth) in enumerate(STEPS):
+    x, y = on_ring(angles[k])
+    parts.append(f'<circle class="wh-dot{" hit" if k == HIT else ""}" cx="{x:.1f}" cy="{y:.1f}" r="5.5"/>')
+    c = math.cos(math.radians(angles[k]))
+    lx, ly = on_ring(angles[k], WR + 20)
+    if abs(c) < 0.2:                                       # the top station: label above
+        anchor, ly = "middle", ly - 30
+    else:
+        anchor = "start" if c > 0 else "end"
+        ly = ly - 8 if math.sin(math.radians(angles[k])) < 0 else ly + 6
+    parts.append(f'<text class="wh-label" x="{lx:.1f}" y="{ly:.1f}" text-anchor="{anchor}">'
+                 f'<tspan class="wh-num">{num}</tspan> <tspan class="wh-name">{name}</tspan>'
+                 f'<tspan class="wh-math" x="{lx:.1f}" dy="22">{mth}</tspan></text>')
+# the centre: L = (x'^2 + 4 y'^2) / 2 in a frame turned by 25 degrees, five level sets
+rot = math.radians(-25)
+Rm = np.array([[math.cos(rot), -math.sin(rot)], [math.sin(rot), math.cos(rot)]])
+core = ['<g class="wh-core">']
+for s_ in (0.25, 0.45, 0.65, 0.85, 1.0):
+    core.append(f'<ellipse cx="{WCX}" cy="{WCY}" rx="{50 * s_:.1f}" ry="{25 * s_:.1f}" '
+                f'transform="rotate({math.degrees(rot):.0f} {WCX} {WCY})"/>')
+core.append("</g>")
+parts += core
+A = np.array([1.0, 4.0]) / 2500
+p, v, P = np.array([-46.0, 8.0]), np.zeros(2), []
+for _ in range(60):
+    P.append(p.copy())
+    v = 0.55 * v - 330 * A * p
+    p = p + v
+P = np.array(P) @ Rm.T + [WCX, WCY]
+parts.append(f'<polyline class="wh-path" points="{pts(P)}"/>')
+parts.append(f'<circle class="wh-min" cx="{WCX}" cy="{WCY}" r="2.6"/>')
+parts.append("</svg>")
+write("wheel", parts)
+
 print(f"saddle at ({sad[0]:.2f}, {sad[1]:.2f}), L = {fs:.3f}; "
       f"{int((basin == deepest).sum())} of {len(seeds)} top-view runs reach the deepest well")

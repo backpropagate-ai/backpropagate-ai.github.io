@@ -10,13 +10,13 @@ stage, someone who leads it, and an output that someone else can check.
 
 | Step | | In the group | Led by | Output | Where it lives |
 |---|---|---|---|---|---|
-| **01 forward** | ŷ = f(x; w) | **Seminar**, 25 min. One result, derived end to end: the setup, the derivation, and what it assumes. | Presenter | The derivation | Session page |
-| **02 loss** | L(ŷ, y) | **Teardown**, 20 min. The result is checked against code, proofs and data. Where does it break? | Teardown lead | The failure cases | Session thread |
-| **03 backward** | ∂L/∂w | **Open gradients**, 15 min and the week after. Everyone sends back what should change. | Everyone | Gradients | Issues labelled `gradient` |
-| **04 update** | w ← w − η ∂L/∂w | **Note and experiment.** The gradients are applied: what we now believe, and a test of what we don't know yet. | Scribe, maintainer | A note; an experiment | `notes/`, `experiments/` |
-| **05 step** | t ← t + 1 | **Proposal.** The next question is chosen in the open. | Anyone | A session proposal | Issue form |
+| **1 forward** | ŷ = f(x; w) | **Seminar**, 25 min. One result, derived end to end: the setup, the derivation, and what it assumes. | Presenter | The derivation | Session page |
+| **2 loss** | L(ŷ, y) | **Teardown**, 20 min. The result is checked against code, proofs and data. Where does it break? | Teardown lead | The failure cases | Session thread |
+| **3 backward** | ∂L/∂w | **Open gradients**, 15 min and the week after. Everyone sends back what should change. | Everyone | Gradients | Issues labelled `gradient` |
+| **4 update** | w ← w − η ∂L/∂w | **Note and experiment.** The gradients are applied: what we now believe, and a test of what we don't know yet. | Scribe, maintainer | A note; an experiment | `notes/`, `experiments/` |
+| **5 step** | t ← t + 1 | **Proposal.** The next question is chosen in the open. | Anyone | A session proposal | Issue form |
 
-The hour of a session covers steps 01 to 03. Step 04 happens in the weeks after, and step 05
+The hour of a session covers steps 1 to 3. Step 4 happens in the weeks after, and step 5
 closes the month.
 
 ## Gradients
@@ -41,11 +41,11 @@ Roles rotate every month, and one person can hold more than one.
 
 | Role | Step | Does |
 |---|---|---|
-| Presenter | 01 | Derives the result and states its assumptions |
-| Teardown lead | 02 | Brings the code, proof or data the result is checked against |
-| Everyone | 03 | Sends gradients |
-| Scribe | 04 | Writes the note and credits every gradient it uses |
-| Maintainer | 04 | Keeps the experiment reproducible: a baseline that runs, one change at a time |
+| Presenter | 1 | Derives the result and states its assumptions |
+| Teardown lead | 2 | Brings the code, proof or data the result is checked against |
+| Everyone | 3 | Sends gradients |
+| Scribe | 4 | Writes the note and credits every gradient it uses |
+| Maintainer | 4 | Keeps the experiment reproducible: a baseline that runs, one change at a time |
 | Convenors | all | Set the date and keep the loop running (Surya Ganesh, Prabakaran Chandran) |
 
 ## Outputs
@@ -58,6 +58,20 @@ Question · Baseline · Change · Evaluation · Result · Next.
 
 An open problem in a note is where an experiment starts. A result from an experiment is a
 gradient for the next note.
+
+## How we write
+
+Notes, experiments and this site share one voice.
+
+- **First person plural, plain words.** Say what we did and how, as a careful paper would. No
+  slogans and no superlatives.
+- **Lead with the question,** then the method, then the result. A reader should know in the
+  first paragraph what changed in our understanding.
+- **Show the working:** the code, the evaluation, the assumptions, and what failed. A result
+  without its failure cases is a forward pass.
+- **State uncertainty where it is,** and say what we would test next.
+- **Credit by name,** in the place a contribution is used: people, papers, data and images.
+- **One idea a sentence.** Prefer a colon to a dash, and a full stop to either.
 
 ## Rules
 
@@ -72,6 +86,6 @@ gradient for the next note.
 | When | What |
 |---|---|
 | Week 1 | The topic is chosen from open proposals |
-| Week 3 or 4 | The session (steps 01 to 03) |
-| Within two weeks after | The note is published (step 04) |
+| Week 3 or 4 | The session (steps 1 to 3) |
+| Within two weeks after | The note is published (step 4) |
 | Ongoing | Experiments run as long as the question needs |
