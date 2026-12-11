@@ -572,6 +572,20 @@ fieldset:disabled .input, fieldset:disabled .check { opacity: .7; cursor: not-al
 .event-actions { margin-top: auto; padding-top: var(--s1); }
 .event-note { color: var(--muted); }
 
+/* The Session 01 poster. The frame takes the height of the details beside it (a 4:3 floor), and the
+   poster sits whole inside it on its own paper colour, so the frame edge does not show. */
+.poster {
+  position: relative;
+  display: block;
+  flex: 1 0 auto;
+  min-height: calc(100cqw * 3 / 4);
+  background: #f8f7f4; /* the poster's paper */
+  border: 1px solid var(--line);
+  transition: border-color 0.15s ease;
+}
+.poster:hover { border-color: var(--line-2); }
+.poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+
 /* schedule: three months, three columns. */
 .schedule { margin-top: var(--s7); }
 .sched { display: grid; align-content: start; gap: var(--s1); padding-top: var(--s2); border-top: 1px solid var(--ink); }
@@ -825,6 +839,7 @@ html.show-grid .grid-overlay { display: block; }
   .form-row > *, .checks > * { grid-column: span 4; }
   .sched + .sched { margin-top: var(--s4); }
   .media > .ph { min-height: 0; aspect-ratio: var(--ratio); flex: none; }
+  .poster { min-height: 0; aspect-ratio: 4 / 3; flex: none; }
   .ds-type > div { grid-template-columns: 1fr; gap: var(--s1); }
 }
 
@@ -851,5 +866,15 @@ html.show-grid .grid-overlay { display: block; }
   .ph-note { max-width: none; }
   /* On a phone every slot is 4:3; the image is cropped to fit (object-fit: cover). */
   .ph, .media > .ph { aspect-ratio: 4 / 3; min-height: 0; }
+  .poster { aspect-ratio: 1 / 1; }
   .ds-faces .big { font-size: 64px; line-height: 64px; }
+}
+
+/* 420px: small phones. The bar is 28px short of room; tighten the brand and the buttons, keep the
+   wide face. */
+@media (max-width: 420px) {
+  .brand { gap: 8px; }
+  .brand-mark { width: 26px; }
+  .brand-name { font-size: 16px; }
+  .nav-end { gap: 4px; }
 }

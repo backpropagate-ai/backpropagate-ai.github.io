@@ -154,7 +154,7 @@ The slots on the home page:
 | F0 | Hero | 12 | 21:9 | The gradient field (`fig-field.svg`) |
 | P1 | 01 Introduction | 6, right | 2:1 floor | Learning as turning around: Plato's cave, Saenredam, 1604 |
 | F1 | 02 Method | 6, left | 5:4 floor | The loop as a wheel (`fig-wheel.svg`) |
-| E1 | 03 Sessions | 6, right | 4:3 floor | Luma registration for Session 01 |
+| E1 | 03 Sessions | 6, right | 4:3 floor | Filled: the Session 01 poster from Luma, whole on its own paper (`.poster`) |
 | P2 | 04 Notes | 6, left | 16:9 floor | Darwin, Notebook B, 1837 |
 | F2 | 05 Experiments | 6, right | 21:9 floor | The sweep (`fig-sweep.svg`) |
 
@@ -169,7 +169,7 @@ The slots on the home page:
 | Steps | `.steps` | Five rows: numeral, name, mathematics, what happens |
 | Definition | `.defn` | A dictionary entry in Garamond (8, centred) |
 | Hour | `.hour` | Three bars to scale: 5 + 4 + 3 columns |
-| Event | `.event` | Calendar tile, title, details and actions (left) · registration embed (right) |
+| Event | `.event` | Calendar tile, title, details and actions (left) · the session's poster, linked to Luma (right) |
 | Schedule | `.schedule` | Thirds, one month each; the current one ruled in tomato |
 | Note | `.note` | A note in outline: five parts numbered with § |
 | Entries | `.entries` | A list of notes or experiments: label, title, status |
@@ -183,15 +183,15 @@ this table and to the design page.
 
 ## Placeholders to fill
 
-- **Luma (E1 and the Register buttons).** When the event exists, put its URL in the "Register on
-  Luma" and "Add to calendar" buttons (remove `.is-pending` and `aria-disabled`), and replace slot
-  E1 with Luma's embed (`https://lu.ma/embed/event/EVENT_ID/simple`). Each spot is marked
-  `TODO (Luma)` or `TODO (calendar)` in `index.html`.
+- **Luma (done for Session 01).** Registration is https://luma.com/ebakch5g. The date and time on
+  the page are Luma's (Sunday 20 December 2026, 7:30 pm in New York), "Add to calendar" serves
+  `assets/events/session-01.ics`, and E1 holds the poster. For the next session, copy the Luma
+  URL, time and poster the same way; the Luma page is the source of truth for the date.
 - **Google Form.** Create the form, then either set the form's `action` to
   `https://docs.google.com/forms/d/e/FORM_ID/formResponse`, rename each field to its
   `entry.NNNN` name and remove `disabled` from the fieldset, or replace the form with the Google
   Forms embed. Marked `TODO (form)`.
-- **Date, place and schedule.** Marked `TODO (date)` and `TODO (schedule)`.
+- **Schedule.** The months of Sessions 02 and 03 are marked `TODO (schedule)`.
 - **Images.** Make each image to its slot's measured size (shown in the slot), then replace the
   `<figure class="ph">` with the image.
 
@@ -228,3 +228,4 @@ How we set the page:
 | 2026-12-10 | Type: a modern sans and a classic serif. Proposed: Mona Sans (in place of Source Sans 3) and EB Garamond | Prabakaran; faces proposed by Claude, for review |
 | 2026-12-10 | Placeholders for Luma registration, a calendar link and a Google Form | Prabakaran |
 | 2026-12-10 | The other palettes and the palette switcher are retired (Tomato kept) | Claude, for review |
+| 2026-12-11 | Session 01 facts from Surya's PR #4 and the Luma page: date and time, Luma link, poster in E1, calendar file, Prabakaran listed first | Surya (PR #4); times from Luma |

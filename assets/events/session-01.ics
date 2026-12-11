@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//backpropagate.ai//Sessions//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:session-01@backpropagate.ai
+DTSTAMP:20261211T000000Z
+DTSTART:20261221T003000Z
+DTEND:20261221T013000Z
+SUMMARY:backpropagate.ai Session 01: Formal verification
+DESCRIPTION:Neurosymbolic AI and formal verification for agentic systems. P
+ lace and registration: https://luma.com/ebakch5g
+LOCATION:See https://luma.com/ebakch5g
+URL:https://luma.com/ebakch5g
+END:VEVENT
+END:VCALENDAR
