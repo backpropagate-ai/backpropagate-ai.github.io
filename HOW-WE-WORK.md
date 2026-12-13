@@ -46,7 +46,7 @@ Roles rotate every month, and one person can hold more than one.
 | Everyone | 3 | Sends gradients |
 | Scribe | 4 | Writes the note and credits every gradient it uses |
 | Maintainer | 4 | Keeps the experiment reproducible: a baseline that runs, one change at a time |
-| Convenors | all | Set the date and keep the loop running (Surya Ganesh, Prabakaran Chandran) |
+| Convenors | all | Set the date and keep the loop running (Prabakaran Chandran, Surya Ganesh) |
 
 ## Outputs
 

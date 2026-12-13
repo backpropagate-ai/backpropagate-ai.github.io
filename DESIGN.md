@@ -13,8 +13,9 @@ A grid, two faces and one signal.
 - **Two faces.** A modern sans (Mona Sans) for everything read and pressed, set wide and heavy
   as the block face for headings and labels; a classic serif (EB Garamond) only where a classic
   book would use one.
-- **One signal.** Ink on half-white, and tomato red for one meaning: the backward pass, which on
-  the page is the next action, the current session, and the step that sends corrections back.
+- **One signal.** Warm ink on paper (Ember palette), and ember orange-red for one meaning: the
+  backward pass, which on the page is the next action, the current session, and the step that
+  sends corrections back.
 - **Slots before pictures.** Every image has a reserved place (a slot) with a kind, a ratio and a
   measured size, and is made to fit it.
 
@@ -43,16 +44,16 @@ three times: in the bar, in the hero, and at the close.
 |---|---|
 | nav | Where am I, and what can I do here? |
 | hero | What is this, and when is the next session? |
-| 01 Introduction | Why does the group exist? |
-| 02 Method | How does it work? (the loop: forward, loss, backward, update, step) |
-| 03 Sessions | When is it, and how do I come? (hour, event with Luma, schedule) |
+| 01 Sessions | When is it, and how do I come? (hour, event with Luma, schedule) |
+| 02 Introduction | Why does the group exist? |
+| 03 Method | How does it work? (the loop: forward, loss, backward, update, step) |
 | 04 Notes | What comes out of a session? |
 | 05 Experiments | What gets tested afterwards? |
 | 06 Participation | How do I take part? (form, other ways in) |
 | cta | The one action, once more |
 | footer | Everything else |
 
-Splits alternate sides (image right in 01 and 05, left in 02 and 04) so the page zig-zags.
+Splits alternate sides (media right in 01, 03 and 05; left in 02 and 04) so the page zig-zags.
 
 ## Grid
 
@@ -100,7 +101,7 @@ One unit of 8px; line heights on a 4px baseline.
 | Body | Mona Sans | 17 / 28 | 400 |
 | Small | Mona Sans | 14 / 20 | 400 |
 | Label | Mona Sans, capitals | 12 / 16 | 600, 112 |
-| Accent word in a title | EB Garamond italic, tomato | 1.1em | 500 |
+| Accent word in a title | EB Garamond italic, ember | 1.1em | 500 |
 | Quotation, definition | EB Garamond | 26 / 36, 21 / 32 | 400 |
 | Numerals, mathematics | EB Garamond (italic for mathematics) | | |
 
@@ -111,18 +112,18 @@ only in code and slot labels.
 
 | Token | Light | Dark | Used for |
 |---|---|---|---|
-| `--bg` | `#f7f7f5` | `#121212` | The page: a neutral half-white, not cream |
-| `--surface` | `#ffffff` | `#1a1a1a` | Fields, the calendar tile |
-| `--surface-2` | `#efefec` | `#1e1e1d` | Slots |
-| `--line` | `#dededa` | `#2c2c2a` | Rules inside a module |
-| `--line-2` | `#c4c4bf` | `#474744` | Field and slot edges |
-| `--ink` | `#121212` | `#f2f2ef` | Headings, rules between modules |
-| `--ink-2` | `#353533` | `#cfcfca` | Reading text (10.6:1) |
-| `--muted` | `#62625e` | `#9a9a95` | Labels and meta (5.7:1) |
-| `--tomato` | `#e5432a` | `#ff6a4d` | Large type, rules, marks |
-| `--tomato-ink` | `#cf3519` | `#ff6a4d` | Filled buttons and small red text (5.0:1 with white) |
+| `--bg` | `#f7f4ee` | `#110f0d` | The page: warm paper (Ember) |
+| `--surface` | `#fffdf9` | `#191613` | Fields, the calendar tile |
+| `--surface-2` | `#f0ebe2` | `#211d19` | Slots, quiet fills |
+| `--line` | `#e7e0d4` | `#2a2520` | Rules inside a module |
+| `--line-2` | `#d5cbbb` | `#3b342d` | Field and slot edges |
+| `--ink` | `#1c1813` | `#f4eee6` | Headings, rules between modules |
+| `--ink-2` | `#3a332b` | `#d6cdc2` | Reading text (11.3:1) |
+| `--muted` | `#6f665c` | `#a0968a` | Labels and meta (5.1:1) |
+| `--ember` | `#c2410c` | `#ff7a45` | Large type, rules, marks |
+| `--ember-ink` | `#c2410c` | `#ff7a45` | Filled buttons and small accent text (5.1:1 with paper-white) |
 
-On a tomato fill, text is white in light mode and ink in dark mode (`--on-tomato`).
+On an ember fill, text is paper-white in light mode and dark ink in dark mode (`--on-ember`).
 
 ## Slots
 
@@ -131,7 +132,7 @@ pixels (written by `site.js`).
 
 | Kind | Key | What it is | Made by |
 |---|---|---|---|
-| F · figure | tomato square | A figure we compute from a stated model; no caption | `design/figures.py` |
+| F · figure | ember square | A figure we compute from a stated model; no caption | `design/figures.py` |
 | P · plate | ink square | A public-domain image from the history of learning; one line of credit | `design/plates.py` |
 | E · embed | open square | A frame from another service: Luma, a calendar, a form | the service |
 
@@ -151,31 +152,31 @@ The slots on the home page:
 
 | Slot | Where | Span | Ratio | What goes there |
 |---|---|---|---|---|
-| F0 | Hero | 12 | 21:9 | The gradient field (`fig-field.svg`) |
-| P1 | 01 Introduction | 6, right | 2:1 floor | Learning as turning around: Plato's cave, Saenredam, 1604 |
-| F1 | 02 Method | 6, left | 5:4 floor | The loop as a wheel (`fig-wheel.svg`) |
-| E1 | 03 Sessions | 6, right | 4:3 floor | Filled: the Session 01 poster from Luma, whole on its own paper (`.poster`) |
-| P2 | 04 Notes | 6, left | 16:9 floor | Darwin, Notebook B, 1837 |
-| F2 | 05 Experiments | 6, right | 21:9 floor | The sweep (`fig-sweep.svg`) |
+| F0 | Hero | 12 | 8:1 | Filled: the gradient field (`fig-field.svg`) |
+| E1 | 01 Sessions | 6, right | 4:3 floor | Filled: the Session 01 poster from Luma, whole on its own paper (`.poster`) |
+| P1 | 02 Introduction | 6, left | 1.6:1 | Filled: Plato's cave, Saenredam, 1604 (`assets/plates/plato.jpg`) |
+| F1 | 03 Method | 6, right | 5:4 | Filled: the loop as a wheel (`fig-wheel.svg`) |
+| P2 | 04 Notes | 6, left | 1:1 | Filled: Darwin, Notebook B, 1837 (`assets/plates/darwin.png`) |
+| F2 | 05 Experiments | 6, right | 3.2:1 | Filled: the sweep (`fig-sweep.svg`) |
 
 ## Modules
 
 | Module | Class | On the grid |
 |---|---|---|
 | Nav | `.m-nav` | Brand · section links, centred on the page · GitHub, theme, Register. Sticky, 64px; a menu below 1100px |
-| Hero | `.m-hero` | Centred: label, headline (10), lead (6), actions, facts (quarters), slot (12) |
+| Hero | `.m-hero` | Centred: headline (10), lead (6), actions, facts (quarters), figure (12) |
 | Section head | `.m-head` | Rule; number, name and step; title (left half) and deck (right half), top-aligned |
 | Split | `.split` | Two halves on one row; a slot takes the text's height |
 | Steps | `.steps` | Five rows: numeral, name, mathematics, what happens |
 | Definition | `.defn` | A dictionary entry in Garamond (8, centred) |
 | Hour | `.hour` | Three bars to scale: 5 + 4 + 3 columns |
 | Event | `.event` | Calendar tile, title, details and actions (left) · the session's poster, linked to Luma (right) |
-| Schedule | `.schedule` | Thirds, one month each; the current one ruled in tomato |
+| Schedule | `.schedule` | Thirds, one month each; the current one ruled in ember |
 | Note | `.note` | A note in outline: five parts numbered with § |
 | Entries | `.entries` | A list of notes or experiments: label, title, status |
 | Form | `.form` | A subgrid of the left half; paired fields take three columns each |
 | Ways | `.ways` | An index of links; its last line sits on the form's last line |
-| Close | `.m-cta` | Centred, on tomato: label, one line, two actions |
+| Close | `.m-cta` | Centred, on ember: label, one line, two actions |
 | Footer | `.m-footer` | Quarters, then a bottom line |
 
 New content goes into an existing module first. Add a module only when none fits, and add it to
@@ -192,8 +193,9 @@ this table and to the design page.
   `entry.NNNN` name and remove `disabled` from the fieldset, or replace the form with the Google
   Forms embed. Marked `TODO (form)`.
 - **Schedule.** The months of Sessions 02 and 03 are marked `TODO (schedule)`.
-- **Images.** Make each image to its slot's measured size (shown in the slot), then replace the
-  `<figure class="ph">` with the image.
+- **Images (done for homepage).** F0, E1, P1, F1, P2 and F2 are filled with the computed SVGs,
+  public-domain plates and Session 01 poster. For future visuals, measure the slot first and make
+  the image to fit it.
 
 ## Rules
 
@@ -209,7 +211,7 @@ How we set the page:
 - Whole columns only; spans centred or mirrored.
 - Blocks side by side share a top line and a bottom line; a title and its deck start together.
 - Every gap is a step on the scale, with one job.
-- One tomato button in view, at most; tomato means the backward pass and the next action.
+- One ember button in view, at most; ember means the backward pass and the next action.
 - A link with no address yet is drawn dashed and does nothing.
 - The slot comes first; an image is made to fit it.
 
@@ -229,3 +231,4 @@ How we set the page:
 | 2026-12-10 | Placeholders for Luma registration, a calendar link and a Google Form | Prabakaran |
 | 2026-12-10 | The other palettes and the palette switcher are retired (Tomato kept) | Claude, for review |
 | 2026-12-11 | Session 01 facts from Surya's PR #4 and the Luma page: date and time, Luma link, poster in E1, calendar file, Prabakaran listed first | Surya (PR #4); times from Luma |
+| 2026-12-13 | Reconciled PR #3 with PR #4: Ember palette, Sessions first, simplified "ML working group" hero, personal site links kept in footer, and all homepage image slots filled with figures and plates | Surya |
