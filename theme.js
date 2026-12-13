@@ -2,11 +2,8 @@
 // already has the right colours.
 //
 // - Theme: light / dark, saved in localStorage ("bp-theme"); otherwise follows the system.
-// - Palette: one of the options in palettes.css. Set with ?palette=<name> (saved in
-//   localStorage as "bp-palette-v2") or from design-system.html. Without one, the
-//   defaults in styles.css apply.
-// - On localhost only, a small switcher is shown so palettes can be compared on
-//   the real page. It never appears on the live site.
+// - Palette: Ember by default (from styles.css). On design-system.html, other
+//   options in palettes.css can be previewed via window.bp.setPalette().
 (function () {
   var root = document.documentElement;
   var PALETTES = ["carbon", "ember", "notebook", "chalk", "tomato"];
@@ -35,38 +32,9 @@
       document.dispatchEvent(new CustomEvent("bp:palette", { detail: name }));
     },
     currentPalette: function () {
-      return root.dataset.palette || "tomato";
+      return root.dataset.palette || "ember";
     },
   };
-
-  function buildSwitcher() {
-    var bar = document.createElement("div");
-    bar.className = "palette-switcher";
-    bar.setAttribute("role", "group");
-    bar.setAttribute("aria-label", "Palette preview (local only)");
-    var label = document.createElement("span");
-    label.className = "ps-label";
-    label.textContent = "Palette";
-    bar.appendChild(label);
-    PALETTES.forEach(function (name) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "ps-option";
-      b.dataset.option = name;
-      b.innerHTML = '<span class="ps-dot" data-palette="' + name + '"></span>' + name;
-      b.addEventListener("click", function () { window.bp.setPalette(name); });
-      bar.appendChild(b);
-    });
-    function sync() {
-      var cur = window.bp.currentPalette();
-      bar.querySelectorAll(".ps-option").forEach(function (b) {
-        b.setAttribute("aria-pressed", String(b.dataset.option === cur));
-      });
-    }
-    document.addEventListener("bp:palette", sync);
-    sync();
-    document.body.appendChild(bar);
-  }
 
   document.addEventListener("DOMContentLoaded", function () {
     var btn = document.getElementById("theme-toggle");
@@ -79,7 +47,5 @@
         write("bp-theme", next);
       });
     }
-    var isLocal = /^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(window.location.hostname);
-    if (isLocal && !document.body.hasAttribute("data-no-switcher")) buildSwitcher();
   });
 })();

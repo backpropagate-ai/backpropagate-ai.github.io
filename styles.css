@@ -1,29 +1,29 @@
 /* ==========================================================================
    backpropagate.ai — Design tokens
    Semantic roles, not raw colours. See DESIGN.md for what each role means.
-   Defaults below are the Tomato palette (chosen 2026-12-09). palettes.css
-   still holds the other options for review (generated from design/palettes.py).
+   Defaults below are the Ember palette. palettes.css still holds the other
+   options for design-system.html (generated from design/palettes.py).
    ========================================================================== */
 
 :root {
-  /* Colour roles: Tomato, light */
-  --bg: #f6f6f4;
-  --surface: #ffffff;
-  --surface-subtle: #eeeeeb;
-  --border: #e2e2de;
-  --border-strong: #cfcfca;
-  --grid-dot: rgba(43, 45, 49, 0.08);
-  --text: #2b2d31;
-  --text-muted: #63666c;
-  --forward: #2b2d31;
-  --gradient: #cc3820;
-  --gradient-fg: #ffffff;
-  --loss: #2b2d31;
-  --loss-fg: #ffffff;
-  --action: #2b2d31;
-  --action-hover: #3d4046;
-  --action-fg: #ffffff;
-  --shadow: 0 10px 30px rgba(43, 45, 49, 0.06);
+  /* Colour roles: Ember, light */
+  --bg: #f7f4ee;
+  --surface: #fffdf9;
+  --surface-subtle: #f0ebe2;
+  --border: #e7e0d4;
+  --border-strong: #d5cbbb;
+  --grid-dot: rgba(28, 24, 19, 0.08);
+  --text: #1c1813;
+  --text-muted: #6f665c;
+  --forward: #1c1813;
+  --gradient: #c2410c;
+  --gradient-fg: #fffdf9;
+  --loss: #1c1813;
+  --loss-fg: #fffdf9;
+  --action: #1c1813;
+  --action-hover: #3a332b;
+  --action-fg: #fffdf9;
+  --shadow: 0 10px 30px rgba(28, 24, 19, 0.06);
 
   /* Typography */
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -39,45 +39,45 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    /* Colour roles: Tomato, dark */
-    --bg: #1e1f22;
-    --surface: #26282c;
-    --surface-subtle: #2e3035;
-    --border: #34373c;
-    --border-strong: #464a50;
-    --grid-dot: rgba(255, 255, 255, 0.07);
-    --text: #f1f1ef;
-    --text-muted: #a4a7ad;
-    --forward: #f1f1ef;
-    --gradient: #ff6347;
-    --gradient-fg: #1e1f22;
-    --loss: #f1f1ef;
-    --loss-fg: #1e1f22;
-    --action: #f1f1ef;
-    --action-hover: #d9d9d6;
-    --action-fg: #1e1f22;
-    --shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+    /* Colour roles: Ember, dark */
+    --bg: #110f0d;
+    --surface: #191613;
+    --surface-subtle: #211d19;
+    --border: #2a2520;
+    --border-strong: #3b342d;
+    --grid-dot: rgba(255, 240, 225, 0.07);
+    --text: #f4eee6;
+    --text-muted: #a0968a;
+    --forward: #f4eee6;
+    --gradient: #ff7a45;
+    --gradient-fg: #110f0d;
+    --loss: #f4eee6;
+    --loss-fg: #110f0d;
+    --action: #f4eee6;
+    --action-hover: #ddd4c8;
+    --action-fg: #110f0d;
+    --shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: #1e1f22;
-  --surface: #26282c;
-  --surface-subtle: #2e3035;
-  --border: #34373c;
-  --border-strong: #464a50;
-  --grid-dot: rgba(255, 255, 255, 0.07);
-  --text: #f1f1ef;
-  --text-muted: #a4a7ad;
-  --forward: #f1f1ef;
-  --gradient: #ff6347;
-  --gradient-fg: #1e1f22;
-  --loss: #f1f1ef;
-  --loss-fg: #1e1f22;
-  --action: #f1f1ef;
-  --action-hover: #d9d9d6;
-  --action-fg: #1e1f22;
-  --shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+  --bg: #110f0d;
+  --surface: #191613;
+  --surface-subtle: #211d19;
+  --border: #2a2520;
+  --border-strong: #3b342d;
+  --grid-dot: rgba(255, 240, 225, 0.07);
+  --text: #f4eee6;
+  --text-muted: #a0968a;
+  --forward: #f4eee6;
+  --gradient: #ff7a45;
+  --gradient-fg: #110f0d;
+  --loss: #f4eee6;
+  --loss-fg: #110f0d;
+  --action: #f4eee6;
+  --action-hover: #ddd4c8;
+  --action-fg: #110f0d;
+  --shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
 }
 
 /* Derived roles. Declared on every palette scope so they follow the local palette.
@@ -693,6 +693,31 @@ code {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
+}
+
+.session-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 210px;
+  gap: 24px;
+  align-items: start;
+}
+
+.session-poster {
+  display: block;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: border-color 0.15s ease;
+}
+
+.session-poster:hover {
+  border-color: var(--border-strong);
+}
+
+.session-poster img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .session-meta-line {
@@ -1342,5 +1367,14 @@ code {
 
   .session {
     padding: 20px;
+  }
+
+  .session-top {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .session-poster {
+    max-width: 260px;
   }
 }
