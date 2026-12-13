@@ -1,0 +1,14 @@
+{
+  "name": "backpropagate.ai",
+  "short_name": "backpropagate",
+  "description": "An ML working group. Monthly seminars and discussion sessions, technical notes on what we learn, and experiments on GitHub.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#110f0d",
+  "theme_color": "#110f0d",
+  "icons": [
+    { "src": "/assets/logo/logo-badge-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
