@@ -1,4 +1,4 @@
-<svg class="fig-svg" viewBox="0 0 300 263" role="img" aria-label="A triangle of probability distributions over three outcomes, with contour lines of entropy and ninety curves running from the uniform centre to the corners as the softmax temperature falls.">
+<svg class="fig-svg" viewBox="0 0 300 263" role="img"><title>The probability simplex of three outcomes, with contour lines of entropy and ninety softmax paths running from the uniform centre to the corners as the temperature falls from 40 to 0.04.</title>
 <polygon class="fig-frame-tri" points="150.0,12.0 12.0,251.0 288.0,251.0"/>
 <g class="fig-contours">
 <polyline style="stroke-opacity:0.15" points="147.5,17.2 150.4,16.7 152.5,17.2"/>

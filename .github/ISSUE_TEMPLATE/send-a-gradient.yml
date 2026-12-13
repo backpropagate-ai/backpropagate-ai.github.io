@@ -1,0 +1,47 @@
+name: Send a gradient
+description: A correction, counterexample, failed reproduction or missing reference for a session, note or experiment.
+title: "Gradient: "
+labels: ["gradient"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A gradient is anything that should change what we write down. Every gradient used in a
+        note is credited by name in that note. Gradients are credited, never counted.
+  - type: input
+    id: target
+    attributes:
+      label: For which session, note or experiment?
+      placeholder: "e.g. Session 01, Formal verification"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Counterexample
+        - Failed reproduction
+        - Unstated assumption
+        - Prior work we missed
+        - Sharper question
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: gradient
+    attributes:
+      label: What should change, and why?
+      description: One claim, stated so that someone else can check it.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Code, a proof sketch, data, or a link to the paper.
+  - type: input
+    id: credit
+    attributes:
+      label: Credit as
+      description: The name or handle to use in the note. Leave empty to use your GitHub handle.
