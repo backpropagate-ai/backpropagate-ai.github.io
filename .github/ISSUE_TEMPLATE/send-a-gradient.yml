@@ -12,7 +12,7 @@ body:
     id: target
     attributes:
       label: For which session, note or experiment?
-      placeholder: "e.g. Session 01, Formal verification"
+      placeholder: "e.g. Session 01, Neurosymbolic and Verifiable AI Systems"
     validations:
       required: true
   - type: dropdown

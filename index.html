@@ -18,7 +18,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://backpropagate.ai/">
   <meta property="og:title" content="backpropagate.ai — ML working group">
-  <meta property="og:description" content="An ML working group. Monthly sessions, starting with formal verification on Sunday 20 December 2026.">
+  <meta property="og:description" content="An ML working group. Monthly sessions, starting with neurosymbolic and verifiable AI systems on Sunday 20 December 2026.">
   <meta property="og:image" content="https://backpropagate.ai/og-image.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
   <meta property="og:image:alt" content="backpropagate.ai, an open ML working group: a neural network with arrows pointing backwards.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="backpropagate.ai — ML working group">
-  <meta name="twitter:description" content="An ML working group. Monthly sessions, starting with formal verification on Sunday 20 December 2026.">
+  <meta name="twitter:description" content="An ML working group. Monthly sessions, starting with neurosymbolic and verifiable AI systems on Sunday 20 December 2026.">
   <meta name="twitter:image" content="https://backpropagate.ai/og-image.png">
   <meta name="twitter:image:alt" content="backpropagate.ai, an open ML working group: a neural network with arrows pointing backwards.">
 
@@ -53,8 +53,8 @@
       },
       {
         "@type": "Event",
-        "name": "Session 01: Formal verification",
-        "description": "A hands-on walkthrough of formal verification, proof systems, and where they meet modern machine learning.",
+        "name": "Session 01: An Introduction to Neurosymbolic and Verifiable AI Systems",
+        "description": "Neural models are effective at generating candidate solutions, but considerably less reliable at establishing whether those solutions are correct. In this session, we introduce two lines of work that address this gap. The first is neurosymbolic AI, which combines learned models with explicit representations such as logic, programs and causal structure. The second is verifiable AI, in which a system's outputs are checked by an external procedure: a proof checker, a test suite, a simulator, a learned judge or a human. We discuss how the two connect through the generate-and-verify loop, survey the space of verifiers and their failure modes, and consider what verifier-guided search implies for automated discovery.",
         "startDate": "2026-12-20T19:30:00-05:00",
         "endDate": "2026-12-20T20:30:00-05:00",
         "eventStatus": "https://schema.org/EventScheduled",
@@ -175,7 +175,7 @@
           <a class="btn btn-secondary" href="#method">How the group works</a>
         </div>
         <dl class="facts c-full subgrid" aria-label="Session 01 at a glance">
-          <div class="fact c-quarter"><dt class="label">Next session</dt><dd>Formal verification</dd></div>
+          <div class="fact c-quarter"><dt class="label">Next session</dt><dd>Neurosymbolic and Verifiable AI Systems</dd></div>
           <div class="fact c-quarter"><dt class="label">When</dt><dd>Sun 20 Dec 2026, 7:30 pm ET</dd></div>
           <div class="fact c-quarter"><dt class="label">Where</dt><dd>Details on Luma</dd></div>
           <div class="fact c-quarter"><dt class="label">Cost</dt><dd>Free, open to anyone</dd></div>
@@ -502,13 +502,21 @@
               <div class="cal" aria-hidden="true"><span class="cal-m">Dec</span><span class="cal-d">20</span><span class="cal-y">2026</span></div>
               <div>
                 <p class="label">Session 01 · next</p>
-                <h3 class="h3 event-title" id="session-01">Formal verification</h3>
+                <h3 class="h3 event-title" id="session-01">An Introduction to Neurosymbolic and Verifiable AI Systems</h3>
               </div>
             </div>
+            <p class="small event-series">The first session of <i>From Symbols to Verification and Discovery with AI</i>: experiments and papers on
+              neurosymbolics, verification, search and agentic systems.</p>
             <p>
-              A hands-on walkthrough of formal verification, proof systems, and where they meet modern
-              machine learning. Come with hard questions, swap ideas, and leave with a rabbit hole to
-              tinker on over the break.
+              Neural models are effective at generating candidate solutions, but considerably less
+              reliable at establishing whether those solutions are correct. In this session, we
+              introduce two lines of work that address this gap. The first is neurosymbolic AI,
+              which combines learned models with explicit representations such as logic, programs
+              and causal structure. The second is verifiable AI, in which a system's outputs are
+              checked by an external procedure: a proof checker, a test suite, a simulator, a
+              learned judge or a human. We discuss how the two connect through the
+              generate-and-verify loop, survey the space of verifiers and their failure modes, and
+              consider what verifier-guided search implies for automated discovery.
             </p>
             <dl class="details">
               <div><dt>Date</dt><dd>Sunday 20 December 2026, 7:30–8:30 pm ET <span class="muted">(Monday 21 December, 6:00–7:00 am IST)</span></dd></div>
@@ -526,8 +534,32 @@
           <div class="media c-half-r">
             <a class="poster" href="https://luma.com/ebakch5g" target="_blank" rel="noopener noreferrer" aria-label="Session 01 on Luma">
               <img src="assets/events/session-01-luma.png" width="1200" height="1200" loading="lazy"
-                   alt="Poster for Session 01, Formal Verification, with a photograph of Prabakaran Chandran.">
+                   alt="Poster for Session 01, An Introduction to Neurosymbolic and Verifiable AI Systems, with a photograph of Prabakaran Chandran.">
             </a>
+          </div>
+          <!-- MODULE syllabus: the session's objectives (left) and readings (right). The two lists share
+               one set of rows (subgrid), so item n on each side starts on the same rule. -->
+          <div class="syllabus c-full subgrid" data-module="syllabus">
+            <section class="syl c-half-l" aria-labelledby="s01-objectives">
+              <h4 class="label syl-h" id="s01-objectives">Objectives</h4>
+              <ol class="syl-list">
+                <li><span>We will define the generate-and-verify loop and examine why verification is often tractable even when generation is not.</span></li>
+                <li><span>We will survey the role of symbolic representations (logical, programmatic, probabilistic and causal) and discuss the trade-offs between expressiveness and checkability.</span></li>
+                <li><span>We will develop a taxonomy of verifiers, from proof checkers and test suites to simulators, learned judges and human evaluation, and analyse how each is susceptible to exploitation.</span></li>
+                <li><span>We will study search guided by verifiers as a mechanism for discovery, and discuss its tension with the bitter lesson.</span></li>
+                <li><span>We will identify three open problems that motivate the remaining sessions of the series.</span></li>
+              </ol>
+            </section>
+            <section class="syl syl--r c-half-r" aria-labelledby="s01-readings">
+              <h4 class="label syl-h" id="s01-readings">Readings</h4>
+              <ol class="syl-list syl-refs">
+                <li><span>Sutton, R. (2019). <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html" target="_blank" rel="noopener noreferrer">The Bitter Lesson</a>.</span></li>
+                <li><span>Kautz, H. (2022). <a href="https://doi.org/10.1002/aaai.12036" target="_blank" rel="noopener noreferrer">The Third AI Summer</a>. <i>AI Magazine</i>.</span></li>
+                <li><span>Lightman, H. et al. (2023). <a href="https://arxiv.org/abs/2305.20050" target="_blank" rel="noopener noreferrer">Let&rsquo;s Verify Step by Step</a>.</span></li>
+                <li><span>Romera-Paredes, B. et al. (2023). <a href="https://doi.org/10.1038/s41586-023-06924-6" target="_blank" rel="noopener noreferrer">Mathematical Discoveries from Program Search with Large Language Models</a>. <i>Nature</i>.</span></li>
+                <li><span>Brown, B. et al. (2024). <a href="https://arxiv.org/abs/2407.21787" target="_blank" rel="noopener noreferrer">Large Language Monkeys: Scaling Inference Compute with Repeated Sampling</a>.</span></li>
+              </ol>
+            </section>
           </div>
         </article>
 
@@ -535,7 +567,7 @@
         <ol class="schedule c-full subgrid" aria-label="Sessions, month by month">
           <li class="sched c-third is-current">
             <p class="label">December 2026</p>
-            <p class="sched-t">Session 01 · Formal verification</p>
+            <p class="sched-t">Session 01 · Neurosymbolic and Verifiable AI Systems</p>
             <p class="small muted">Sunday 20 December, 7:30 pm ET (Mon 21 Dec, 6:00 am IST)</p>
           </li>
           <li class="sched c-third">
@@ -715,7 +747,7 @@
               <p class="label">Note 01 · after Session 01</p>
               <span class="tag">In preparation</span>
             </div>
-            <h3 class="h3 note-title" id="note-01">Formal verification</h3>
+            <h3 class="h3 note-title" id="note-01">Neurosymbolic and Verifiable AI Systems</h3>
             <ol class="note-parts">
               <li><b>Question</b><span>What we set out to understand, stated precisely.</span></li>
               <li><b>Method</b><span>The setup: derivation, code and data, enough to reproduce it.</span></li>
@@ -750,7 +782,7 @@
             <ul class="entries" style="--flow: var(--s4)">
               <li class="entry">
                 <span class="label">Experiment 01</span>
-                <span class="entry-title">From Session 01, formal verification</span>
+                <span class="entry-title">From Session 01, neurosymbolic and verifiable AI</span>
                 <span class="tag">In preparation</span>
               </li>
             </ul>
@@ -901,7 +933,7 @@
     <section class="m-cta" data-module="cta" aria-labelledby="cta-title">
       <div class="container grid">
         <p class="label c-full">Session 01 · Sunday 20 December 2026 · free</p>
-        <h2 class="h2 c-wide" id="cta-title">Formal verification, worked through together.</h2>
+        <h2 class="h2 c-wide" id="cta-title">Neurosymbolic and verifiable AI, worked through together.</h2>
         <div class="actions c-full">
           <a class="btn btn-light" href="https://luma.com/ebakch5g" target="_blank" rel="noopener noreferrer">Register on Luma <span class="arr" aria-hidden="true">→</span></a>
           <a class="btn btn-outline-light" href="#details">Leave your details</a>

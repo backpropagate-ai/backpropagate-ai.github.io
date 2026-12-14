@@ -571,6 +571,35 @@ fieldset:disabled .input, fieldset:disabled .check { opacity: .7; cursor: not-al
 .details dd { color: var(--ink); }
 .event-actions { margin-top: auto; padding-top: var(--s1); }
 .event-note { color: var(--muted); }
+.event-series { color: var(--muted); }
+.event-series i { color: var(--ink-2); }
+
+/* syllabus: a session's objectives (left) and readings (right). Both lists share the rows of one grid
+   (subgrid), so item n on the left and item n on the right start on the same rule. */
+.syllabus { row-gap: 0; }
+.syl { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; }
+.syl-h { padding-bottom: var(--s2); }
+.syl-list {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  border-top: 1px solid var(--ink);
+  counter-reset: item;
+}
+.syl-list li {
+  counter-increment: item;
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--ink-2);
+}
+.syl-list li::before { content: counter(item, decimal-leading-zero); font: 500 18px / 24px var(--serif); color: var(--ember-ink); }
+.syl-refs li::before { content: "[" counter(item) "]"; }
 
 /* The Session 01 poster. The frame takes the height of the details beside it (a 4:3 floor), and the
    poster sits whole inside it on its own paper colour, so the frame edge does not show. */
@@ -1037,6 +1066,7 @@ html.show-grid .grid-overlay { display: block; }
   .sched + .sched { margin-top: var(--s4); }
   .media > .ph { min-height: 0; aspect-ratio: var(--ratio); flex: none; }
   .poster { min-height: 0; aspect-ratio: 4 / 3; flex: none; }
+  .syl--r { margin-top: var(--s5); }
   .ds-type > div { grid-template-columns: 1fr; gap: var(--s1); }
 }
 

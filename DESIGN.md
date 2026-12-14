@@ -171,6 +171,7 @@ The slots on the home page:
 | Definition | `.defn` | A dictionary entry in Garamond (8, centred) |
 | Hour | `.hour` | Three bars to scale: 5 + 4 + 3 columns |
 | Event | `.event` | Calendar tile, title, details and actions (left) · the session's poster, linked to Luma (right) |
+| Syllabus | `.syllabus` | A session's objectives (left half) and readings (right half); the two lists share rows (subgrid), so item n starts on the same rule on both sides |
 | Schedule | `.schedule` | Thirds, one month each; the current one ruled in ember |
 | Note | `.note` | A note in outline: five parts numbered with § |
 | Entries | `.entries` | A list of notes or experiments: label, title, status |
@@ -232,3 +233,4 @@ How we set the page:
 | 2026-12-10 | The other palettes and the palette switcher are retired (Tomato kept) | Claude, for review |
 | 2026-12-11 | Session 01 facts from Surya's PR #4 and the Luma page: date and time, Luma link, poster in E1, calendar file, Prabakaran listed first | Surya (PR #4); times from Luma |
 | 2026-12-13 | Reconciled PR #3 with PR #4: Ember palette, Sessions first, simplified "ML working group" hero, personal site links kept in footer, and all homepage image slots filled with figures and plates | Surya |
+| 2026-12-14 | Session 01 is "An Introduction to Neurosymbolic and Verifiable AI Systems", the first session of the series From Symbols to Verification and Discovery with AI, with its abstract, objectives and readings. The site no longer uses the phrase "formal verification"; the poster and the link preview were redrawn with the new title | Prabakaran |
