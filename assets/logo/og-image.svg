@@ -39,5 +39,5 @@
   <text x="90" y="292" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace" font-size="60" font-weight="700" letter-spacing="-2" fill="#F3F4F6">backpropagate<tspan fill="#6B7280">.ai</tspan></text>
   <text x="92" y="366" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', sans-serif" font-size="30" font-weight="400" fill="#9CA3AF">Everyone shares the forward pass.</text>
   <text x="92" y="408" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Helvetica Neue', sans-serif" font-size="30" font-weight="500" fill="#F3F4F6">We share the gradients.</text>
-  <text x="92" y="534" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace" font-size="18" fill="#6B7280">Session #01 · Formal Verification · Dec 2026</text>
+  <text x="92" y="534" font-family="'SF Mono', ui-monospace, Menlo, Consolas, monospace" font-size="18" fill="#6B7280">Session #01 · Neurosymbolic and Verifiable AI · 20 Dec 2026</text>
 </svg>

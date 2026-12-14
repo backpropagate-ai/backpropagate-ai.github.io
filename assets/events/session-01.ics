@@ -5,12 +5,14 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:session-01@backpropagate.ai
-DTSTAMP:20261211T000000Z
+SEQUENCE:1
+DTSTAMP:20261214T000000Z
 DTSTART:20261221T003000Z
 DTEND:20261221T013000Z
-SUMMARY:backpropagate.ai Session 01: Formal verification
-DESCRIPTION:Neurosymbolic AI and formal verification for agentic systems. P
- lace and registration: https://luma.com/ebakch5g
+SUMMARY:backpropagate.ai Session 01: An Introduction to Neurosymbolic and V
+ erifiable AI Systems
+DESCRIPTION:The first session of From Symbols to Verification and Discovery
+  with AI. Place and registration: https://luma.com/ebakch5g
 LOCATION:See https://luma.com/ebakch5g
 URL:https://luma.com/ebakch5g
 END:VEVENT
