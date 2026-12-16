@@ -133,3 +133,4 @@ light, `logo-mark-dark` on dark, `logo-badge` for icons, `logo-landscape` for la
 | 2026-12-15 | The mark keeps the network, all six crossings and the arrows pointing back, with bowed links | Prabakaran |
 | 2026-12-15 | Pictures no longer stick while the page scrolls; they stuck by a different amount in each section, which felt odd | Prabakaran; measured and fixed by Claude |
 | 2026-12-15 | At night the page goes dark and the pictures keep their colours, a little softer. Darker versions of the pictures were tried and looked muddy | Claude, for review |
+| 2026-12-16 | Session 01 is "An Introduction to Neurosymbolics and Verification in AI Systems". The heading of Sessions is the name of the series, in place of "How do we know an answer is right?" | Prabakaran |
