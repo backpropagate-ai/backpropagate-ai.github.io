@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!-- The images that travel outside the site. design/render.py turns each card into a PNG.
+     For a new session: change the title, the photo, the name and the picture (any file in assets/art). -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cards</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,300..800&family=Unbounded:wght@400..900&display=block">
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body { background: #888; color: #0d3b38; font-family: "Unbounded", sans-serif; letter-spacing: -.04em; }
+    .card { position: relative; overflow: hidden; margin: 0 0 40px; }
+    .art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .card > :not(.art) { position: absolute; }
+
+    #poster { width: 1200px; height: 1200px; }
+    #poster .top { left: 64px; right: 64px; top: 56px; display: flex; justify-content: space-between; align-items: center; padding: 20px 34px 20px 28px; border-radius: 99px; background: #fff9e0; font-size: 26px; font-weight: 600; }
+    #poster .top img { height: 58px; }
+    #poster h1 { left: 64px; top: 206px; font-size: 105px; line-height: 114px; font-weight: 800; letter-spacing: -.047em; }
+    #poster h1 small { display: block; margin-bottom: 14px; font-size: 40px; line-height: 52px; font-weight: 600; letter-spacing: -.04em; }
+    #poster .who { right: 64px; bottom: 64px; width: 376px; padding: 18px 18px 24px; border-radius: 46px; background: #fff9e0; }
+    #poster .who img { width: 340px; height: 340px; border-radius: 32px; object-fit: cover; }
+    #poster .who b { display: block; margin: 18px 8px 0; font-size: 22.5px; line-height: 32px; font-weight: 700; white-space: nowrap; }
+    #poster .who span { margin-inline: 8px; font: 500 21px/28px "Mona Sans", sans-serif; letter-spacing: 0; }
+
+    #preview { width: 1200px; height: 630px; }
+    #preview .name { left: 56px; top: 44px; padding: 16px 30px 16px 24px; border-radius: 99px; background: #fff9e0; }
+    #preview .name img { display: block; height: 46px; }
+    #preview h1 { left: 56px; top: 168px; font-size: 92px; line-height: 99px; font-weight: 800; letter-spacing: -.047em; }
+    #preview p { left: 58px; bottom: 48px; font-size: 25px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="card" id="poster">
+    <img class="art" src="../assets/art/manifold.svg" alt="">
+    <div class="top"><img src="../assets/logo/logo-wordmark.svg" alt="backpropagate.ai"><span>Session 01</span></div>
+    <h1><small>An Introduction to</small>Neurosymbolic <br>and Verifiable <br>AI Systems</h1>
+    <div class="who"><img src="session-01-photo.png" alt=""><b>Prabakaran Chandran</b><span>pracha.me</span></div>
+  </div>
+
+  <div class="card" id="preview">
+    <img class="art" src="../assets/art/landscape.svg" alt="">
+    <div class="name"><img src="../assets/logo/logo-wordmark.svg" alt="backpropagate.ai"></div>
+    <h1>Open ML <br>research and <br>working group</h1>
+    <p>On the joy of chasing gradients</p>
+  </div>
+</body>
+</html>
