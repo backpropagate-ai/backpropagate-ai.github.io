@@ -145,7 +145,7 @@
             <p class="title">Loss landscape</p>
             <p>How wrong a small network is, for every choice of weights on a flat slice of its weight space. Valleys are good networks. The slice moves slowly through six trained ones.</p>
             <dl>
-              <div><dt>Network</dt><dd>2 → 10 → 10 → 1, tanh, 151 weights</dd></div>
+              <div><dt>Network</dt><dd>2 → 21 → 21 → 21 → 1, tanh, 1,009 weights</dd></div>
               <div><dt>Task</dt><dd>72 points on a smooth, wavy surface</dd></div>
               <div><dt>Training</dt><dd>Adam, 900 steps, from six different starts</dd></div>
               <div><dt>Height</dt><dd>log of the mean squared error</dd></div>
@@ -178,9 +178,9 @@
               <p class="title">Manifold</p>
               <p>500 points lie on a rolled-up curve. A small network learns each point's position along it, then answers for the whole plane.</p>
               <dl>
-                <div><dt>Network</dt><dd>2 → 16 → 16 → 1, tanh</dd></div>
+                <div><dt>Network</dt><dd>2 → 21 → 21 → 21 → 1, tanh, 1,009 weights</dd></div>
                 <div><dt>Training</dt><dd>Adam, 2,600 steps, seed 1</dd></div>
-                <div><dt>Average error</dt><dd>0.022, on a scale from −1 to 1</dd></div>
+                <div><dt>Average error</dt><dd>0.010, on a scale from −1 to 1</dd></div>
                 <div><dt>Bands</dt><dd>equal steps along the curve</dd></div>
               </dl>
             </div>
