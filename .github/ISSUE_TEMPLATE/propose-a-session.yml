@@ -6,10 +6,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        The group runs as a loop, one step a month: a 25-minute seminar (forward), a 20-minute
-        teardown (loss), 15 minutes of open gradients (backward), then a note and an experiment
-        (update). Proposals are the last step: how the next question is chosen. Tell us what you'd
-        like taken apart, or offer to lead it.
+        Each month has one session of an hour: a 25-minute seminar, a 20-minute teardown and 15
+        minutes of discussion. A note and an experiment follow. Proposals are how the next
+        question is chosen. Tell us what you'd like taken apart, or offer to lead it.
   - type: dropdown
     id: kind
     attributes:

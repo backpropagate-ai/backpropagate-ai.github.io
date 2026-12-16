@@ -1,91 +1,96 @@
 # How we work
 
-backpropagate.ai runs like a training loop: **one optimisation step a month**. Each step has a
-stage, someone who leads it, and an output that someone else can check.
+backpropagate.ai is an open ML research and working group. We focus on interesting areas of machine
+learning, explore their problem spaces, and run experiments on the questions we find. We meet
+once a month and publish what we learn.
 
-> Status: a proposal from the convenors, open for critique. Cadence and roles are defaults to
-> try for the first few sessions, not settled rules.
+> Status: a proposal from the convenors, open for critique. The cadence and roles are defaults
+> for the first few sessions, not settled rules.
 
-## The loop
+## Objectives
 
-| Step | | In the group | Led by | Output | Where it lives |
-|---|---|---|---|---|---|
-| **1 forward** | ŷ = f(x; w) | **Seminar**, 25 min. One result, derived end to end: the setup, the derivation, and what it assumes. | Presenter | The derivation | Session page |
-| **2 loss** | L(ŷ, y) | **Teardown**, 20 min. The result is checked against code, proofs and data. Where does it break? | Teardown lead | The failure cases | Session thread |
-| **3 backward** | ∂L/∂w | **Open gradients**, 15 min and the week after. Everyone sends back what should change. | Everyone | Gradients | Issues labelled `gradient` |
-| **4 update** | w ← w − η ∂L/∂w | **Note and experiment.** The gradients are applied: what we now believe, and a test of what we don't know yet. | Scribe, maintainer | A note; an experiment | `notes/`, `experiments/` |
-| **5 step** | t ← t + 1 | **Proposal.** The next question is chosen in the open. | Anyone | A session proposal | Issue form |
+1. **Choose an area.** Pick an area of machine learning that interests us, and say why it matters.
+2. **Explore the problem space.** Read the main papers, work through the methods, and map what is
+   known and what is open.
+3. **Run experiments.** Start from a baseline that reproduces, then change one thing at a time.
+4. **Share what we learn.** Publish notes and experiments in the open, including what did not work.
 
-The hour of a session covers steps 1 to 3. Step 4 happens in the weeks after, and step 5
-closes the month.
+Sessions come in series. A series stays with one area for several sessions, so that we understand
+it well enough to ask a good question, and then to test that question.
 
-## Gradients
+## The month
 
-A gradient is anything that should change what we write down:
+| When | Step | Who leads it | Output | Where it lives |
+|---|---|---|---|---|
+| Week 1 | **Choose the topic.** Anyone can propose one, and it is chosen in the open. | Anyone; the convenors set the date | A proposal | Issue form |
+| Week 3 or 4 | **Hold the session.** One hour, below. | Presenter, teardown lead | The talk and its material | Session page |
+| The week after | **Continue the discussion.** Questions, references and ideas are gathered on GitHub. | Everyone | Ideas | Issues labelled `idea` |
+| Within two weeks | **Write the note.** What we explored, what we learned, and what is still open. | Scribe | A note | `notes/` |
+| As long as it needs | **Run the experiment.** One open problem from the note. | Maintainer | An experiment | `experiments/` |
 
+## The session
+
+| Part | Time | What happens |
+|---|---|---|
+| Seminar | 25 min | One topic, presented in full: the problem, the main ideas, and how the methods work. |
+| Teardown | 20 min | A close look at real work: the code, proofs and data, and where the method stops working. |
+| Discussion | 15 min | Questions, ideas and open problems from everyone in the room. |
+
+## Ideas
+
+Anything that helps us explore an area further is welcome, during the session or after it:
+
+- a question
+- a paper we should read
+- an idea for an experiment
+- a result, or an attempt to reproduce one
 - a counterexample
-- a failed reproduction
-- an assumption nobody stated
-- prior work we missed
-- a sharper question
 
-Send one during the session, or afterwards with the
-[Send a gradient](https://github.com/backpropagate-ai/backpropagate-ai.github.io/issues/new?template=send-a-gradient.yml)
-form. Every gradient used in a note is credited by name in the note.
-
-**Gradients are credited, never counted.** There are no quotas, streaks or leaderboards.
+Use the
+[Share an idea](https://github.com/backpropagate-ai/backpropagate-ai.github.io/issues/new?template=share-an-idea.yml)
+form. A note or an experiment that uses an idea credits it by name. Ideas are credited, never
+counted: there are no quotas, streaks or leaderboards.
 
 ## Roles
 
 Roles rotate every month, and one person can hold more than one.
 
-| Role | Step | Does |
-|---|---|---|
-| Presenter | 1 | Derives the result and states its assumptions |
-| Teardown lead | 2 | Brings the code, proof or data the result is checked against |
-| Everyone | 3 | Sends gradients |
-| Scribe | 4 | Writes the note and credits every gradient it uses |
-| Maintainer | 4 | Keeps the experiment reproducible: a baseline that runs, one change at a time |
-| Convenors | all | Set the date and keep the loop running (Prabakaran Chandran, Surya Ganesh) |
+| Role | Does |
+|---|---|
+| Presenter | Presents the topic in the seminar |
+| Teardown lead | Brings the code, proofs or data for a close look |
+| Everyone | Adds questions, references and ideas |
+| Scribe | Writes the note, and credits everyone whose ideas it uses |
+| Maintainer | Keeps the experiment running and reproducible |
+| Convenors | Set the date and keep the group running (Prabakaran Chandran, Surya Ganesh) |
 
 ## Outputs
 
 **Note:** `notes/NN-slug.md`, from [`notes/TEMPLATE.md`](notes/TEMPLATE.md).
-Question · Method · Result · Open problems · Gradients.
+Question · Method · Result · Open problems · Credits.
 
 **Experiment:** `experiments/NN-slug/`, from [`experiments/TEMPLATE.md`](experiments/TEMPLATE.md).
 Question · Baseline · Change · Evaluation · Result · Next.
 
-An open problem in a note is where an experiment starts. A result from an experiment is a
-gradient for the next note.
+An open problem in a note is where an experiment starts. What an experiment finds goes into the
+next note.
 
 ## How we write
 
-Notes, experiments and this site share one voice.
+Notes, experiments and the site share one voice.
 
 - **First person plural, plain words.** Say what we did and how, as a careful paper would. No
-  slogans and no superlatives.
-- **Lead with the question,** then the method, then the result. A reader should know in the
-  first paragraph what changed in our understanding.
-- **Show the working:** the code, the evaluation, the assumptions, and what failed. A result
-  without its failure cases is a forward pass.
+  slogans, no superlatives, and no analogies where a plain statement will do.
+- **Lead with the question,** then the method, then the result.
+- **Show the working:** the code, the evaluation, the assumptions, and what did not work.
 - **State uncertainty where it is,** and say what we would test next.
 - **Credit by name,** in the place a contribution is used: people, papers, data and images.
 - **One idea a sentence.** Prefer a colon to a dash, and a full stop to either.
 
 ## Rules
 
-1. One question per session, one controlled change per experiment.
+1. One topic per session, one change at a time in an experiment.
 2. Negative results are published like any other.
 3. Every contribution is credited where it is used.
 4. Nothing is counted for its own sake.
 5. Everything is in the open, on GitHub.
-
-## Cadence (proposed)
-
-| When | What |
-|---|---|
-| Week 1 | The topic is chosen from open proposals |
-| Week 3 or 4 | The session (steps 1 to 3) |
-| Within two weeks after | The note is published (step 4) |
-| Ongoing | Experiments run as long as the question needs |
