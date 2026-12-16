@@ -126,7 +126,7 @@ def manifold():
     q = a / a.max()
     X = np.c_[q * np.cos(a) * 1.75, q * np.sin(a) * .86] + r.normal(0, .02, (500, 2))
     y = t * 2 - 1
-    net = Net((2, 16, 16, 1), 1).fit(X, y, 2600, .01, 2e-5)
+    net = Net((2, 21, 21, 21, 1), 1).fit(X, y, 2600, .01, 2e-5)
     print("  average error along the curve:", round(float(np.abs(net(X) - y).mean()), 3))
     return net(G * [1.22, 1.0] + [.22, -.02]), np.linspace(-.86, .86, 10), 0
 
@@ -185,7 +185,7 @@ def landscape():
     r = np.random.default_rng(2)
     X = r.uniform(-1, 1, (72, 2)) * [1.6, 1]
     y = np.sin(2.1 * X[:, 0] + .6) * np.cos(1.9 * X[:, 1]) + .35 * X[:, 0] * X[:, 1]
-    sizes = (2, 10, 10, 1)
+    sizes = (2, 21, 21, 21, 1)                      # 1,009 weights; a deeper network keeps the valleys joined, a wider one separates them
     S = np.array([Net(sizes, 20 + s).fit(X, y, 900, .015, 1e-4).flat() for s in range(6)])
 
     def loss(T):
@@ -209,7 +209,8 @@ def landscape():
         A, B, C = path(t), path(t + 1), path(t + 2)
         u = unit(B - A)
         v = unit((C - A) - (C - A) @ u * u)
-        zoom, turn = np.linalg.norm(B - A) * (.70 + .10 * np.sin(2 * w)), np.radians(208 + 24 * np.sin(w))
+        # around 44 degrees, two valleys never sit level above a third, which looks like a face
+        zoom, turn = np.linalg.norm(B - A) * (.70 + .10 * np.sin(2 * w)), np.radians(44 + 12 * np.sin(w))
         p, q = (u * np.cos(turn) + v * np.sin(turn)) * zoom, (-u * np.sin(turn) + v * np.cos(turn)) * zoom
         V.append(loss(((A + B + C) / 3 + gx[None, :, None] * 1.8 * p + gy[:, None, None] * .9 * q).reshape(-1, S.shape[1])).reshape(NY, NX))
     V = np.array(V)

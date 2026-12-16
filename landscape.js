@@ -6,7 +6,7 @@
   var box = document.querySelector("[data-landscape]"), button = document.querySelector("[data-pause]");
   if (!box) return;
   var SLICES = 48, W = 64, H = 32, START = 24, SECONDS = 130;                        // one full round
-  var LEVELS = [.2398, .3551, .3646, .4027, .4488, .4581, .4952, .547, .5574, .6012, .6645, .6771, .7497, .8906];
+  var LEVELS = [.2358, .3734, .3812, .4125, .4398, .4453, .4777, .526, .5357, .5861, .6589, .6734, .7458, .8967];
   var COLOURS = ["powder", "pistachio", "butter", "celadon", "butter", "celadon", "ivory", "powder", "butter", "pistachio", "celadon", "powder", "butter", "ivory", "powder"];
   var still = matchMedia("(prefers-reduced-motion: reduce)"), night = matchMedia("(prefers-color-scheme: dark)");
   var canvas = document.createElement("canvas"), gl = canvas.getContext("webgl2", { antialias: false, alpha: false });
