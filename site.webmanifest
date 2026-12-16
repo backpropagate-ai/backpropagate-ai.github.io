@@ -1,11 +1,11 @@
 {
   "name": "backpropagate.ai",
   "short_name": "backpropagate",
-  "description": "An ML working group. Monthly seminars and discussion sessions, technical notes on what we learn, and experiments on GitHub.",
+  "description": "An open ML research and working group. We focus on interesting areas of machine learning, explore their problem spaces, and run experiments on the questions we find.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#110f0d",
-  "theme_color": "#110f0d",
+  "background_color": "#ffffff",
+  "theme_color": "#0d3b38",
   "icons": [
     { "src": "/assets/logo/logo-badge-512.png", "sizes": "512x512", "type": "image/png" },
     { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },

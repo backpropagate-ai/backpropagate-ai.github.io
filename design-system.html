@@ -3,517 +3,132 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Design system · backpropagate.ai</title>
-  <meta name="description" content="The design system of backpropagate.ai: the grid, the modules, two typefaces, one signal colour, and the rules behind them.">
-  <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#110f0d" media="(prefers-color-scheme: dark)">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="favicon.ico" sizes="any">
+  <title>Design system — backpropagate.ai</title>
+  <meta name="description" content="The pictures, colours, type and mark of backpropagate.ai, and how to make more of them.">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0a1f1d" media="(prefers-color-scheme: dark)">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..600;1,400..600&family=Mona+Sans:wdth,wght@75..125,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,300..800&family=Unbounded:wght@400..900&display=swap">
 
   <link rel="stylesheet" href="styles.css">
   <script src="theme.js"></script>
   <script src="site.js" defer></script>
+  <style>
+    .ds { padding-top: 88px; } .ds h2 { max-width: 760px; } .ds > * + * { margin-top: 28px; } .ds .lead { margin-top: 18px; } .ds .card > * + * { margin-top: 14px; } .swatches { row-gap: 32px !important; }
+    .plates { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--gap); } .plates .front { aspect-ratio: 1; margin-bottom: 14px; }
+    .swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--gap); font-size: 14px; line-height: 22px; } .swatches i { display: block; height: 96px; margin-bottom: 12px; border-radius: var(--r); }
+    .marks { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); } .marks > div { display: grid; place-items: center; min-height: 200px; padding: 32px; border-radius: var(--r); } .marks img { max-width: 100%; height: auto; } .marks .day { background: #f4f7ec; } .marks .night { background: #0a1f1d; }
+    @media (max-width: 860px) { .plates, .swatches { grid-template-columns: 1fr 1fr; } .marks { grid-template-columns: 1fr; } }
+  </style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to the content</a>
-
-  <header class="m-nav" data-module="nav">
-    <div class="container nav-grid">
-      <a href="index.html" class="brand" aria-label="backpropagate.ai, the site">
-        <svg class="brand-mark" viewBox="0 0 144 128" fill="none" aria-hidden="true">
-    <g class="mark-grad" opacity="0.6">
-      <line x1="65.34" y1="32.18" x2="32.11" y2="24.14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-      <polygon points="25.89,22.63 34.81,20.58 32.11,24.14 32.88,28.54" fill="currentColor"/>
-      <line x1="66.13" y1="40.08" x2="30.95" y2="56.54" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-      <polygon points="25.15,59.25 30.83,52.08 30.95,56.54 34.30,59.49" fill="currentColor"/>
-      <line x1="69.23" y1="44.15" x2="26.40" y2="94.58" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-      <polygon points="22.25,99.46 24.43,90.57 26.40,94.58 30.67,95.87" fill="currentColor"/>
-      <line x1="69.23" y1="83.85" x2="26.40" y2="33.42" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-      <polygon points="22.25,28.54 30.67,32.13 26.40,33.42 24.43,37.43" fill="currentColor"/>
-      <line x1="66.13" y1="87.92" x2="30.95" y2="71.46" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-      <polygon points="25.15,68.75 34.30,68.51 30.95,71.46 30.83,75.92" fill="currentColor"/>
-      <line x1="65.34" y1="95.82" x2="32.11" y2="103.86" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-      <polygon points="25.89,105.37 32.88,99.46 32.11,103.86 34.81,107.42" fill="currentColor"/>
-    </g>
-    <g class="mark-grad">
-      <line x1="116.00" y1="57.18" x2="94.52" y2="44.97" stroke="currentColor" stroke-width="3.1" stroke-linecap="round"/>
-      <polygon points="87.95,41.23 98.74,41.80 94.52,44.97 93.96,50.20" fill="currentColor"/>
-      <line x1="116.00" y1="70.82" x2="94.52" y2="83.03" stroke="currentColor" stroke-width="3.1" stroke-linecap="round"/>
-      <polygon points="87.95,86.77 93.96,77.80 94.52,83.03 98.74,86.20" fill="currentColor"/>
-    </g>
-    <circle cx="15.0" cy="20.0" r="7.4" fill="currentColor"/>
-    <circle cx="15.0" cy="64.0" r="7.4" fill="currentColor"/>
-    <circle cx="15.0" cy="108.0" r="7.4" fill="currentColor"/>
-    <circle cx="77.0" cy="35.0" r="8.8" fill="currentColor"/>
-    <circle cx="77.0" cy="93.0" r="8.8" fill="currentColor"/>
-    <circle cx="128.0" cy="64.0" r="10.6" fill="currentColor"/>
-        </svg>
-        <span class="brand-name">backpropagate<span class="brand-tld">.ai</span></span>
+  <header class="bar">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="backpropagate.ai, home">
+        <svg viewBox="1 1 156 130" fill="none" aria-hidden="true"><path d="M68.2 28.8L67.6 28.4L67.0 27.9L66.3 27.5L65.6 27.1L64.8 26.7L64.0 26.2L63.2 25.8L62.3 25.4L61.4 24.9L60.4 24.5L59.4 24.1L58.4 23.6L57.4 23.2L56.3 22.8L55.2 22.4L54.1 22.0L53.0 21.6L51.8 21.2L50.6 20.8L49.5 20.4L48.3 20.1L47.1 19.7L45.9 19.4L44.7 19.1L43.5 18.8L42.3 18.5L41.2 18.2L40.0 18.0L38.8 17.7L37.7 17.5L36.6 17.3L35.4 17.1L34.4 17.0" fill="none" stroke="var(--accent)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M27.5 16.5L38.0 10.8L37.9 22.5Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="2.7" stroke-linejoin="round"/><path d="M65.1 39.7L64.4 39.8L63.6 39.9L62.8 40.1L61.9 40.2L61.0 40.5L60.1 40.7L59.2 41.0L58.2 41.3L57.1 41.6L56.1 41.9L55.0 42.3L53.9 42.6L52.8 43.0L51.7 43.5L50.6 43.9L49.4 44.4L48.2 44.8L47.1 45.3L45.9 45.8L44.7 46.3L43.6 46.9L42.4 47.4L41.2 47.9L40.1 48.5L38.9 49.1L37.8 49.6L36.7 50.2L35.6 50.8L34.5 51.4L33.4 52.0L32.4 52.6L31.4 53.2L30.4 53.8" fill="none" stroke="var(--accent)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M24.6 57.9L29.2 46.8L36.4 56.1Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="2.7" stroke-linejoin="round"/><path d="M67.0 45.5L65.7 46.3L64.3 47.1L62.9 48.0L61.6 49.0L60.2 50.0L58.8 51.0L57.4 52.2L56.0 53.3L54.6 54.5L53.2 55.8L51.8 57.0L50.4 58.4L49.0 59.7L47.6 61.1L46.2 62.5L44.8 64.0L43.5 65.5L42.1 67.0L40.8 68.6L39.5 70.1L38.2 71.7L36.9 73.3L35.6 74.9L34.4 76.6L33.2 78.2L32.0 79.9L30.9 81.5L29.8 83.2L28.7 84.9L27.6 86.6L26.6 88.3L25.6 90.0L24.7 91.7L23.8 93.4L22.9 95.0L22.1 96.7" fill="none" stroke="var(--accent)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.3 103.3L17.8 91.3L28.7 95.8Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="2.7" stroke-linejoin="round"/><path d="M68.2 103.2L67.6 103.6L67.0 104.1L66.3 104.5L65.6 104.9L64.8 105.3L64.0 105.8L63.2 106.2L62.3 106.6L61.4 107.1L60.4 107.5L59.4 107.9L58.4 108.4L57.4 108.8L56.3 109.2L55.2 109.6L54.1 110.0L53.0 110.4L51.8 110.8L50.6 111.2L49.5 111.6L48.3 111.9L47.1 112.3L45.9 112.6L44.7 112.9L43.5 113.2L42.3 113.5L41.2 113.8L40.0 114.0L38.8 114.3L37.7 114.5L36.6 114.7L35.4 114.9L34.4 115.0" fill="none" stroke="var(--accent)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M27.5 115.5L37.9 109.5L38.0 121.2Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="2.7" stroke-linejoin="round"/><path d="M65.1 92.3L64.4 92.2L63.6 92.1L62.8 91.9L61.9 91.8L61.0 91.5L60.1 91.3L59.2 91.0L58.2 90.7L57.1 90.4L56.1 90.1L55.0 89.7L53.9 89.4L52.8 89.0L51.7 88.5L50.6 88.1L49.4 87.6L48.2 87.2L47.1 86.7L45.9 86.2L44.7 85.7L43.6 85.1L42.4 84.6L41.2 84.1L40.1 83.5L38.9 82.9L37.8 82.4L36.7 81.8L35.6 81.2L34.5 80.6L33.4 80.0L32.4 79.4L31.4 78.8L30.4 78.2" fill="none" stroke="var(--accent)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M24.6 74.1L36.4 75.9L29.2 85.2Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="2.7" stroke-linejoin="round"/><path d="M67.0 86.5L65.7 85.7L64.3 84.9L62.9 84.0L61.6 83.0L60.2 82.0L58.8 81.0L57.4 79.8L56.0 78.7L54.6 77.5L53.2 76.2L51.8 75.0L50.4 73.6L49.0 72.3L47.6 70.9L46.2 69.5L44.8 68.0L43.5 66.5L42.1 65.0L40.8 63.4L39.5 61.9L38.2 60.3L36.9 58.7L35.6 57.1L34.4 55.4L33.2 53.8L32.0 52.1L30.9 50.5L29.8 48.8L28.7 47.1L27.6 45.4L26.6 43.7L25.6 42.0L24.7 40.3L23.8 38.6L22.9 37.0L22.1 35.3" fill="none" stroke="var(--accent)" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M19.3 28.7L28.7 36.2L17.8 40.7Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="2.7" stroke-linejoin="round"/><path d="M126.5 51.5L126.2 51.2L125.9 50.9L125.5 50.5L125.1 50.1L124.6 49.8L124.1 49.4L123.5 49.0L122.8 48.5L122.2 48.1L121.5 47.7L120.7 47.2L119.9 46.8L119.1 46.4L118.3 45.9L117.4 45.4L116.5 45.0L115.6 44.5L114.7 44.1L113.8 43.7L112.8 43.2L111.8 42.8L110.9 42.4L109.9 42.0L108.9 41.6L107.9 41.2L106.9 40.8L106.0 40.5L105.0 40.1L104.1 39.8" fill="none" stroke="currentColor" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M95.0 38.0L109.5 31.1L108.4 46.7Z" fill="currentColor" stroke="currentColor" stroke-width="3.7" stroke-linejoin="round"/><path d="M126.5 80.5L126.2 80.8L125.9 81.1L125.5 81.5L125.1 81.9L124.6 82.2L124.1 82.6L123.5 83.0L122.8 83.5L122.2 83.9L121.5 84.3L120.7 84.8L119.9 85.2L119.1 85.6L118.3 86.1L117.4 86.6L116.5 87.0L115.6 87.5L114.7 87.9L113.8 88.3L112.8 88.8L111.8 89.2L110.9 89.6L109.9 90.0L108.9 90.4L107.9 90.8L106.9 91.2L106.0 91.5L105.0 91.9L104.1 92.2" fill="none" stroke="currentColor" stroke-width="6.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M95.0 94.0L108.4 85.3L109.5 100.9Z" fill="currentColor" stroke="currentColor" stroke-width="3.7" stroke-linejoin="round"/><circle cx="15" cy="17" r="9.5" fill="currentColor"/><circle cx="15" cy="66" r="9.5" fill="currentColor"/><circle cx="15" cy="115" r="9.5" fill="currentColor"/><circle cx="80" cy="38" r="12.0" fill="currentColor"/><circle cx="80" cy="94" r="12.0" fill="currentColor"/><circle cx="138" cy="66" r="15.5" fill="currentColor"/></svg>
+        <span>backpropagate<span>.ai</span></span>
       </a>
-      <nav class="nav-links" aria-label="Sections">
-        <a href="#composition">Composition</a>
-        <a href="#grid">Grid</a>
-        <a href="#type">Type</a>
-        <a href="#colour">Colour</a>
-        <a href="#slots">Slots</a>
-        <a href="#modules">Modules</a>
-        <a href="#rules">Rules</a>
+      <nav class="links" aria-label="Sections">
+        <a href="/#sessions">Sessions</a>
+        <a href="/#introduction">Objectives</a>
+        <a href="/#method">How we work</a>
+        <a href="/#notes">Notes and experiments</a>
+        <a href="/#participation">Participation</a>
+        <a href="https://github.com/backpropagate-ai" target="_blank" rel="noopener noreferrer">GitHub</a>
       </nav>
-      <div class="nav-end">
-        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch between light and dark" title="Light or dark">
-          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>
+      <div class="bar-end">
+        <button type="button" class="round" id="theme-toggle" aria-label="Switch between light and dark" title="Light or dark">
+          <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg>
         </button>
-        <button type="button" class="btn btn-secondary btn-sm nav-extra" data-toggle-grid>Show grid</button>
-        <a class="btn btn-primary btn-sm" href="index.html">The site</a>
-        <button type="button" class="icon-btn nav-menu" aria-expanded="false" aria-controls="nav-panel" aria-label="Sections">
-          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" stroke="currentColor" stroke-width="1.5"/></svg>
+        <button type="button" class="round menu-btn" data-menu aria-expanded="false" aria-controls="menu" aria-label="Menu">
+          <svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true"><path d="M3 6.5h14M3 13.5h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
         </button>
       </div>
     </div>
-    <nav class="nav-panel" id="nav-panel" aria-label="Sections" hidden>
-      <div class="container">
-        <a href="#composition">Composition</a>
-        <a href="#grid">Grid</a>
-        <a href="#space">Space</a>
-        <a href="#type">Type</a>
-        <a href="#colour">Colour</a>
-        <a href="#slots">Slots</a>
-        <a href="#modules">Modules</a>
-        <a href="#elements">Elements</a>
-        <a href="#rules">Rules</a>
+    <nav class="menu" id="menu" aria-label="Menu" hidden>
+      <div class="wrap">
+        <a href="/#sessions">Sessions</a>
+        <a href="/#introduction">Objectives</a>
+        <a href="/#method">How we work</a>
+        <a href="/#notes">Notes and experiments</a>
+        <a href="/#participation">Participation</a>
+        <a href="https://github.com/backpropagate-ai" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
     </nav>
   </header>
 
-  <main id="main">
-    <section class="m-hero" id="top">
-      <div class="container grid">
-        <p class="label label--dot c-full hero-eyebrow">Design system · a draft, open for critique</p>
-        <h1 class="h-display c-wide">A grid, two faces and one <em>signal.</em></h1>
-        <p class="lead c-text hero-lead">
-          Everything on backpropagate.ai sits on one twelve-column grid, is set in two typefaces, and
-          is warm ink on paper with one ember signal. This page is the reference for the tokens, the
-          modules and the rules. Press G on any page to see the grid.
-        </p>
-        <div class="actions c-full hero-actions">
-          <button type="button" class="btn btn-primary" data-toggle-grid>Show the grid</button>
-          <a class="btn btn-secondary" href="index.html">Back to the site</a>
-        </div>
+  <main>
+    <section class="ds wrap">
+      <p class="name">Design system</p>
+      <h2>One rule for every picture.</h2>
+      <p class="lead">Take a function that machine learning uses, and cut it into flat bands of colour. Landscapes, manifolds and distributions, seen from above. The rest of the page stays quiet.</p>
+      <ul class="plates small">
+        <li><div class="face front"><svg class="art" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="assets/art/manifold.svg#art"/></svg></div><b>Manifold</b><br>A position along a curve, learned</li>
+        <li><div class="face front"><svg class="art" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="assets/art/gaussian-process.svg#art"/></svg></div><b>Gaussian process</b><br>One random smooth function</li>
+        <li><div class="face front"><svg class="art" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="assets/art/residual-network.svg#art"/></svg></div><b>Residual network</b><br>Fourteen untrained layers</li>
+        <li><div class="face front"><svg class="art" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="assets/art/density.svg#art"/></svg></div><b>Multivariate density</b><br>Four correlated Gaussians</li>
+        <li><div class="face front"><svg class="art" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="assets/art/flow.svg#art"/></svg></div><b>Flow</b><br>One Gaussian, stirred</li>
+      </ul>
+      <p>They are made by <a href="https://github.com/backpropagate-ai/backpropagate-ai.github.io/blob/main/design/art.py" target="_blank" rel="noopener noreferrer">design/art.py</a>. A new session can have its own: write one function and run the file. The moving header follows the same rule, on the loss of a small network.</p>
+    </section>
+
+    <section class="ds wrap">
+      <h2>Five soft colours, one ink.</h2>
+      <p class="lead">Text on any of the five is always the dark ink, day and night. At night the page goes dark, and the pictures keep their colours, a little softer.</p>
+      <ul class="swatches">
+          <li><i style="background: var(--powder)"></i><b>powder</b><br>#c6e3f7 <span class="quiet">day</span><br>#a9cbe2 <span class="quiet">night</span><br><span class="quiet">pictures</span></li>
+          <li><i style="background: var(--pistachio)"></i><b>pistachio</b><br>#ddefb4 <span class="quiet">day</span><br>#c3da97 <span class="quiet">night</span><br><span class="quiet">tags, the current section</span></li>
+          <li><i style="background: var(--celadon)"></i><b>celadon</b><br>#a0dcbb <span class="quiet">day</span><br>#86c7a4 <span class="quiet">night</span><br><span class="quiet">hover</span></li>
+          <li><i style="background: var(--butter)"></i><b>butter</b><br>#fbe48a <span class="quiet">day</span><br>#e6ce74 <span class="quiet">night</span><br><span class="quiet">one highlight in a row</span></li>
+          <li><i style="background: var(--ivory)"></i><b>ivory</b><br>#fff9e0 <span class="quiet">day</span><br>#efe8c8 <span class="quiet">night</span><br><span class="quiet">the back of a card</span></li>
+          <li><i style="background: var(--on-art)"></i><b>on-art</b><br>#0d3b38 <span class="quiet">day</span><br>#0d3b38 <span class="quiet">night</span><br><span class="quiet">text on the five</span></li>
+          <li><i style="background: var(--card)"></i><b>card</b><br>#f4f7ec <span class="quiet">day</span><br>#12302d <span class="quiet">night</span><br><span class="quiet">quiet surfaces</span></li>
+          <li><i style="background: var(--ink)"></i><b>ink</b><br>#0d3b38 <span class="quiet">day</span><br>#f3f1dc <span class="quiet">night</span><br><span class="quiet">headings</span></li>
+          <li><i style="background: var(--text)"></i><b>text</b><br>#3b5956 <span class="quiet">day</span><br>#cfddd3 <span class="quiet">night</span><br><span class="quiet">reading text</span></li>
+          <li><i style="background: var(--quiet)"></i><b>quiet</b><br>#587471 <span class="quiet">day</span><br>#9bb3ab <span class="quiet">night</span><br><span class="quiet">secondary text</span></li>
+      </ul>
+    </section>
+
+    <section class="ds wrap">
+      <h2>Block letters, and a plain sans.</h2>
+      <p class="lead">Unbounded for headings, numerals and the name. Mona Sans for everything that is read.</p>
+      <div class="pair">
+        <div class="card"><h2>What is known, and what is open.</h2><p class="lead">Read the main papers, work through the methods, and map the problem space.</p></div>
+        <div class="card"><b class="title">Run the experiment</b><p>Start from a baseline that reproduces, then change one thing at a time.</p><p class="small quiet">As long as it needs</p><p><a class="btn" href="/#register">The one button</a></p></div>
       </div>
     </section>
 
-    <!-- 01 Composition -->
-    <section class="section" id="composition">
-      <div class="container grid">
-        <header class="m-head c-full subgrid">
-          <p class="head-bar c-full"><span class="head-num">01</span><span class="label head-name">Composition</span><span class="label head-step">The page as a whole</span></p>
-          <h2 class="h2 c-half-l trim">One question per module, in the order a visitor asks.</h2>
-          <p class="lead deck c-half-r trim">
-            The page answers what this is, when the next session is, why the group exists, how it
-            works, and how to take part, in that order. Sessions come first, and the action is
-            offered three times: in the bar, in the hero, and at the close.
-          </p>
-        </header>
-        <div class="split c-full subgrid">
-          <div class="c-half-l ds-scroll">
-            <table class="ds-table">
-              <thead><tr><th>Module</th><th>The question it answers</th></tr></thead>
-              <tbody>
-                <tr><td>nav</td><td>Where am I, and what can I do here?</td></tr>
-                <tr><td>hero</td><td>What is this, and when is the next session?</td></tr>
-                <tr><td>01 Sessions</td><td>When is it, and how do I come?</td></tr>
-                <tr><td>02 Introduction</td><td>Why does the group exist?</td></tr>
-                <tr><td>03 Method</td><td>How does it work?</td></tr>
-                <tr><td>04 Notes</td><td>What comes out of a session?</td></tr>
-                <tr><td>05 Experiments</td><td>What gets tested afterwards?</td></tr>
-                <tr><td>06 Participation</td><td>How do I take part?</td></tr>
-                <tr><td>cta</td><td>The one action, once more.</td></tr>
-                <tr><td>footer</td><td>Everything else.</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="c-half-r ds-map" aria-label="A map of the page, module by module">
-            <div class="row"><span class="name">nav</span><i class="h" style="grid-column: 1 / 3"></i><i class="t" style="grid-column: 5 / 9"></i><i class="sig" style="grid-column: 12 / 13"></i></div>
-            <div class="gap"></div>
-            <div class="row"><span class="name">hero</span><i class="h" style="grid-column: 2 / 12"></i></div>
-            <div class="row"><i class="h" style="grid-column: 3 / 11"></i></div>
-            <div class="row"><i class="t" style="grid-column: 4 / 10"></i></div>
-            <div class="row"><i class="sig" style="grid-column: 5 / 7"></i><i style="grid-column: 7 / 9"></i></div>
-            <div class="row"><i class="rule" style="grid-column: 1 / -1"></i></div>
-            <div class="row"><i class="t" style="grid-column: 1 / 4"></i><i class="t" style="grid-column: 4 / 7"></i><i class="t" style="grid-column: 7 / 10"></i><i class="t" style="grid-column: 10 / 13"></i></div>
-            <div class="row"><i class="img" style="grid-column: 1 / -1; height: 64px"></i></div>
-            <div class="gap"></div>
-            <div class="row"><span class="name">01 sessions: hour · event · schedule</span><i class="rule" style="grid-column: 1 / -1"></i></div>
-            <div class="row"><i class="h" style="grid-column: 1 / 6"></i><i class="t" style="grid-column: 7 / 13"></i></div>
-            <div class="row"><i style="grid-column: 1 / 6; height: 4px"></i><i style="grid-column: 6 / 10; height: 4px"></i><i class="sig" style="grid-column: 10 / 13; height: 4px"></i></div>
-            <div class="row"><i class="sig" style="grid-column: 1 / -1; height: 2px"></i></div>
-            <div class="row"><i class="t" style="grid-column: 1 / 7; height: 44px; opacity: .35"></i><i class="img" style="grid-column: 7 / 13"></i></div>
-            <div class="row"><i class="t" style="grid-column: 1 / 5"></i><i class="t" style="grid-column: 5 / 9"></i><i class="t" style="grid-column: 9 / 13"></i></div>
-            <div class="gap"></div>
-            <div class="row"><span class="name">head + split, image left: 02, 04</span><i class="rule" style="grid-column: 1 / -1"></i></div>
-            <div class="row"><i class="h" style="grid-column: 1 / 6"></i><i class="t" style="grid-column: 7 / 13"></i></div>
-            <div class="row"><i class="img" style="grid-column: 1 / 7"></i><i class="t" style="grid-column: 7 / 13; height: 44px; opacity: .35"></i></div>
-            <div class="gap"></div>
-            <div class="row"><span class="name">head + split, image right: 03, 05</span><i class="rule" style="grid-column: 1 / -1"></i></div>
-            <div class="row"><i class="h" style="grid-column: 1 / 6"></i><i class="t" style="grid-column: 7 / 13"></i></div>
-            <div class="row"><i class="t" style="grid-column: 1 / 7; height: 44px; opacity: .35"></i><i class="img" style="grid-column: 7 / 13"></i></div>
-            <div class="gap"></div>
-            <div class="row"><span class="name">06 participation: form · ways</span><i class="rule" style="grid-column: 1 / -1"></i></div>
-            <div class="row"><i class="h" style="grid-column: 1 / 6"></i><i class="t" style="grid-column: 7 / 13"></i></div>
-            <div class="row"><i style="grid-column: 1 / 4; height: 16px; background: var(--surface); border: 1px solid var(--line-2)"></i><i style="grid-column: 4 / 7; height: 16px; background: var(--surface); border: 1px solid var(--line-2)"></i><i class="t" style="grid-column: 7 / 13"></i></div>
-            <div class="row"><i style="grid-column: 1 / 7; height: 16px; background: var(--surface); border: 1px solid var(--line-2)"></i><i class="t" style="grid-column: 7 / 13"></i></div>
-            <div class="gap"></div>
-            <div class="row"><span class="name">cta</span><i class="sig" style="grid-column: 1 / -1; height: 40px"></i></div>
-            <div class="row"><span class="name">footer</span><i class="t" style="grid-column: 1 / 3"></i><i class="t" style="grid-column: 4 / 6"></i><i class="t" style="grid-column: 7 / 9"></i><i class="t" style="grid-column: 10 / 12"></i></div>
-          </div>
-        </div>
+    <section class="ds wrap">
+      <h2>The network, with its arrows pointing back.</h2>
+      <p class="lead">Three dots, two dots, one dot. Every link is present, and the crossings stay.</p>
+      <div class="marks">
+        <div class="day"><img src="assets/logo/logo-wordmark.svg" width="420" height="53" alt="The name and the mark on light"></div>
+        <div class="night"><img src="assets/logo/logo-wordmark-dark.svg" width="420" height="53" alt="The name and the mark on dark"></div>
+        <div class="day"><img src="assets/logo/logo-landscape.svg" width="230" height="174" alt="The mark on a landscape"></div>
+        <div class="night"><img src="assets/logo/logo-badge-light.svg" width="150" height="150" alt="The badge"></div>
       </div>
-    </section>
-
-    <!-- 02 Grid -->
-    <section class="section" id="grid">
-      <div class="container grid">
-        <header class="m-head c-full subgrid">
-          <p class="head-bar c-full"><span class="head-num">02</span><span class="label head-name">Grid</span><span class="label head-step">Columns and spans</span></p>
-          <h2 class="h2 c-half-l trim">Twelve columns, and the same margin on both sides.</h2>
-          <p class="lead deck c-half-r trim">
-            The content is at most 1240px wide: twelve columns of about 81px and eleven gutters of
-            24px. Below 840px it becomes eight columns, and below 600px four. A block never starts or
-            ends between two columns.
-          </p>
-        </header>
-        <div class="c-full ds-scroll ds-block">
-          <table class="ds-table">
-            <thead><tr><th>Width</th><th>Columns</th><th>Gutter</th><th>Margin</th><th>What changes</th></tr></thead>
-            <tbody>
-              <tr><td>above 1100px</td><td>12</td><td>24px</td><td>48px</td><td>Everything as designed.</td></tr>
-              <tr><td>841 to 1100px</td><td>12</td><td>24px</td><td>40px</td><td>The section links move into a menu; type steps down once.</td></tr>
-              <tr><td>601 to 840px</td><td>8</td><td>20px</td><td>32px</td><td>Halves and thirds stack; quarters go two by two.</td></tr>
-              <tr><td>600px and below</td><td>4</td><td>16px</td><td>20px</td><td>One column of content; every slot is 4:3.</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="c-full ds-block">
-          <p class="label ds-sub">Named spans, live: resize the window to see them fold</p>
-          <div class="grid ds-spans" style="padding: 0">
-            <div class="c-full"><span>.c-full</span><span>12</span></div>
-            <div class="c-wide"><span>.c-wide</span><span>10, centred</span></div>
-            <div class="c-main"><span>.c-main</span><span>8, centred</span></div>
-            <div class="c-text"><span>.c-text</span><span>6, centred</span></div>
-            <div class="c-half-l"><span>.c-half-l</span><span>6</span></div>
-            <div class="c-half-r"><span>.c-half-r</span><span>6</span></div>
-            <div class="c-third"><span>.c-third</span><span>4</span></div>
-            <div class="c-third"><span>.c-third</span><span>4</span></div>
-            <div class="c-third"><span>.c-third</span><span>4</span></div>
-            <div class="c-quarter"><span>.c-quarter</span><span>3</span></div>
-            <div class="c-quarter"><span>.c-quarter</span><span>3</span></div>
-            <div class="c-quarter"><span>.c-quarter</span><span>3</span></div>
-            <div class="c-quarter"><span>.c-quarter</span><span>3</span></div>
-          </div>
-        </div>
-        <div class="c-full ds-block split subgrid">
-          <div class="c-half-l flow">
-            <p class="h4">Every span is centred or mirrored</p>
-            <p>That is what makes the page symmetric: a block on the left always has its twin on the right, or sits in the middle. The only uneven split is the hour of a session, which is drawn to scale.</p>
-          </div>
-          <div class="c-half-r flow">
-            <p class="h4">Modules nest on the same columns</p>
-            <p>A module that lays out its own children uses <code>.subgrid</code>, so its inner blocks sit on the page's columns too: the two fields of a form row are exactly three columns each.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03 Space -->
-    <section class="section" id="space">
-      <div class="container grid">
-        <header class="m-head c-full subgrid">
-          <p class="head-bar c-full"><span class="head-num">03</span><span class="label head-name">Space</span><span class="label head-step">One unit</span></p>
-          <h2 class="h2 c-half-l trim">One unit of eight pixels, eight steps.</h2>
-          <p class="lead deck c-half-r trim">
-            Every space on the page is a step on one scale, and each step has one job. Line heights
-            sit on a 4px baseline, so text and space keep the same rhythm.
-          </p>
-        </header>
-        <div class="split c-full subgrid">
-          <div class="c-half-l ds-space">
-            <div><span>--s1</span><span>8px</span><i style="width: 8px"></i></div>
-            <div><span>--s2</span><span>16px</span><i style="width: 16px"></i></div>
-            <div><span>--s3</span><span>24px</span><i style="width: 24px"></i></div>
-            <div><span>--s4</span><span>32px</span><i style="width: 32px"></i></div>
-            <div><span>--s5</span><span>48px</span><i style="width: 48px"></i></div>
-            <div><span>--s6</span><span>64px</span><i style="width: 64px"></i></div>
-            <div><span>--s7</span><span>96px</span><i style="width: 96px"></i></div>
-            <div><span>--s8</span><span>128px</span><i style="width: 128px"></i></div>
-          </div>
-          <div class="c-half-r ds-scroll">
-            <table class="ds-table">
-              <thead><tr><th>Step</th><th>Its job</th></tr></thead>
-              <tbody>
-                <tr><td>128 · s8</td><td>Above every section rule (96 on a tablet, 80 on a phone)</td></tr>
-                <tr><td>96 · s7</td><td>Between the parts of a section: hour, event, schedule</td></tr>
-                <tr><td>64 · s6</td><td>From a section head to its body; under the head rule</td></tr>
-                <tr><td>48 · s5</td><td>Between blocks inside a module; before actions</td></tr>
-                <tr><td>32 · s4</td><td>From a heading to the text under it</td></tr>
-                <tr><td>24 · s3</td><td>Gutter; between fields</td></tr>
-                <tr><td>16 · s2</td><td>Between paragraphs; inside a slot</td></tr>
-                <tr><td>8 · s1</td><td>From a label to its heading</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 04 Type -->
-    <section class="section" id="type">
-      <div class="container grid">
-        <header class="m-head c-full subgrid">
-          <p class="head-bar c-full"><span class="head-num">04</span><span class="label head-name">Type</span><span class="label head-step">Two faces</span></p>
-          <h2 class="h2 c-half-l trim">A modern sans, and a <em>classic</em> serif.</h2>
-          <p class="lead deck c-half-r trim">
-            Mona Sans carries everything you read and press. Set wide and heavy, it is the block face
-            for headings, labels and the name. EB Garamond appears only where a classic book would use
-            it: one italic word in a title, numerals, a definition, a quotation.
-          </p>
-        </header>
-        <div class="c-full subgrid ds-faces">
-          <div class="c-half-l face-sans">
-            <p class="label">Modern · Mona Sans, variable width and weight</p>
-            <p class="big" aria-hidden="true">Aa</p>
-            <p>Reading text at width 100, weight 400. Headings at width 106 and weight 680; labels at width 112, in capitals. Free, from GitHub, on Google Fonts.</p>
-          </div>
-          <div class="c-half-r face-serif">
-            <p class="label">Classic · EB Garamond, roman and italic</p>
-            <p class="big" aria-hidden="true">Aa</p>
-            <p>Italic for the one accented word of a title, in ember; roman for numerals, the gradient definition and quotations. Never for reading text, never for controls.</p>
-          </div>
-        </div>
-        <div class="c-full ds-block ds-type">
-          <div><p class="meta"><b>Display</b>76 / 80 · 720 · width 100</p><p class="h-display" style="font-size: 56px; line-height: 60px">We share the <em>gradients.</em></p></div>
-          <div><p class="meta"><b>Heading 2</b>48 / 52 · 680 · width 106</p><p class="h2">The backward pass travels badly.</p></div>
-          <div><p class="meta"><b>Heading 3</b>32 / 36 · 680 · width 106</p><p class="h3">Neurosymbolic and verifiable AI</p></div>
-          <div><p class="meta"><b>Heading 4</b>20 / 28 · 620 · width 104</p><p class="h4">Leave your details</p></div>
-          <div><p class="meta"><b>Lead</b>21 / 32 · 400</p><p class="lead">Each month we take one result in machine learning and work through it together.</p></div>
-          <div><p class="meta"><b>Body</b>17 / 28 · 400</p><p>The derivation that has to be redone by hand, the baseline that will not reproduce, the assumption that shows itself only when a method fails.</p></div>
-          <div><p class="meta"><b>Small</b>14 / 20 · 400</p><p class="small">Registration opens with the date.</p></div>
-          <div><p class="meta"><b>Label</b>12 / 16 · 600 · width 112 · capitals</p><p class="label">Session 01 · next</p></div>
-          <div><p class="meta"><b>Quotation</b>EB Garamond 26 / 36</p><p class="quote">The name is the algorithm.</p></div>
-          <div><p class="meta"><b>Mathematics</b>EB Garamond italic</p><p><span class="math">w ← w − η ∂L/∂w</span></p></div>
-          <div><p class="meta"><b>Numerals</b>EB Garamond, lining</p><p><span class="head-num">01</span> &nbsp; <span class="step-n">3</span> &nbsp; <span class="num" style="font-size: 32px">TBA</span></p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 05 Colour -->
-    <section class="section" id="colour">
-      <div class="container grid">
-        <header class="m-head c-full subgrid">
-          <p class="head-bar c-full"><span class="head-num">05</span><span class="label head-name">Colour</span><span class="label head-step">Ink and one signal</span></p>
-          <h2 class="h2 c-half-l trim">Warm ink on paper, and one <em>signal.</em></h2>
-          <p class="lead deck c-half-r trim">
-            Ember means one thing: the backward pass. On the page that is the next action, the
-            current session, and the step that sends corrections back. Everything else is warm ink on
-            paper.
-          </p>
-        </header>
-        <div class="c-full ds-swatches">
-          <div class="ds-swatch"><i style="background: var(--bg)"></i><p><b>--bg</b>#f7f4ee · #110f0d<br>the page</p></div>
-          <div class="ds-swatch"><i style="background: var(--surface)"></i><p><b>--surface</b>#fffdf9 · #191613<br>fields, the calendar</p></div>
-          <div class="ds-swatch"><i style="background: var(--surface-2)"></i><p><b>--surface-2</b>#f0ebe2 · #211d19<br>slots, quiet fills</p></div>
-          <div class="ds-swatch"><i style="background: var(--line)"></i><p><b>--line</b>#e7e0d4 · #2a2520<br>rules inside a module</p></div>
-          <div class="ds-swatch"><i style="background: var(--line-2)"></i><p><b>--line-2</b>#d5cbbb · #3b342d<br>fields, slot edges</p></div>
-          <div class="ds-swatch"><i style="background: var(--ink)"></i><p><b>--ink</b>#1c1813 · #f4eee6<br>headings, section rules</p></div>
-          <div class="ds-swatch"><i style="background: var(--ink-2)"></i><p><b>--ink-2</b>#3a332b · #d6cdc2<br>reading text, 11.3:1</p></div>
-          <div class="ds-swatch"><i style="background: var(--muted)"></i><p><b>--muted</b>#6f665c · #a0968a<br>labels and meta, 5.1:1</p></div>
-          <div class="ds-swatch"><i style="background: var(--ember)"></i><p><b>--ember</b>#c2410c · #ff7a45<br>large type, rules, marks</p></div>
-          <div class="ds-swatch"><i style="background: var(--ember-ink)"></i><p><b>--ember-ink</b>#c2410c · #ff7a45<br>buttons, small accent text, 5.1:1</p></div>
-        </div>
-        <p class="c-full small muted" style="margin-top: var(--s3)">Pairs are light · dark (Ember palette). The theme follows the system until someone chooses with the ◐ button. On an ember fill, text is paper-white in light mode and dark ink in dark mode.</p>
-      </div>
-    </section>
-
-    <!-- 06 Slots -->
-    <section class="section" id="slots">
-      <div class="container grid">
-        <header class="m-head c-full subgrid">
-          <p class="head-bar c-full"><span class="head-num">06</span><span class="label head-name">Slots</span><span class="label head-step">Images, before the images</span></p>
-          <h2 class="h2 c-half-l trim">Every image has a place before it has a picture.</h2>
-          <p class="lead deck c-half-r trim">
-            A slot holds the space an image will take, and says what goes there: its kind, its ratio
-            and its size in pixels, measured live. The picture is made to fit the slot, never the
-            other way round.
-          </p>
-        </header>
-        <div class="split c-full subgrid">
-          <div class="text c-half-l flow trim">
-            <p class="h4">Beside text, the text sets the height</p>
-            <p>
-              A slot in a split stretches to the height of the text beside it. Its ratio is only a
-              floor, chosen a little shorter than the text, so the text decides. The text is trimmed
-              to its cap height and its last baseline, so the two blocks start and end on the same
-              line.
-            </p>
-            <p>
-              This paragraph and the slot beside it are an example: their top and bottom edges meet
-              exactly. Press G to check them against the columns.
-            </p>
-          </div>
-          <div class="media c-half-r">
-            <figure class="ph" data-kind="plate" style="--ratio: 3 / 1">
-              <figcaption class="ph-meta"><span class="ph-id">P0 · Plate, example</span><span class="ph-size">3:1</span></figcaption>
-              <p class="ph-note"><b>A floor of 3:1.</b> This slot is taller than its ratio because the text beside it is.</p>
-            </figure>
-          </div>
-        </div>
-        <div class="c-full ds-block ds-scroll">
-          <table class="ds-table">
-            <thead><tr><th>Kind</th><th>Key</th><th>What it is</th><th>Made by</th></tr></thead>
-            <tbody>
-              <tr><td>F · figure</td><td>ember square</td><td>A figure we compute from a stated model. No caption: its title is its accessible name.</td><td><code>design/figures.py</code></td></tr>
-              <tr><td>P · plate</td><td>ink square</td><td>A public-domain image from the history of learning, with one line of credit under it.</td><td><code>design/plates.py</code></td></tr>
-              <tr><td>E · embed</td><td>open square</td><td>A frame from another service: Luma registration, a calendar, a form.</td><td>The service</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="c-full ds-block ds-scroll">
-          <p class="label ds-sub">The slots on the home page</p>
-          <table class="ds-table">
-            <thead><tr><th>Slot</th><th>Where</th><th>Span</th><th>Ratio</th><th>What goes there</th></tr></thead>
-            <tbody>
-              <tr><td>F0</td><td>Hero</td><td>12</td><td>8:1</td><td>Filled: the gradient field, streamlines into four wells (<code>fig-field.svg</code>)</td></tr>
-              <tr><td>E1</td><td>01 Sessions</td><td>6, right</td><td>4:3 floor</td><td>Filled: the Session 01 poster from Luma, whole on its own paper</td></tr>
-              <tr><td>P1</td><td>02 Introduction</td><td>6, left</td><td>1.6:1</td><td>Filled: Plato's cave, Saenredam, 1604 (<code>assets/plates/plato.jpg</code>)</td></tr>
-              <tr><td>F1</td><td>03 Method</td><td>6, right</td><td>5:4</td><td>Filled: the loop as a wheel (<code>fig-wheel.svg</code>)</td></tr>
-              <tr><td>P2</td><td>04 Notes</td><td>6, left</td><td>1:1</td><td>Filled: Darwin, Notebook B, 1837 (<code>assets/plates/darwin.png</code>)</td></tr>
-              <tr><td>F2</td><td>05 Experiments</td><td>6, right</td><td>3.2:1</td><td>Filled: a sweep of step size against momentum (<code>fig-sweep.svg</code>)</td></tr>
-              <tr><td>Form</td><td>06 Participation</td><td>6, left</td><td>none</td><td>Leave your details: posts to Google Forms once connected</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 07 Modules -->
-    <section class="section" id="modules">
-      <div class="container grid">
-        <header class="m-head c-full subgrid">
-          <p class="head-bar c-full"><span class="head-num">07</span><span class="label head-name">Modules</span><span class="label head-step">Blocks of the page</span></p>
-          <h2 class="h2 c-half-l trim">A few modules, used again and again.</h2>
-          <p class="lead deck c-half-r trim">
-            A module is a block with a fixed structure on the grid. New content goes into an existing
-            module first; a new module is added only when none fits, and then it is added here.
-          </p>
-        </header>
-        <div class="c-full ds-scroll">
-          <table class="ds-table">
-            <thead><tr><th>Module</th><th>Class</th><th>On the grid</th><th>Used in</th></tr></thead>
-            <tbody>
-              <tr><td>Nav</td><td><code>.m-nav</code></td><td>Brand · sections, centred on the page · GitHub, theme, Register. Sticky, 64px.</td><td>Every page</td></tr>
-              <tr><td>Hero</td><td><code>.m-hero</code></td><td>Centred: headline (10), lead (6), actions, facts (quarters), figure (12)</td><td>Top</td></tr>
-              <tr><td>Section head</td><td><code>.m-head</code></td><td>Rule; number, name and step; title (left half) and deck (right half), top-aligned</td><td>Every section</td></tr>
-              <tr><td>Split</td><td><code>.split</code></td><td>Two halves on one row; media alternates sides down the page</td><td>01 to 06</td></tr>
-              <tr><td>Hour</td><td><code>.hour</code></td><td>Three bars to scale: 5 + 4 + 3 columns, one column for five minutes</td><td>01 Sessions</td></tr>
-              <tr><td>Event</td><td><code>.event</code></td><td>Calendar tile, title, details and actions (left) · the session's poster, linked to Luma (right)</td><td>01 Sessions</td></tr>
-              <tr><td>Syllabus</td><td><code>.syllabus</code></td><td>A session's objectives (left) and readings (right); both lists share rows, so item n starts on the same rule on both sides</td><td>01 Sessions</td></tr>
-              <tr><td>Schedule</td><td><code>.schedule</code></td><td>Thirds, one month each; the current one ruled in ember</td><td>01 Sessions</td></tr>
-              <tr><td>Steps</td><td><code>.steps</code></td><td>Five rows: numeral, name, mathematics, what happens</td><td>03 Method</td></tr>
-              <tr><td>Definition</td><td><code>.defn</code></td><td>A dictionary entry in Garamond (8, centred)</td><td>03 Method</td></tr>
-              <tr><td>Note</td><td><code>.note</code></td><td>A note in outline: five parts numbered with §</td><td>04 Notes</td></tr>
-              <tr><td>Entries</td><td><code>.entries</code></td><td>A list of notes or experiments: label, title, status</td><td>05 Experiments</td></tr>
-              <tr><td>Form</td><td><code>.form</code></td><td>A subgrid of the left half; paired fields take three columns each</td><td>06 Participation</td></tr>
-              <tr><td>Ways</td><td><code>.ways</code></td><td>An index of links; its last line sits on the form's last line</td><td>06 Participation</td></tr>
-              <tr><td>Close</td><td><code>.m-cta</code></td><td>Centred, on ember: label, one line, two actions</td><td>Before the footer</td></tr>
-              <tr><td>Footer</td><td><code>.m-footer</code></td><td>Quarters, then a bottom line</td><td>Every page</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 08 Elements -->
-    <section class="section" id="elements">
-      <div class="container grid">
-        <header class="m-head c-full subgrid">
-          <p class="head-bar c-full"><span class="head-num">08</span><span class="label head-name">Elements</span><span class="label head-step">Inside the modules</span></p>
-          <h2 class="h2 c-half-l trim">One primary action in view.</h2>
-          <p class="lead deck c-half-r trim">
-            A view has one ember button, at most. A link that has no address yet is drawn dashed and
-            does nothing, so a placeholder never looks like a broken page.
-          </p>
-        </header>
-        <div class="c-full ds-els">
-          <div>
-            <a class="btn btn-primary" href="#elements">Register for Session 01 <span class="arr" aria-hidden="true">→</span></a>
-            <a class="btn btn-secondary" href="#elements">How the group works</a>
-            <a class="btn btn-primary btn-sm" href="#elements">Register</a>
-            <a class="btn btn-primary is-pending" href="#elements" aria-disabled="true">Register on Luma</a>
-            <a class="link-arrow" href="#elements">How we work, in full</a>
-          </div>
-          <div>
-            <span class="label label--dot">Label with the signal mark</span>
-            <span class="label">Plain label</span>
-            <span class="tag">In preparation</span>
-            <div class="cal" aria-hidden="true"><span class="cal-m">Dec</span><span class="cal-d">TBA</span><span class="cal-y">2026</span></div>
-          </div>
-          <div class="subgrid" style="display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); column-gap: var(--gutter)">
-            <label class="field c-quarter"><span>Name</span><input class="input" type="text" placeholder="Ada Lovelace"></label>
-            <label class="field c-quarter"><span>Email</span><input class="input" type="email" placeholder="ada@example.org"></label>
-            <label class="check c-quarter" style="align-self: end; height: 48px"><input type="checkbox" checked> send gradients</label>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 09 Rules -->
-    <section class="section" id="rules">
-      <div class="container grid">
-        <header class="m-head c-full subgrid">
-          <p class="head-bar c-full"><span class="head-num">09</span><span class="label head-name">Rules</span><span class="label head-step">Writing and setting</span></p>
-          <h2 class="h2 c-half-l trim">How we write, and how we set the page.</h2>
-          <p class="lead deck c-half-r trim">
-            The same rules hold for the site, the notes and the experiments. They are a draft: send a
-            gradient if one of them is wrong.
-          </p>
-        </header>
-        <div class="split c-full subgrid">
-          <div class="c-half-l flow">
-            <p class="h4">How we write</p>
-            <ul class="entries" style="--flow: var(--s3)">
-              <li class="entry"><span class="entry-title">First person plural, plain words.</span><span class="small muted" style="grid-column: 1 / -1">Say what we do and how, as a careful paper would. No slogans, no superlatives.</span></li>
-              <li class="entry"><span class="entry-title">Lead with the question.</span><span class="small muted" style="grid-column: 1 / -1">Then the working, then what changed.</span></li>
-              <li class="entry"><span class="entry-title">One idea a sentence.</span><span class="small muted" style="grid-column: 1 / -1">Prefer a colon to a dash, and a full stop to either.</span></li>
-              <li class="entry"><span class="entry-title">Name what is not yet known.</span><span class="small muted" style="grid-column: 1 / -1">A date, a venue, a topic: say it is to come, instead of filling it with promise.</span></li>
-              <li class="entry"><span class="entry-title">Credit by name.</span><span class="small muted" style="grid-column: 1 / -1">People, plates and sources.</span></li>
-            </ul>
-          </div>
-          <div class="c-half-r flow">
-            <p class="h4">How we set the page</p>
-            <ul class="entries" style="--flow: var(--s3)">
-              <li class="entry"><span class="entry-title">Whole columns only.</span><span class="small muted" style="grid-column: 1 / -1">Every block starts and ends on a column line; spans are centred or mirrored.</span></li>
-              <li class="entry"><span class="entry-title">Edges meet.</span><span class="small muted" style="grid-column: 1 / -1">Blocks side by side share a top line and a bottom line; titles and decks start together.</span></li>
-              <li class="entry"><span class="entry-title">Space from the scale.</span><span class="small muted" style="grid-column: 1 / -1">Every gap is a step of 8px with one job; sections are 128px apart.</span></li>
-              <li class="entry"><span class="entry-title">One signal.</span><span class="small muted" style="grid-column: 1 / -1">Ember marks the backward pass and the next action, nothing else.</span></li>
-              <li class="entry"><span class="entry-title">The slot comes first.</span><span class="small muted" style="grid-column: 1 / -1">An image is made to a slot's measured size; computed figures carry no caption.</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
+      <p>The rules in full, and the steps for a new session, are in <a href="https://github.com/backpropagate-ai/backpropagate-ai.github.io/blob/main/DESIGN.md" target="_blank" rel="noopener noreferrer">DESIGN.md</a>.</p>
     </section>
   </main>
 
-  <footer class="m-footer" data-module="footer">
-    <div class="container grid">
-      <div class="footer-bottom c-full">
-        <p>backpropagate.ai design system, a draft. The rules in full are in <a href="https://github.com/backpropagate-ai/backpropagate-ai.github.io/blob/main/DESIGN.md" target="_blank" rel="noopener noreferrer">DESIGN.md</a>.</p>
-        <p><a href="index.html">Back to the site</a></p>
-      </div>
+  <footer class="foot wrap">
+    <div class="sign">
+      <img src="/assets/logo/logo-landscape.svg" width="156" height="118" alt="" loading="lazy">
+      <p><b>backpropagate.ai</b><br>An open ML research and working group, convened by Prabakaran Chandran and Surya Ganesh.</p>
     </div>
+    <nav class="links" aria-label="Elsewhere">
+      <a href="https://github.com/backpropagate-ai" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://pracha.me/" target="_blank" rel="noopener noreferrer">pracha.me</a>
+      <a href="https://subygan.com/" target="_blank" rel="noopener noreferrer">subygan.com</a>
+      <a href="/design-system.html">Design system</a>
+    </nav>
   </footer>
 </body>
 </html>

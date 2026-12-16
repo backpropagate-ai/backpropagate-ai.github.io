@@ -1,0 +1,47 @@
+name: Share an idea
+description: A question, reference, result or idea for a session, note or experiment.
+title: "Idea: "
+labels: ["idea"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Anything that helps us explore an area further. When a note or an experiment uses your
+        idea, it credits you by name.
+  - type: input
+    id: target
+    attributes:
+      label: For which session, note or experiment?
+      placeholder: "e.g. Session 01, Neurosymbolic and Verifiable AI Systems"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - Question
+        - Paper or reference
+        - Idea for an experiment
+        - Result or reproduction
+        - Counterexample
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What is it, and why does it matter here?
+      description: A few sentences are enough.
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: Links
+      description: Code, data, a proof sketch, or a paper.
+  - type: input
+    id: credit
+    attributes:
+      label: Credit as
+      description: The name or handle to use in the note. Leave empty to use your GitHub handle.

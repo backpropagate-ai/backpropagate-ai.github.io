@@ -12,16 +12,16 @@ The setup: the derivation, the code and the data, enough to reproduce it. Link t
 
 ## Result
 
-What happened, including what broke in the teardown.
+What we found, including what did not work.
 
 ## Open problems
 
 What we would test next. Each one can become an experiment in `experiments/`.
 
-## Gradients
+## Credits
 
-Every gradient this note uses, credited.
+Everyone whose ideas this note uses.
 
-| From | Kind | What changed |
-|---|---|---|
-| name | counterexample | one line |
+| Name | What they brought |
+|---|---|
+| name | one line |
