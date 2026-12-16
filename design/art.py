@@ -179,7 +179,8 @@ SLICES, NX, NY, START = 48, 64, 32, 24
 
 def landscape():
     """The loss of a small network on a flat slice of its weight space. The slice moves through six trained
-    solutions and back to the first. Saved as one grey image, NX x NY values a slice; landscape.js draws it."""
+    solutions and back to the first. Saved as one image, NX x NY values a slice; landscape.js draws it.
+    Each value has 12 bits: the upper 8 in red, the lower 4 in green. With only 8, flat places show steps."""
     from PIL import Image
     r = np.random.default_rng(2)
     X = r.uniform(-1, 1, (72, 2)) * [1.6, 1]
@@ -213,10 +214,11 @@ def landscape():
         V.append(loss(((A + B + C) / 3 + gx[None, :, None] * 1.8 * p + gy[:, None, None] * .9 * q).reshape(-1, S.shape[1])).reshape(NY, NX))
     V = np.array(V)
     lo, hi = np.quantile(V, [.004, .996])
-    V8 = np.round(np.clip((V - lo) / (hi - lo), 0, 1) * 255).astype(np.uint8)
-    Image.fromarray(V8.reshape(SLICES * NY, NX)).save(OUT / "landscape.png", optimize=True)
-    V8 = V8 / 255
-    levels, colours = fine_bands(np.quantile(V8, np.linspace(.035, .965, 10)), width=.20)
+    V = np.round(np.clip((V - lo) / (hi - lo), 0, 1) * 4095).astype(np.uint16)
+    flat = V.reshape(SLICES * NY, NX)
+    Image.fromarray(np.stack([flat >> 4, flat & 15, flat * 0], -1).astype(np.uint8)).save(OUT / "landscape.png", optimize=True)
+    V = V / 4095
+    levels, colours = fine_bands(np.quantile(V, np.linspace(.035, .965, 10)), width=.20)
 
     def smooth(Z, n, axis):                                            # the same cubic B-spline as the shader
         s = (np.arange(n) + .5) / n * Z.shape[axis] - .5
@@ -225,7 +227,7 @@ def landscape():
         w = np.stack([(1 - u) ** 3, 4 - 6 * u ** 2 + 3 * u ** 3, 1 + 3 * u + 3 * u ** 2 - 3 * u ** 3, u ** 3]) / 6
         return sum(np.take(Z, np.clip(i + j - 1, 0, Z.shape[axis] - 1), axis) * (w[j][:, None] if axis == 0 else w[j]) for j in range(4))
 
-    first = (V8[START - 1] + 4 * V8[START] + V8[START + 1]) / 6
+    first = (V[START - 1] + 4 * V[START] + V[START + 1]) / 6
     (OUT / "landscape.svg").write_text(svg(smooth(smooth(first, 204, 0), 420, 1), 1240, 602, levels, colours))
     print("  for landscape.js:  LEVELS =", [round(float(x), 4) for x in levels])
     print("                     COLOURS =", colours)

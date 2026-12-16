@@ -1,11 +1,12 @@
 // The header: a loss landscape that keeps moving.
 // assets/art/landscape.png holds 48 slices of a real loss surface, 64 x 32 values each (design/art.py).
+// A value is 12 bits: the upper 8 in red, the lower 4 in green.
 // This joins the slices smoothly and cuts the result into flat bands. If it cannot run, the still picture stays.
 (function () {
   var box = document.querySelector("[data-landscape]"), button = document.querySelector("[data-pause]");
   if (!box) return;
   var SLICES = 48, W = 64, H = 32, START = 24, SECONDS = 130;                        // one full round
-  var LEVELS = [.2392, .3569, .3663, .4039, .4471, .4557, .4941, .549, .5592, .6, .6627, .6753, .749, .8902];
+  var LEVELS = [.2398, .3551, .3646, .4027, .4488, .4581, .4952, .547, .5574, .6012, .6645, .6771, .7497, .8906];
   var COLOURS = ["powder", "pistachio", "butter", "celadon", "butter", "celadon", "ivory", "powder", "butter", "pistachio", "celadon", "powder", "butter", "ivory", "powder"];
   var still = matchMedia("(prefers-reduced-motion: reduce)"), night = matchMedia("(prefers-color-scheme: dark)");
   var canvas = document.createElement("canvas"), gl = canvas.getContext("webgl2", { antialias: false, alpha: false });
@@ -15,12 +16,13 @@
   var vertex = "#version 300 es\nin vec2 p; void main() { gl_Position = vec4(p, 0, 1); }";
   var fragment = `#version 300 es
   precision highp float;
-  uniform sampler2D z; uniform vec2 size; uniform float level[${LEVELS.length}]; uniform vec3 colour[${COLOURS.length}]; out vec4 result;
-  float height(vec2 uv) {                                  // cubic B-spline, from four linear samples
-    vec2 n = vec2(${W}., ${H}.), s = uv * n - .5, i = floor(s), f = s - i, f2 = f * f, f3 = f2 * f;
-    vec2 a = (1. - f) * (1. - f) * (1. - f) / 6., b = (4. - 6. * f2 + 3. * f3) / 6., c = (1. + 3. * f + 3. * f2 - 3. * f3) / 6., d = f3 / 6.;
-    vec2 l = a + b, r = c + d, p = (i - .5 + b / l) / n, q = (i + 1.5 + d / r) / n;
-    return l.y * (l.x * texture(z, p).r + r.x * texture(z, vec2(q.x, p.y)).r) + r.y * (l.x * texture(z, vec2(p.x, q.y)).r + r.x * texture(z, q).r);
+  uniform highp sampler2D z; uniform vec2 size; uniform float level[${LEVELS.length}]; uniform vec3 colour[${COLOURS.length}]; out vec4 result;
+  vec4 weights(float f) { float g = 1. - f; return vec4(g * g * g, 4. - 6. * f * f + 3. * f * f * f, 4. - 6. * g * g + 3. * g * g * g, f * f * f) / 6.; }
+  float height(vec2 uv) {                                  // cubic B-spline over the 16 nearest values
+    vec2 s = uv * vec2(${W}., ${H}.) - .5, i = floor(s); vec4 x = weights(s.x - i.x), y = weights(s.y - i.y); float h = 0.;
+    for (int b = 0; b < 4; b++) for (int a = 0; a < 4; a++)
+      h += x[a] * y[b] * texelFetch(z, clamp(ivec2(i) + ivec2(a - 1, b - 1), ivec2(0), ivec2(${W - 1}, ${H - 1})), 0).r;
+    return h;
   }
   void main() {
     vec2 x = vec2(gl_FragCoord.x, size.y - gl_FragCoord.y) - size * .5;
@@ -39,7 +41,7 @@
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-    [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (p) { gl.texParameteri(gl.TEXTURE_2D, p[0], p[1]); });
+    [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(function (p) { gl.texParameteri(gl.TEXTURE_2D, p[0], p[1]); });
     gl.uniform1fv(gl.getUniformLocation(program, "level"), LEVELS);
     size = gl.getUniformLocation(program, "size"); colours = gl.getUniformLocation(program, "colour");
     return true;
@@ -52,8 +54,8 @@
   function draw() {
     var i = Math.floor(at), f = at - i, w = [(1 - f) * (1 - f) * (1 - f) / 6, (4 - 6 * f * f + 3 * f * f * f) / 6, (1 + 3 * f + 3 * f * f - 3 * f * f * f) / 6, f * f * f / 6];
     var o = [0, 1, 2, 3].map(function (j) { return ((i + j - 1 + SLICES) % SLICES) * W * H; });
-    for (var n = 0; n < W * H; n++) slice[n] = (w[0] * data[o[0] + n] + w[1] * data[o[1] + n] + w[2] * data[o[2] + n] + w[3] * data[o[3] + n]) / 255;
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, W, H, 0, gl.RED, gl.FLOAT, slice); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    for (var n = 0; n < W * H; n++) slice[n] = (w[0] * data[o[0] + n] + w[1] * data[o[1] + n] + w[2] * data[o[2] + n] + w[3] * data[o[3] + n]);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R32F, W, H, 0, gl.RED, gl.FLOAT, slice); gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
   function resize() {
     var d = Math.min(2, devicePixelRatio || 1), w = Math.round(box.clientWidth * d), h = Math.round(box.clientHeight * d);
@@ -74,8 +76,8 @@
   image.onload = function () {
     var copy = document.createElement("canvas"), c = copy.getContext("2d", { willReadFrequently: true });
     copy.width = W; copy.height = SLICES * H; c.drawImage(image, 0, 0);
-    var pixels = c.getImageData(0, 0, W, SLICES * H).data; data = new Uint8Array(W * H * SLICES);
-    for (var i = 0; i < data.length; i++) data[i] = pixels[i * 4];
+    var pixels = c.getImageData(0, 0, W, SLICES * H).data; data = new Float32Array(W * H * SLICES);
+    for (var i = 0; i < data.length; i++) data[i] = (pixels[i * 4] * 16 + pixels[i * 4 + 1]) / 4095;
     if (!setup()) return;
     box.appendChild(canvas); button.hidden = false; paintColours(); resize();
     new ResizeObserver(resize).observe(box);
