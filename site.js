@@ -7,7 +7,7 @@
     menu.addEventListener("click", function (e) { if (e.target.closest("a")) show(false); });
     document.addEventListener("click", function (e) { if (!menu.hidden && !e.target.closest(".bar")) show(false); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { show(false); open.focus(); } });
-    matchMedia("(min-width: 1101px)").addEventListener("change", function () { show(false); });
+    matchMedia("(min-width: 1181px)").addEventListener("change", function () { show(false); });
   }
 
   var links = [].slice.call(document.querySelectorAll('.bar .links a[href^="#"]'));

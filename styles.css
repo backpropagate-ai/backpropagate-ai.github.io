@@ -110,7 +110,7 @@ p a:hover, dd a:hover, li a:hover { text-decoration-thickness: 3px; }
 .brand svg { width: 42px; height: auto; }
 .brand span span { color: var(--accent); }
 .links { display: flex; align-items: center; gap: 2px; }
-.links a { padding: 10px 15px; border-radius: 99px; color: var(--ink); font-size: 14.5px; line-height: 20px; font-weight: 520; text-decoration: none; transition: background-color .15s; }
+.links a { padding: 10px 15px; border-radius: 99px; color: var(--ink); font-size: 14.5px; line-height: 20px; font-weight: 520; text-decoration: none; white-space: nowrap; transition: background-color .15s; }
 .links a:hover { background: var(--card); }
 .links a[aria-current="true"] { background: var(--pistachio); color: var(--on-art); }
 .bar-end { display: flex; align-items: center; margin-right: -12px; }
@@ -189,7 +189,7 @@ p a:hover, dd a:hover, li a:hover { text-decoration-thickness: 3px; }
 .month > li { grid-template-columns: 34px 7fr 2fr 3fr; column-gap: 24px; }
 .note-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
 .note .numbered { margin-top: 16px; }
-.ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.ways { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 40px; }
 
 /* 9 · Footer ------------------------------------------------------------------------------------- */
 .foot { display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; margin-top: var(--section); padding-bottom: 56px; font-size: 15px; line-height: 24px; }
@@ -199,10 +199,12 @@ p a:hover, dd a:hover, li a:hover { text-decoration-thickness: 3px; }
 .foot .links { flex-wrap: wrap; margin-right: -15px; }
 
 /* 10 · Sizes -------------------------------------------------------------------------------------- */
-@media (max-width: 1100px) {
-  :root { --section: 104px; --margin: 40px; }
+@media (max-width: 1180px) {
   .bar .links { display: none; }
   .menu-btn { display: grid; }
+}
+@media (max-width: 1100px) {
+  :root { --section: 104px; --margin: 40px; }
   .open { grid-template-columns: 5fr 7fr; column-gap: 40px; }
   h2 { font-size: 34px; line-height: 43px; }
   .event { grid-template-columns: 1fr 1fr; gap: 36px; padding: 36px; }
