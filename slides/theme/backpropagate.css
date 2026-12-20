@@ -1,0 +1,259 @@
+/* @theme backpropagate */
+/* @size 16:9 1920px 1080px */
+
+/* The slides of backpropagate.ai, from DESIGN.md in the site's repository.
+   One rule for the pictures (the site's design/art.py), quiet everything else, one radius for the shapes.
+   1 Fonts · 2 Tokens · 3 Slide · 4 Type · 5 Header, footer, page · 6 Cards and columns · 7 Tables
+   8 Code and formulas · 9 Figures and pictures · 10 Cover and dividers · 11 Small parts */
+
+/* 1 · Fonts: kept in fonts/, so the slides build and show without a network ------------------------ */
+@font-face { font-family: "Unbounded"; src: url("fonts/Unbounded.ttf") format("truetype"); font-weight: 200 900; font-display: block; }
+@font-face { font-family: "Mona Sans"; src: url("fonts/MonaSans.ttf") format("truetype"); font-weight: 200 900; font-stretch: 75% 125%; font-display: block; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/JetBrainsMono.ttf") format("truetype"); font-weight: 100 800; font-display: block; }
+
+/* 2 · Tokens: the day values of DESIGN.md ------------------------------------------------------------ */
+:root, section {
+  --bg: #ffffff;        /* the page */
+  --card: #f4f7ec;      /* quiet surfaces */
+  --ink: #0d3b38;       /* headings */
+  --text: #3b5956;      /* reading text */
+  --quiet: #587471;     /* secondary text */
+  --powder: #c6e3f7;    /* pictures */
+  --pistachio: #ddefb4; /* pictures, tags, the current section */
+  --celadon: #a0dcbb;   /* pictures */
+  --butter: #fbe48a;    /* pictures, the one highlighted card in a row */
+  --ivory: #fff9e0;     /* pictures, the back of a card */
+  --on-art: #0d3b38;    /* text on any of the five */
+  --r: 28px;            /* every picture and card */
+  --gap: 24px;          /* the gutter: between columns, cards and rows */
+  /* The grid: 120px margins on every side, so content is 1680 x 840; twelve columns of 118px with 24px gutters.
+     A block spans whole columns: span n is n * 118 + (n - 1) * 24 px (1: 118, 2: 260, 3: 402, 4: 544, 6: 828, 12: 1680). */
+  --sans: "Mona Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --block: "Unbounded", "Mona Sans", ui-sans-serif, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+/* 3 · Slide ------------------------------------------------------------------------------------------ */
+section {
+  width: 1920px; height: 1080px; box-sizing: border-box;
+  padding: 120px;
+  background: var(--bg); color: var(--text);
+  font: 400 32px/46px var(--sans);
+  display: flex; flex-direction: column; justify-content: flex-start; gap: 0;
+  -webkit-font-smoothing: antialiased;
+}
+section > * { margin: 0; }
+section *, section *::before, section *::after { box-sizing: border-box; }
+section > * + * { margin-top: var(--gap); }
+section > h2 + * { margin-top: 32px; }
+
+/* 4 · Type: Unbounded for headings and numerals, Mona Sans for everything else, no italics ---------- */
+h1, h2, h3, h4 { font-family: var(--block); color: var(--ink); margin: 0; text-wrap: balance; }
+h1 { font-size: 112px; line-height: 1.04; font-weight: 700; letter-spacing: -.05em; }
+h2 { font-size: 56px; line-height: 66px; font-weight: 700; letter-spacing: -.035em; max-width: 1538px; }                 /* 11 columns */
+h3 { font-size: 30px; line-height: 40px; font-weight: 600; letter-spacing: -.03em; }
+h4 { font-size: 24px; line-height: 32px; font-weight: 600; letter-spacing: -.02em; }
+p, li, td, th, dd, dt { text-wrap: pretty; }
+p { margin: 0; }
+b, strong { color: var(--ink); font-weight: 650; }
+em, i { font-style: normal; color: var(--ink); }           /* no italics; titles of works keep <cite> */
+cite { font-style: italic; }
+a { color: var(--ink); font-weight: 560; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+mark { background: var(--butter); color: var(--on-art); padding: 0 .2em; border-radius: 8px; }
+.lead { font-size: 36px; line-height: 50px; max-width: 1396px; }   /* 10 columns */
+.small, .small p, .small li { font-size: 26px; line-height: 36px; }
+.tiny, .tiny p, .tiny li { font-size: 22px; line-height: 30px; }
+.quiet { color: var(--quiet); }
+.ink { color: var(--ink); }
+.label { font-family: var(--block); font-size: 26px; line-height: 34px; font-weight: 600; letter-spacing: -.02em; color: var(--ink); }
+
+ul, ol { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; }
+ul > li { position: relative; padding-left: 36px; }
+ul > li::before { content: ""; position: absolute; left: 4px; top: 18px; width: 11px; height: 11px; border-radius: 50%; background: var(--ink); }
+ol { counter-reset: item; }
+ol > li { position: relative; padding-left: 56px; counter-increment: item; }
+ol > li::before { content: counter(item); position: absolute; left: 0; top: 0; font: 600 28px/46px var(--block); color: var(--ink); letter-spacing: -.03em; }
+li > ul, li > ol { margin-top: 10px; }
+
+/* 5 · Header (the current section, as a tag), footer (the source), page number --------------------- */
+header {
+  position: absolute; left: 120px; top: 52px; margin: 0;
+  padding: 0 22px; border-radius: 99px; background: var(--pistachio); color: var(--on-art);
+  font: 600 22px/44px var(--sans); white-space: nowrap;
+}
+header:empty { display: none; }
+footer {
+  position: absolute; left: 120px; bottom: 46px; width: 1396px; margin: 0;
+  font: 400 22px/30px var(--sans); color: var(--quiet);
+}
+footer a { color: var(--quiet); font-weight: 400; }
+section::after {
+  position: absolute; right: 120px; bottom: 46px; margin: 0; padding: 0; width: auto; height: auto;
+  font: 400 22px/30px var(--sans); color: var(--quiet);
+}
+section[data-marpit-pagination]::after { content: attr(data-marpit-pagination); }
+
+/* 6 · Cards and columns ------------------------------------------------------------------------------ */
+.cols { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--gap); align-items: stretch; }
+.cols.top { align-items: start; }
+.cols.mid { align-items: center; }
+.c8-4, .c4-8, .c7-5, .c5-7, .c9-3, .c3-9, .c2-1, .c1-2, .c3-2, .c2-3 { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-flow: row; }
+.c8-4 > :nth-child(odd), .c2-1 > :nth-child(odd) { grid-column: span 8; }  .c8-4 > :nth-child(even), .c2-1 > :nth-child(even) { grid-column: span 4; }
+.c4-8 > :nth-child(odd), .c1-2 > :nth-child(odd) { grid-column: span 4; }  .c4-8 > :nth-child(even), .c1-2 > :nth-child(even) { grid-column: span 8; }
+.c7-5 > :nth-child(odd), .c3-2 > :nth-child(odd) { grid-column: span 7; }  .c7-5 > :nth-child(even), .c3-2 > :nth-child(even) { grid-column: span 5; }
+.c5-7 > :nth-child(odd), .c2-3 > :nth-child(odd) { grid-column: span 5; }  .c5-7 > :nth-child(even), .c2-3 > :nth-child(even) { grid-column: span 7; }
+.c9-3 > :nth-child(odd) { grid-column: span 9; }  .c9-3 > :nth-child(even) { grid-column: span 3; }
+.c3-9 > :nth-child(odd) { grid-column: span 3; }  .c3-9 > :nth-child(even) { grid-column: span 9; }
+
+/* The grid itself, for layouts that need it: .g12 with children .s1 to .s12 (span) and .at1 to .at12 (start column) */
+.g12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: stretch; }
+.g12 > * { margin: 0 !important; min-width: 0; }
+.s1 { grid-column-end: span 1; } .s2 { grid-column-end: span 2; } .s3 { grid-column-end: span 3; } .s4 { grid-column-end: span 4; }
+.s5 { grid-column-end: span 5; } .s6 { grid-column-end: span 6; } .s7 { grid-column-end: span 7; } .s8 { grid-column-end: span 8; }
+.s9 { grid-column-end: span 9; } .s10 { grid-column-end: span 10; } .s11 { grid-column-end: span 11; } .s12 { grid-column-end: span 12; }
+.at1 { grid-column-start: 1; } .at2 { grid-column-start: 2; } .at3 { grid-column-start: 3; } .at4 { grid-column-start: 4; }
+.at5 { grid-column-start: 5; } .at6 { grid-column-start: 6; } .at7 { grid-column-start: 7; } .at8 { grid-column-start: 8; }
+.at9 { grid-column-start: 9; } .at10 { grid-column-start: 10; } .at11 { grid-column-start: 11; } .at12 { grid-column-start: 12; }
+.g12 > img, .g12 > p > img { width: 100%; }
+.g12 > .art { height: 100%; object-fit: cover; border-radius: var(--r); }
+.stack { display: flex; flex-direction: column; gap: var(--gap); min-width: 0; }
+.stack > *, .card > * { margin: 0; }
+.grow { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+.fill-rest { flex: 1; min-height: 0; }
+
+.card { padding: 32px 40px 36px; border-radius: var(--r); background: var(--card); display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.card.hi { background: var(--butter); color: var(--on-art); }   /* the one highlighted card in a row */
+.card.back { background: var(--ivory); color: var(--on-art); }  /* the back of a card: how a result was made */
+.card.hi b, .card.hi strong, .card.hi .label, .card.back .label { color: var(--on-art); }
+.card.plain { background: none; padding: 0; }
+.card pre, .card .MathJax { margin: 0; }
+:where(.card) > p, :where(.card) > ul, :where(.card) > ol { font-size: 28px; line-height: 40px; }
+.card > .small { font-size: 24px; line-height: 34px; }
+
+.tag { display: inline-block; padding: 0 18px; border-radius: 99px; background: var(--pistachio); color: var(--on-art); font: 600 22px/40px var(--sans); white-space: nowrap; }
+.tags { display: flex; flex-wrap: wrap; gap: 12px; }
+.tags > p { padding: 0 22px; border-radius: 99px; background: var(--pistachio); color: var(--on-art); font: 600 26px/52px var(--sans); white-space: nowrap; margin: 0; }
+
+.stat { font: 700 56px/64px var(--block); color: var(--ink); letter-spacing: -.04em; white-space: nowrap; }
+.big { font: 700 104px/110px var(--block); color: var(--ink); letter-spacing: -.05em; white-space: nowrap; }
+.card.hi .stat, .card.hi .big { color: var(--on-art); }
+
+/* 7 · Tables: no rules; rows sit on quiet bands with the one radius ---------------------------------- */
+table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 26px; line-height: 36px; color: var(--text); }
+th { text-align: left; vertical-align: bottom; padding: 0 22px 12px; font-weight: 650; color: var(--ink); background: none; }
+td { text-align: left; vertical-align: top; padding: 13px 22px; background: none; }
+tbody tr:nth-child(odd) td, table:not(:has(thead)) tr:nth-child(even) td { background: var(--card); }
+table:not(:has(thead)) tr:first-child td { background: none; }
+tr td:first-child { border-radius: var(--r) 0 0 var(--r); }
+tr td:last-child { border-radius: 0 var(--r) var(--r) 0; }
+tr td:only-child { border-radius: var(--r); }
+tr.hi td { background: var(--butter) !important; color: var(--on-art); font-weight: 600; }
+td b, td strong { color: var(--ink); }
+table.small, .small table { font-size: 24px; line-height: 32px; }
+table.small td, .small table td { padding: 9px 20px; }
+.small table th { padding-bottom: 10px; }
+
+/* 8 · Code and formulas ------------------------------------------------------------------------------ */
+pre, code { font-family: var(--mono); font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }
+pre { margin: 0; padding: 26px 34px; border-radius: var(--r); background: var(--card); color: var(--ink); font-size: 24px; line-height: 36px; white-space: pre; overflow: hidden; }
+pre code { font: inherit; background: none; padding: 0; color: inherit; }
+:not(pre) > code { font-size: .86em; padding: .08em .4em; border-radius: 10px; background: var(--card); color: var(--ink); }
+.card :not(pre) > code { background: var(--bg); }
+.card pre { background: var(--bg); }
+.card.hi pre, .card.back pre { background: var(--bg); }
+/* Syntax: weight and two inks, nothing louder */
+.hljs-keyword, .hljs-built_in, .hljs-literal, .hljs-meta { color: var(--ink); font-weight: 700; }
+.hljs-title, .hljs-title.function_, .hljs-function .hljs-title { color: var(--ink); font-weight: 700; }
+.hljs-string, .hljs-number, .hljs-params, .hljs-attr, .hljs-variable { color: var(--text); }
+.hljs-comment, .hljs-quote { color: var(--quiet); }
+pre.small { font-size: 21px; line-height: 31px; padding: 22px 30px; }
+
+/* MathJax writes every formula as SVG in currentColor; display formulas sit in the ink */
+mjx-container { color: var(--ink); }
+mjx-container[display="true"] { display: block; margin: 0 !important; text-align: left !important; }
+section > mjx-container[display="true"], section > p > mjx-container[display="true"] { margin: 8px 0 !important; }
+.math-center mjx-container[display="true"] { text-align: center !important; }
+.eqs { display: flex; flex-direction: column; gap: 10px; }
+
+/* 9 · Figures (LaTeX and SVG) and pictures (the site's art) ----------------------------------------- */
+img { display: block; max-width: 100%; }
+.fig { display: flex; justify-content: center; align-items: center; min-height: 0; }
+.fig img { max-height: 100%; width: auto; height: auto; }
+img.w-full { width: 100%; height: auto; }
+.art { border-radius: var(--r); object-fit: cover; }
+p:not(.fig):has(> img:only-child) { display: contents; }
+.fig img { align-self: center; flex: none; }
+
+/* 10 · Cover and dividers ---------------------------------------------------------------------------- */
+section.cover { padding: 48px; }
+section.cover::after { display: none; }
+section.cover .picture { position: absolute; inset: 48px; width: 1824px; height: 984px; border-radius: var(--r); object-fit: cover; }
+section.cover .words { position: absolute; left: 120px; top: 120px; right: 120px; display: flex; flex-direction: column; gap: 0; margin: 0; }
+section.cover .words > * { margin: 0; }
+section.cover .words h3 { font-size: 44px; line-height: 56px; font-weight: 600; color: var(--on-art); }
+section.cover .words h1 { margin-top: 20px; font-size: 132px; line-height: 1.06; font-weight: 800; letter-spacing: -.05em; color: var(--on-art); }
+section.cover .plates { position: absolute; left: 120px; bottom: 120px; display: flex; gap: 16px; align-items: center; margin: 0; }
+section.cover .plates > * { margin: 0; }
+section.cover .plate { padding: 0 30px; border-radius: 99px; background: var(--bg); color: var(--on-art); font: 600 28px/64px var(--sans); white-space: nowrap; }
+section.cover .plate img { height: 34px; margin: 15px 0; }
+
+section.divider { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: stretch; padding: 120px; }
+section.divider::after { display: none; }
+section.divider > * { margin: 0; }
+section.divider > img { grid-column: 1 / span 6; grid-row: 1; width: 100%; height: 840px; border-radius: var(--r); object-fit: cover; }
+section.divider > .side { grid-column: 8 / span 5; grid-row: 1; }
+section.divider .side { display: flex; flex-direction: column; justify-content: flex-end; gap: 0; }
+section.divider .side > * { margin: 0; }
+section.divider .part { font: 700 160px/1 var(--block); letter-spacing: -.05em; color: var(--ink); }
+section.divider h1 { margin-top: 40px; font-size: 76px; line-height: 1.08; font-weight: 700; }
+section.divider .when { margin-top: 24px; color: var(--quiet); }
+section.divider .tags { margin-top: 44px; }
+section.divider .tags > p { font-size: 22px; line-height: 44px; padding: 0 18px; }
+
+section.center { justify-content: center; }
+section.center h2 { max-width: 1500px; }
+
+/* 11 · Small parts ------------------------------------------------------------------------------------ */
+/* Bars: a magnitude on a quiet track, the value in ink beside it */
+.bars { display: flex; flex-direction: column; gap: 14px; }
+.bars .row { display: flex; align-items: center; gap: 28px; }
+.bars .what { width: 140px; font-size: 26px; line-height: 34px; color: var(--quiet); text-align: right; }
+.bars .track { flex: 1; max-width: 860px; height: 52px; border-radius: 0 var(--r) var(--r) 0; background: var(--card); display: flex; }
+.bars .fill { height: 52px; border-radius: 0 var(--r) var(--r) 0; background: var(--celadon); }
+.bars .fill.hi { background: var(--butter); }
+.bars .val { min-width: 160px; font: 700 40px/48px var(--block); letter-spacing: -.03em; color: var(--ink); white-space: nowrap; }
+
+/* Dots: a grid of points; the chosen ones in ink */
+.dots { display: grid; gap: 18px; }
+.dot { width: 64px; height: 64px; border-radius: 50%; background: var(--card); }
+.dot.on { background: var(--ink); }
+
+/* Numbered steps in a plan */
+.steps { display: flex; flex-direction: column; gap: 16px; }
+.steps .step { display: grid; grid-template-columns: 118px minmax(0, 1fr) 260px; align-items: center; column-gap: var(--gap); }
+.steps .step > * { margin: 0; }
+.steps .no { width: 88px; height: 88px; border-radius: var(--r); background: var(--card); display: grid; place-items: center; font: 700 36px/1 var(--block); color: var(--ink); letter-spacing: -.03em; }
+.steps .step.hi .no { background: var(--butter); }
+.steps .mins { text-align: right; font-weight: 650; color: var(--ink); }
+
+.refs { display: flex; flex-direction: column; gap: 12px; }
+.refs li { font-size: 26px; line-height: 36px; }
+
+/* Definitions in a row: a name, a formula, a sentence */
+.defs { display: grid; grid-template-columns: 260px 686px minmax(0, 1fr); align-items: center; column-gap: var(--gap); row-gap: 10px; }
+.defs > * { margin: 0 !important; }
+.defs mjx-container[display="true"] { margin: 0 !important; }
+
+/* A card whose text is the smaller size, and a card whose code is the smaller size */
+.card.small > p, .card.small li { font-size: 24px; line-height: 34px; }
+.card.small > ul { gap: 6px; }
+.card.small > ul > li::before { top: 14px; width: 9px; height: 9px; }
+.tight pre { font-size: 20px; line-height: 30px; padding: 20px 26px; }
+
+/* Steps without minutes: the text takes the rest of the row */
+.steps .step:not(:has(.mins)) { grid-template-columns: 118px minmax(0, 1fr); }
+.steps .step > div > p { margin: 0; }
+.steps.roomy { flex: 1; justify-content: space-evenly; gap: 0; }
+
+/* The first slide of a two-slide reveal: the part to come is hidden but keeps its place */
+.later { visibility: hidden; }

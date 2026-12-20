@@ -1,0 +1,12 @@
+{
+  "name": "backpropagate-slides",
+  "private": true,
+  "description": "Session slides for backpropagate.ai: Marp for the slides, LaTeX for the formulas and figures, SVG for every picture",
+  "scripts": {
+    "build": "make",
+    "serve": "marp --server --config marp.config.mjs ."
+  },
+  "devDependencies": {
+    "@marp-team/marp-cli": "4.5.1"
+  }
+}
