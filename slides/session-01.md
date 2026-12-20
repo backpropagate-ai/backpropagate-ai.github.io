@@ -144,17 +144,68 @@ Say who this is for: no background in logic or formal methods is needed.
 <p class="when">Section 1 · who we are, and why</p>
 
 <div class="tags">
+<p>How we see AI</p>
 <p>What the group is</p>
 <p>Why we are building it</p>
 <p>An ecosystem of flywheels</p>
 <p>What we do each month</p>
-<p>Two project threads</p>
+<p>Two threads, open to more</p>
 <p>How to work with us</p>
 </div>
 </div>
 
 <!--
-Section 1: the group. Seven slides, about eight minutes.
+Section 1: the group. Eight slides, about eight minutes: how we see AI, who we are, why, how it works, what we focus on, and how to join.
+-->
+
+---
+
+<!-- _header: "Section 1 · backpropagate.ai" -->
+
+## AI as a medium for solving problems
+
+<p class="lead wide">We do not study AI to keep up with trends, or only to prepare for the job market. We treat it as a medium: a new way to solve problems, including critical ones, and a more effective way to solve old ones.</p>
+
+<div class="cols why">
+
+<div class="card hi">
+
+<p class="no">1</p>
+
+### Problems first
+
+We start from a problem that matters, and ask what AI makes possible: a new way to solve it, or a better one.
+
+</div>
+
+<div class="card">
+
+<p class="no">2</p>
+
+### Anyone, at a feasible scale
+
+Everyone can take part with the time and compute they have. We choose questions that a laptop, a free notebook or a few cloud credits can answer.
+
+</div>
+
+<div class="card">
+
+<p class="no">3</p>
+
+### Open-ended
+
+Our two threads are where we start, not a fence. New ideas, areas and threads are welcome: we want to see what is possible.
+
+</div>
+
+</div>
+
+<!--
+1.5 minutes. How we see AI, before anything else.
+
+This group is not about following AI news, and it is not only about getting ready for the job market. We see AI as a medium: a new way to solve problems, including critical ones, and a more effective way to solve problems we already have.
+
+Three things follow. We start from the problem. Anyone can take part, at a scale that works for them: a laptop, a free notebook, a few credits. And we keep it open-ended: the threads you will see in a minute are a starting point, not a limit.
 -->
 
 ---
@@ -240,7 +291,7 @@ Each session and workshop improves our understanding a little, brings in other p
 </div>
 
 <!--
-2 minutes. Three reasons.
+1.5 minutes. Three reasons.
 
 First, end to end. Learning, research, applied research and building usually happen in different places. We put them together, because each one improves the others.
 
@@ -277,7 +328,7 @@ Compute credits, infrastructure, or a real problem from your field. We are worki
 </div>
 
 <!--
-1.5 minutes. This is how we think the group grows: not one loop, but three that drive each other.
+1 minute. This is how we think the group grows: not one loop, but three that drive each other.
 
 Learn: sessions and workshops, learning together. Build: project threads, applied research, open source, working together. Grow: more people, from any background, and partners and patrons.
 
@@ -316,10 +367,10 @@ We are at the start of this. Our part as convenors is to coordinate and to lead,
 
 </div>
 
-<p class="quiet">The two threads we start with are on the next two slides. Today’s session belongs to the first.</p>
+<p class="quiet">The two threads we start with are on the next two slides, and they are open: new threads come from new ideas. Today’s session belongs to the first.</p>
 
 <!--
-1 minute. Each month has two kinds of activity.
+0.5 minutes. Each month has two kinds of activity.
 
 Learning: one or two sessions or workshops. A session like today’s explains one topic from the foundations. A workshop is hands-on: we build and run something together.
 
@@ -383,9 +434,9 @@ Six areas sit in it. Post-training, small models and data are about building. Ne
 </div>
 
 <!--
-1 minute. The second thread is about use: how research reaches the people who can use it.
+0.5 minutes. The second thread is about use: how research reaches the people who can use it.
 
-More open source: models, code and data that anyone can run and study. Then applications: critical domains such as legal, health care and defence, where errors are costly; knowledge work; and the futures of more general AI. These are starting points; members can propose others.
+More open source: models, code and data that anyone can run and study. Then applications: critical domains such as legal, health care and defence, where errors are costly; knowledge work; and the futures of more general AI. These are starting points, and so are both threads: members can propose new ones.
 -->
 
 ---
@@ -428,7 +479,7 @@ Sessions are timed for both: today at 8:30 pm ET on Sunday, and 7:00 am IST on M
 </div>
 
 <!--
-1.5 minutes. Four ways to work with us, from the lightest to the most involved. Learn: come to sessions and workshops. Build: join a project thread and take one small task. Lead: present, run a workshop or maintain a project. Support: as a partner or patron.
+1 minute. Four ways to work with us, from the lightest to the most involved. Learn: come to sessions and workshops. Build: join a project thread and take one small task. Lead: present, run a workshop or maintain a project. Support: as a partner or patron.
 
 What makes it work is consistency: small steps, a steady rhythm, and something visible at the end of each: a note, code or a result. Every contribution is credited by name.
 
