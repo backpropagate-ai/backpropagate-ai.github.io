@@ -373,9 +373,9 @@ Six areas sit in it. Post-training, small models and data are about building. Ne
 
 <div class="topics">
 <div class="topic wide"><p class="label">More open source</p><p class="small">Open models, code and data that anyone can run, study and change.</p></div>
-<div class="topic"><p class="label">AI for science</p><p class="small">Models and methods that help scientists find, test and explain results.</p></div>
-<div class="topic"><p class="label">AI for climate</p><p class="small">Work on climate and energy, where data is large and errors are costly.</p></div>
+<div class="topic"><p class="label">AI in critical domains</p><p class="small">Legal, health care and defence: where errors are costly and every decision needs a check.</p></div>
 <div class="topic"><p class="label">AI for knowledge work</p><p class="small">Tools for reading, writing and analysis, and checks on what they produce.</p></div>
+<div class="topic"><p class="label">AGI futures</p><p class="small">Where more general AI is heading, and what it would change for the work above.</p></div>
 </div>
 
 </div>
@@ -385,7 +385,7 @@ Six areas sit in it. Post-training, small models and data are about building. Ne
 <!--
 1 minute. The second thread is about use: how research reaches the people who can use it.
 
-More open source: models, code and data that anyone can run and study. And applications: science, climate, knowledge work. These are starting points; members can propose others.
+More open source: models, code and data that anyone can run and study. Then applications: critical domains such as legal, health care and defence, where errors are costly; knowledge work; and the futures of more general AI. These are starting points; members can propose others.
 -->
 
 ---
