@@ -15,9 +15,9 @@ style: |
   .rhythm .card { gap: 10px; }
   .rhythm .stat { font-size: 64px; line-height: 70px; }
   .picture-card { border-radius: var(--r); background: center / cover no-repeat; min-height: 100%; }
-  .vlist { display: flex; flex-direction: column; gap: 10px; }
+  .vlist { display: flex; flex-direction: column; gap: 8px; }
   .vlist > * { margin: 0; }
-  .vrow { display: grid; grid-template-columns: 378px minmax(0, 1fr); column-gap: var(--gap); align-items: center; padding: 14px 24px; border-radius: var(--r); background: var(--card); }
+  .vrow { display: grid; grid-template-columns: 378px minmax(0, 1fr); column-gap: var(--gap); align-items: center; padding: 9px 24px; border-radius: var(--r); background: var(--card); }
   .vrow > * { margin: 0; }
   .vrow.hi { background: var(--butter); }
   .vrow .label { font-size: 24px; line-height: 30px; }
@@ -162,7 +162,7 @@ Say who this is for: no background in logic or formal methods is needed.
 <p>What the group is</p>
 <p>Why we are building it</p>
 <p>An ecosystem of flywheels</p>
-<p>What we do each month</p>
+<p>Everyday learning</p>
 <p>Two threads, open to more</p>
 <p>How to work with us</p>
 </div>
@@ -355,42 +355,46 @@ We are at the start of this. Our part as convenors is to coordinate and to lead,
 
 <!-- _header: "Section 1 · backpropagate.ai" -->
 
-## What we do each month
+## Everyday learning, not a ritual
 
-<p class="lead wide">Our aim is the diffusion of AI and ML research and applications: more people who understand them, can use them, and build on them.</p>
+<p class="lead wide">We work on the threads through learning sessions, workshops, projects, experiments and events. The work goes on between them, so that learning becomes part of what we do every day.</p>
 
 <div class="cols rhythm">
 
 <div class="card">
 <p class="stat">1–2</p>
-<p class="label">Learning sessions and workshops</p>
-<p class="small">A session presents one topic in full, from the foundations, with time for questions. A workshop is hands-on: we build and run something together.</p>
-</div>
-
-<div class="card hi">
-<p class="stat">1–2</p>
-<p class="label">Active project threads</p>
-<p class="small">Each thread runs projects on its questions: a baseline that reproduces, then one change at a time. The code is open source.</p>
+<p class="label">Sessions and workshops a month</p>
+<p class="small">A session takes one topic from the foundations. A workshop is hands-on: we build and run something together.</p>
 </div>
 
 <div class="card">
-<p class="stat">Open</p>
-<p class="label">Everything we learn</p>
-<p class="small">Notes, code, data and results, including what did not work, so that others can reuse them and build an ecosystem around the work.</p>
+<p class="stat">Always</p>
+<p class="label">Projects and experiments</p>
+<p class="small">Each thread keeps projects running, with small tasks anyone can pick up in any week.</p>
+</div>
+
+<div class="card">
+<p class="stat">Both</p>
+<p class="label">Events online and in person</p>
+<p class="small">Online for everyone, and in person in each chapter.</p>
+</div>
+
+<div class="card hi">
+<p class="stat">Yours</p>
+<p class="label">Your everyday work</p>
+<p class="small">Bring what you are learning or building to a thread. We help turn it into a note, an experiment or a project.</p>
 </div>
 
 </div>
 
-<p class="quiet">Two threads to start: one goes deep into frontier models, the other spreads out from them. Both are open to new ideas. Today’s session belongs to the first.</p>
+<p class="quiet">Two threads to start: one goes deep into frontier models, the other spreads out from them. Both are open to new ideas. Everything is published, including what did not work.</p>
 
 <!--
-0.5 minutes. Each month has two kinds of activity.
+1 minute. This is not a community that meets once in a while for the sake of meeting. The threads are the centre, and we work on them in several ways: learning sessions and workshops, one or two a month; projects and experiments that keep running; and events, online and in person.
 
-Learning: one or two sessions or workshops. A session like today’s explains one topic from the foundations. A workshop is hands-on: we build and run something together.
+The last card matters most. Bring what you already learn or build to a thread, and we help you turn it into a note, an experiment or a project. That is how learning becomes everyday, and how one activity reinforces the next.
 
-Building: one or two project threads are active at a time. A thread is a long-running area with its own projects. Each project starts from a baseline that reproduces and changes one thing at a time.
-
-And everything is open: notes, code and data, including what did not work.
+Two threads to start: one goes deep, one spreads out. Next slide.
 -->
 
 ---
@@ -405,11 +409,12 @@ And everything is open: notes, code and data, including what did not work.
 <div class="picture-card s3" style="background-image:url('art/residual-network.svg')"></div>
 <div class="vlist at4 s9">
 <div class="vrow"><p class="label">Foundation models and architectures</p><p class="small">The designs behind large models: transformers, and newer ones such as state-space models and mixtures of experts.</p></div>
-<div class="vrow"><p class="label">Post-training</p><p class="small">What happens after pre-training: fine-tuning, and learning from feedback or from checks.</p></div>
+<div class="vrow"><p class="label">Post-training and RL</p><p class="small">After pre-training: fine-tuning, and reinforcement learning from feedback or from checks.</p></div>
 <div class="vrow"><p class="label">Small and specialized models</p><p class="small">Models that run on one GPU or a laptop, trained to do one kind of task well.</p></div>
 <div class="vrow"><p class="label">Data and evaluations</p><p class="small">What models learn from, and how we measure what they can do.</p></div>
 <div class="vrow hi"><p class="label">Neurosymbolics and verification<span class="tag">Today</span></p><p class="small">Learned models combined with logic and programs, and checks outside the model on what it produces.</p></div>
 <div class="vrow"><p class="label">Agentic systems</p><p class="small">Models that act in steps: they plan, call tools, read the results and try again.</p></div>
+<div class="vrow"><p class="label">Applications and sovereignty</p><p class="small">Putting capable models to work on our own data, compute and terms.</p></div>
 <div class="vrow"><p class="label">Self-improvement</p><p class="small">Systems that improve from their own attempts: they generate, check, and learn from what passed.</p></div>
 </div>
 </div>
@@ -417,7 +422,7 @@ And everything is open: notes, code and data, including what did not work.
 <!--
 1 minute. The first thread goes deep: into the models themselves. How capable models are built, trained, checked and run, and how people outside the largest labs can build and run capable models of their own. That is what sovereign AI means here.
 
-Read the list top to bottom: the architectures, then post-training, small and specialized models, data and evaluations, then neurosymbolics and verification, which is today, then agents and self-improvement.
+Read the list top to bottom: the architectures; post-training and reinforcement learning; small and specialized models; data and evaluations; neurosymbolics and verification, which is today; agents; applications and sovereignty; and last, self-improvement.
 -->
 
 ---
