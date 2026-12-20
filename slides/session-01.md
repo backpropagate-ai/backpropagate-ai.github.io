@@ -15,10 +15,24 @@ style: |
   .rhythm .card { gap: 10px; }
   .rhythm .stat { font-size: 64px; line-height: 70px; }
   .picture-card { border-radius: var(--r); background: center / cover no-repeat; min-height: 100%; }
+  .vlist { display: flex; flex-direction: column; gap: 10px; }
+  .vlist > * { margin: 0; }
+  .vrow { display: grid; grid-template-columns: 378px minmax(0, 1fr); column-gap: var(--gap); align-items: center; padding: 14px 24px; border-radius: var(--r); background: var(--card); }
+  .vrow > * { margin: 0; }
+  .vrow.hi { background: var(--butter); }
+  .vrow .label { font-size: 24px; line-height: 30px; }
+  .vrow .small { font-size: 22px; line-height: 30px; }
+  .vrow .tag { font-size: 16px; line-height: 26px; padding: 0 12px; margin-left: 10px; vertical-align: 2px; }
+  .band { height: 190px; min-height: 0; }
+  .row6 { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--gap); }
+  .row6 .topic { padding: 22px 22px 24px; }
+  .row6 .label { font-size: 23px; line-height: 29px; }
+  .row6 .small { font-size: 21px; line-height: 29px; }
   .topics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
   .topics > .wide { grid-column: 1 / -1; }
   .topic { padding: 24px 28px 26px; border-radius: var(--r); background: var(--card); display: flex; flex-direction: column; gap: 8px; }
   .topic > * { margin: 0; }
+  .topic.hi { background: var(--butter); }
   .topic .tag { align-self: flex-start; font-size: 18px; line-height: 32px; padding: 0 14px; }
   .why .card { gap: 12px; }
   .why .no { font: 700 64px/1 var(--block); letter-spacing: -.05em; color: var(--ink); }
@@ -367,7 +381,7 @@ We are at the start of this. Our part as convenors is to coordinate and to lead,
 
 </div>
 
-<p class="quiet">The two threads we start with are on the next two slides, and they are open: new threads come from new ideas. Today’s session belongs to the first.</p>
+<p class="quiet">Two threads to start: one goes deep into frontier models, the other spreads out from them. Both are open to new ideas. Today’s session belongs to the first.</p>
 
 <!--
 0.5 minutes. Each month has two kinds of activity.
@@ -381,62 +395,56 @@ And everything is open: notes, code and data, including what did not work.
 
 ---
 
-<!-- _header: "Section 1 · Thread 1" -->
+<!-- _header: "Section 1 · Thread 1 · going deep" -->
 
 ## Frontier Models and Sovereign AI
 
+<p class="lead wide">Going deep into the models themselves: how capable models are built, trained, checked and run, and how a country, an organisation or a community can build and run its own.</p>
+
 <div class="g12">
 <div class="picture-card s3" style="background-image:url('art/residual-network.svg')"></div>
-<div class="stack at4 s9">
-
-<p class="lead">How capable models are built, checked and run, and how a country, an organisation or a community can build and run capable models of its own.</p>
-
-<div class="topics">
-<div class="topic"><p class="label">Post-training</p><p class="small">What happens after pre-training: fine-tuning, and learning from feedback or from checks.</p></div>
-<div class="topic"><p class="label">Small models</p><p class="small">Models that run on one GPU or a laptop, and what they can be taught to do.</p></div>
-<div class="topic"><p class="label">Data</p><p class="small">What models learn from, and how its quality shapes what they can do.</p></div>
-<div class="topic"><p class="tag">Today</p><p class="label">Neurosymbolics</p><p class="small">Learned models combined with logic, programs and other exact knowledge.</p></div>
-<div class="topic"><p class="tag">Today</p><p class="label">Verification</p><p class="small">Checking what a model produces with something outside the model.</p></div>
-<div class="topic"><p class="label">Evaluations</p><p class="small">Measuring what a model can do, and how far a score can be trusted.</p></div>
+<div class="vlist at4 s9">
+<div class="vrow"><p class="label">Foundation models and architectures</p><p class="small">The designs behind large models: transformers, and newer ones such as state-space models and mixtures of experts.</p></div>
+<div class="vrow"><p class="label">Post-training</p><p class="small">What happens after pre-training: fine-tuning, and learning from feedback or from checks.</p></div>
+<div class="vrow"><p class="label">Small and specialized models</p><p class="small">Models that run on one GPU or a laptop, trained to do one kind of task well.</p></div>
+<div class="vrow"><p class="label">Data and evaluations</p><p class="small">What models learn from, and how we measure what they can do.</p></div>
+<div class="vrow hi"><p class="label">Neurosymbolics and verification<span class="tag">Today</span></p><p class="small">Learned models combined with logic and programs, and checks outside the model on what it produces.</p></div>
+<div class="vrow"><p class="label">Agentic systems</p><p class="small">Models that act in steps: they plan, call tools, read the results and try again.</p></div>
+<div class="vrow"><p class="label">Self-improvement</p><p class="small">Systems that improve from their own attempts: they generate, check, and learn from what passed.</p></div>
 </div>
-
-</div>
-
 </div>
 
 <!--
-1 minute. The first thread is about the models themselves: how capable models are built, checked and run, and how people outside the largest labs can build and run capable models of their own. That is what sovereign AI means here.
+1 minute. The first thread goes deep: into the models themselves. How capable models are built, trained, checked and run, and how people outside the largest labs can build and run capable models of their own. That is what sovereign AI means here.
 
-Six areas sit in it. Post-training, small models and data are about building. Neurosymbolics, verification and evaluations are about knowing whether what a model produces is right. Today’s session is the start of the last group.
+Read the list top to bottom: the architectures, then post-training, small and specialized models, data and evaluations, then neurosymbolics and verification, which is today, then agents and self-improvement.
 -->
 
 ---
 
-<!-- _header: "Section 1 · Thread 2" -->
+<!-- _header: "Section 1 · Thread 2 · spreading out" -->
 
 ## AI Diffusion and Impact
 
-<div class="g12">
-<div class="picture-card s3" style="background-image:url('art/flow.svg')"></div>
-<div class="stack at4 s9">
+<p class="lead wide">The downstream of intelligence: spreading out from the frontier, to see what is possible, and to bring AI to where it is needed.</p>
 
-<p class="lead">Taking AI and ML from research into use: more of it open, and applied where it helps.</p>
+<div class="picture-card band" style="background-image:url('art/flow.svg')"></div>
 
-<div class="topics">
-<div class="topic wide"><p class="label">More open source</p><p class="small">Open models, code and data that anyone can run, study and change.</p></div>
-<div class="topic"><p class="label">AI in critical domains</p><p class="small">Legal, health care and defence: where errors are costly and every decision needs a check.</p></div>
-<div class="topic"><p class="label">AI for knowledge work</p><p class="small">Tools for reading, writing and analysis, and checks on what they produce.</p></div>
-<div class="topic"><p class="label">AGI futures</p><p class="small">Where more general AI is heading, and what it would change for the work above.</p></div>
-</div>
-
-</div>
-
+<div class="row6">
+<div class="topic"><p class="label">AI for science and discovery</p><p class="small">Models and search that help find and test new results in science and mathematics.</p></div>
+<div class="topic"><p class="label">AI for the physical and living worlds</p><p class="small">Robots, sensors, climate, biology and health: AI that works with the world, not only with text.</p></div>
+<div class="topic"><p class="label">Open-endedness</p><p class="small">Systems that keep producing new and interesting things without a fixed goal: where new ideas come from.</p></div>
+<div class="topic"><p class="label">Downstream applications</p><p class="small">Applied work in critical domains such as legal, health care and defence, and in knowledge work.</p></div>
+<div class="topic"><p class="label">Diffusion</p><p class="small">AI for low-resource and underrepresented communities: other languages, little compute, little data.</p></div>
+<div class="topic hi"><p class="label">Your area</p><p class="small">The threads are open. Propose an area we have not listed, and we will look at it together.</p></div>
 </div>
 
 <!--
-0.5 minutes. The second thread is about use: how research reaches the people who can use it.
+1 minute. The second thread spreads out. If the first goes deep into the frontier, this one asks what happens downstream of it: what becomes possible, and who it reaches.
 
-More open source: models, code and data that anyone can run and study. Then applications: critical domains such as legal, health care and defence, where errors are costly; knowledge work; and the futures of more general AI. These are starting points, and so are both threads: members can propose new ones.
+Science and discovery. The physical and living worlds. Open-endedness, which is about where new ideas come from. Applications in critical domains such as legal, health care and defence, and in knowledge work. And diffusion: AI for communities with other languages, little compute or little data.
+
+The last card is the point: these are starting points. Bring an area we have not listed.
 -->
 
 ---
@@ -479,7 +487,7 @@ Sessions are timed for both: today at 8:30 pm ET on Sunday, and 7:00 am IST on M
 </div>
 
 <!--
-1 minute. Four ways to work with us, from the lightest to the most involved. Learn: come to sessions and workshops. Build: join a project thread and take one small task. Lead: present, run a workshop or maintain a project. Support: as a partner or patron.
+0.5 minutes. Four ways to work with us, from the lightest to the most involved. Learn: come to sessions and workshops. Build: join a project thread and take one small task. Lead: present, run a workshop or maintain a project. Support: as a partner or patron.
 
 What makes it work is consistency: small steps, a steady rhythm, and something visible at the end of each: a note, code or a result. Every contribution is credited by name.
 
