@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="404" viewBox="0 0 1680 404">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0d3b38"/></marker>
+    <style>
+      .h { font: 600 24px "Unbounded"; fill: #0d3b38; letter-spacing: -0.5px; }
+      .t { font: 600 20px "Unbounded"; fill: #587471; letter-spacing: -0.3px; }
+      .q { font: 400 21px "Mona Sans"; fill: #3b5956; }
+      .l { font: 500 21px "Mona Sans"; fill: #587471; }
+      .ar { stroke: #0d3b38; stroke-width: 3; fill: none; marker-end: url(#a); }
+      .bk { stroke: #0d3b38; stroke-width: 3; fill: none; marker-end: url(#a); stroke-dasharray: 8 7; }
+    </style>
+  </defs>
+
+  <!-- Row 1: a SAT/SMT solver -->
+  <text x="0" y="20" class="t">INSIDE A SOLVER</text>
+
+  <rect x="0" y="36" width="380" height="150" rx="28" fill="#ddefb4"/>
+  <text x="28" y="76" class="h">Constraints</text>
+  <text x="28" y="112" class="q">Boolean clauses (SAT);</text>
+  <text x="28" y="140" class="q">SMT adds theories, such</text>
+  <text x="28" y="168" class="q">as arithmetic and arrays</text>
+
+  <line class="ar" x1="384" y1="111" x2="442" y2="111"/>
+
+  <rect x="448" y="36" width="520" height="150" rx="28" fill="#ddefb4"/>
+  <text x="476" y="76" class="h">Search</text>
+  <text x="476" y="112" class="q">decide a value, propagate what follows,</text>
+  <text x="476" y="140" class="q">on a conflict learn a clause and back up;</text>
+  <text x="476" y="168" class="q">for SMT, theory solvers check each step</text>
+  <line class="ar" x1="972" y1="90" x2="1030" y2="62"/>
+  <line class="ar" x1="972" y1="132" x2="1030" y2="160"/>
+
+  <rect x="1036" y="36" width="644" height="66" rx="24" fill="#fbe48a"/>
+  <text x="1064" y="78" class="q"><tspan class="h" style="font-size:22px">sat</tspan>  a model: a concrete solution or counterexample</text>
+  <rect x="1036" y="120" width="644" height="66" rx="24" fill="#fbe48a"/>
+  <text x="1064" y="162" class="q"><tspan class="h" style="font-size:22px">unsat</tspan>  no solution exists; a proof can be emitted</text>
+
+  <!-- Row 2: Lean -->
+  <text x="0" y="238" class="t">INSIDE LEAN</text>
+
+  <rect x="0" y="254" width="300" height="150" rx="28" fill="#ddefb4"/>
+  <text x="28" y="298" class="h">Statement</text>
+  <text x="28" y="336" class="q">the claim, written</text>
+  <text x="28" y="364" class="q">as a type</text>
+
+  <line class="ar" x1="304" y1="329" x2="346" y2="329"/>
+
+  <rect x="352" y="254" width="300" height="150" rx="28" fill="#c6e3f7"/>
+  <text x="380" y="298" class="h">Tactics</text>
+  <text x="380" y="336" class="q">proof steps, from</text>
+  <text x="380" y="364" class="q">a person or an AI</text>
+
+  <line class="ar" x1="656" y1="329" x2="698" y2="329"/>
+
+  <rect x="704" y="254" width="300" height="150" rx="28" fill="#ddefb4"/>
+  <text x="732" y="298" class="h">Elaborator</text>
+  <text x="732" y="336" class="q">fills in the details,</text>
+  <text x="732" y="364" class="q">builds a proof term</text>
+
+  <line class="ar" x1="1008" y1="329" x2="1050" y2="329"/>
+
+  <rect x="1056" y="254" width="300" height="150" rx="28" fill="#ddefb4"/>
+  <text x="1084" y="298" class="h">Kernel</text>
+  <text x="1084" y="336" class="q">small; type-checks</text>
+  <text x="1084" y="364" class="q">the whole term</text>
+
+  <line class="ar" x1="1360" y1="329" x2="1402" y2="329"/>
+
+  <rect x="1408" y="254" width="272" height="150" rx="28" fill="#fbe48a"/>
+  <text x="1436" y="298" class="h">Accepted</text>
+  <text x="1436" y="336" class="q">the term has the</text>
+  <text x="1436" y="364" class="q">statement’s type</text>
+
+</svg>

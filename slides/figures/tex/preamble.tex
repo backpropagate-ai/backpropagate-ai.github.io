@@ -1,0 +1,42 @@
+% The look of every LaTeX figure: the tokens and faces of DESIGN.md.
+% A figure is a standalone TikZ picture drawn at slide size: on the slide, 1pt here is 4/3 px,
+% so 21pt text is the slides' 28px, 21pt corners are the one radius (28px), 1.5pt lines are 2px.
+\usepackage{fontspec}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric}
+\defaultfontfeatures{Ligatures=TeX}
+\frenchspacing                         % one space after a full stop or a colon
+\setmainfont{MonaSans-Regular.ttf}[Path=../../fonts/static/, BoldFont=MonaSans-SemiBold.ttf]
+\setsansfont{MonaSans-Regular.ttf}[Path=../../fonts/static/, BoldFont=MonaSans-SemiBold.ttf]
+\setmonofont{JetBrainsMono-Regular.ttf}[Path=../../fonts/static/]
+\newfontfamily\headingfont{Unbounded-SemiBold.ttf}[Path=../../fonts/static/]
+\newfontfamily\numeralfont{Unbounded-Bold.ttf}[Path=../../fonts/static/]
+
+\definecolor{bg}{HTML}{FFFFFF}
+\definecolor{card}{HTML}{F4F7EC}      % quiet surfaces
+\definecolor{ink}{HTML}{0D3B38}       % headings, lines, marks
+\definecolor{text}{HTML}{3B5956}      % reading text
+\definecolor{quiet}{HTML}{587471}     % secondary text
+\definecolor{powder}{HTML}{C6E3F7}    % the five colours: pictures only
+\definecolor{pistachio}{HTML}{DDEFB4} % ... and tags
+\definecolor{celadon}{HTML}{A0DCBB}
+\definecolor{butter}{HTML}{FBE48A}    % ... and the one highlighted box
+\definecolor{ivory}{HTML}{FFF9E0}
+
+\newcommand{\px}[1]{\fontsize{\fpeval{#1*0.75}}{\fpeval{#1*0.9375}}\selectfont}   % a size in slide pixels: \px{28}
+\tikzset{
+  every picture/.style={line width=1.5pt, draw=ink, text=text, font=\fontsize{21}{28}\selectfont},
+  box/.style={fill=card, draw=none, rounded corners=21pt, inner xsep=18pt, inner ysep=15pt, align=center, text=ink},
+  hi/.style={box, fill=butter},
+  plainbox/.style={box, fill=bg},
+  title/.style={font=\headingfont\fontsize{19.5}{25}\selectfont, text=ink},
+  note/.style={font=\fontsize{16.5}{22}\selectfont, text=quiet, align=center},
+  arrow/.style={-{Stealth[length=10pt,width=9pt]}, line width=1.5pt, draw=ink},
+  back/.style={arrow, dashed, dash pattern=on 6pt off 5pt},
+  tag/.style={fill=pistachio, draw=none, rounded corners=12pt, inner xsep=10pt, inner ysep=5pt, text=ink, font=\fontsize{15}{20}\selectfont\bfseries},
+}
+
+% A box with a title and a short text, top-aligned, of a given width and height: \stagebox{w}{h}{title}{text}
+\newcommand{\stagebox}[4]{\parbox[c][#2][t]{#1}{\raggedright{\headingfont\fontsize{22.5}{30}\selectfont\color{ink}#3}\par\vspace{8pt}{\fontsize{19.5}{26}\selectfont\color{text}#4}}}
+\tikzset{stage/.style={fill=card, draw=none, rounded corners=21pt, inner xsep=21pt, inner ysep=20pt}}

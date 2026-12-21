@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="240" viewBox="0 0 1680 240">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0d3b38"/></marker>
+    <style>
+      .h { font: 600 26px "Unbounded"; fill: #0d3b38; letter-spacing: -0.5px; }
+      .hb { font: 700 30px "Unbounded"; fill: #0d3b38; letter-spacing: -0.6px; }
+      .q { font: 400 24px "Mona Sans"; fill: #3b5956; }
+      .l { font: 600 22px "Mona Sans"; fill: #587471; }
+      .ar { stroke: #0d3b38; stroke-width: 3; fill: none; marker-end: url(#a); }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="402" height="104" rx="28" fill="#f4f7ec"/>
+  <text x="32" y="46" class="h">Specification</text>
+  <text x="32" y="80" class="q">what right means</text>
+
+  <rect x="0" y="136" width="402" height="104" rx="28" fill="#c6e3f7"/>
+  <text x="32" y="182" class="h">Candidate</text>
+  <text x="32" y="216" class="q">code, a plan, a proof</text>
+
+  <path class="ar" d="M410 52 C 480 52, 500 98, 560 104"/>
+  <path class="ar" d="M410 188 C 480 188, 500 142, 560 136"/>
+
+  <rect x="568" y="40" width="544" height="160" rx="28" fill="#fbe48a"/>
+  <text x="840" y="110" text-anchor="middle" class="hb">Independent checker</text>
+  <text x="840" y="148" text-anchor="middle" class="q">outside the model that made the candidate</text>
+
+  <path class="ar" d="M1120 104 C 1180 98, 1200 52, 1270 52"/>
+  <path class="ar" d="M1120 136 C 1180 142, 1200 188, 1270 188"/>
+  <text x="1196" y="40" text-anchor="middle" class="l">pass</text>
+  <text x="1196" y="222" text-anchor="middle" class="l">fail</text>
+
+  <rect x="1278" y="0" width="402" height="104" rx="28" fill="#a0dcbb"/>
+  <text x="1310" y="46" class="h">Accepted</text>
+  <text x="1310" y="80" class="q">meets the specification</text>
+
+  <rect x="1278" y="136" width="402" height="104" rx="28" fill="#fff9e0"/>
+  <text x="1310" y="182" class="h">Counterexample</text>
+  <text x="1310" y="216" class="q">an input that breaks it</text>
+</svg>

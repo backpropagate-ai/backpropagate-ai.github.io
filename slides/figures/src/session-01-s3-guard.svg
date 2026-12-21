@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="180" viewBox="0 0 1680 180">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0d3b38"/></marker>
+    <style>
+      .h { font: 600 24px "Unbounded"; fill: #0d3b38; letter-spacing: -0.5px; }
+      .q { font: 400 21px "Mona Sans"; fill: #3b5956; }
+      .l { font: 500 21px "Mona Sans"; fill: #587471; }
+      .m { font: 500 19px "JetBrains Mono"; fill: #0d3b38; }
+      .ar { stroke: #0d3b38; stroke-width: 3; fill: none; marker-end: url(#a); }
+      .bk { stroke: #0d3b38; stroke-width: 3; fill: none; marker-end: url(#a); stroke-dasharray: 8 7; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="402" height="120" rx="28" fill="#c6e3f7"/>
+  <text x="32" y="46" class="h">Model proposes</text>
+  <rect x="24" y="66" width="354" height="38" rx="14" fill="#ffffff"/>
+  <text x="40" y="92" class="m">refund(order=812, amt=40)</text>
+
+  <line class="ar" x1="408" y1="60" x2="478" y2="60"/>
+
+  <rect x="486" y="0" width="686" height="120" rx="28" fill="#ddefb4"/>
+  <text x="518" y="46" class="h">Guard, before it runs</text>
+  <text x="518" y="86" class="q">schema of the arguments · policy as code · preconditions</text>
+
+  <line class="ar" x1="1178" y1="60" x2="1248" y2="60"/>
+
+  <rect x="1256" y="0" width="424" height="120" rx="28" fill="#fbe48a"/>
+  <text x="1288" y="46" class="h">Allowed</text>
+  <text x="1288" y="86" class="q">the tool runs</text>
+
+  <path class="bk" d="M829 126 L829 148 Q829 164 813 164 L217 164 Q201 164 201 148 L201 130"/>
+  <rect x="330" y="148" width="370" height="32" fill="#ffffff"/>
+  <text x="515" y="171" text-anchor="middle" class="l">denied: the reason goes back</text>
+</svg>

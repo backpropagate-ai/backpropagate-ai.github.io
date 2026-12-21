@@ -1,0 +1,23 @@
+% Section 1, "An ecosystem of flywheels": learning, building and the ecosystem, each turning the next.
+\documentclass[tikz,border=2pt]{standalone}
+\input{preamble}
+\newcommand{\wheel}[2]{{\headingfont\fontsize{21}{27}\selectfont\color{ink}#1}\\[6pt]#2}
+\begin{document}
+\begin{tikzpicture}[
+  wheel/.style={circle, fill=card, draw=none, minimum size=196pt, align=center, inner sep=0pt, text width=168pt, text=text, font=\fontsize{16.5}{21}\selectfont},
+  link/.style={arrow, line width=1.5pt, shorten >=10pt, shorten <=10pt},
+  lab/.style={font=\fontsize{16.5}{21}\selectfont, text=quiet, align=center}]
+\coordinate (L) at (0, 0);
+\coordinate (B) at (352pt, 0);
+\coordinate (G) at (176pt, 286pt);
+\node[wheel] (l) at (L) {\wheel{Learn}{sessions and\\workshops\\co-learning}};
+\node[wheel] (b) at (B) {\wheel{Build}{project threads,\\applied research,\\open source}};
+\node[wheel, fill=butter] (g) at (G) {\wheel{Grow}{people from any\\background, and\\partners and patrons}};
+% each wheel turns: an arrow around it
+\foreach \c in {L, B, G} \draw[arrow] (\c) ++(112:110pt) arc (112:428:110pt);
+% and each turns the next
+\draw[link] (l.east) -- node[below=8pt, lab]{skills and\\questions} (b.west);
+\draw[link] (b.north) to[bend right=8] node[right=10pt, lab]{visible\\outcomes} (g.east);
+\draw[link] (g.west) to[bend right=8] node[left=10pt, lab]{people, credits,\\infrastructure} (l.north);
+\end{tikzpicture}
+\end{document}

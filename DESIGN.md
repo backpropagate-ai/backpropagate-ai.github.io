@@ -22,6 +22,7 @@ Everything else is quiet, so that the pictures and the words carry the page.
 | `design/art.py` | Makes every picture, into `assets/art/` |
 | `design/logo.py` | Makes the mark, into `assets/logo/` and `favicon.svg` |
 | `design/cards.html`, `design/render.py` | The session poster and the link preview, and all the PNGs |
+| `slides/` | The session slides: a Marp theme from this file, a LaTeX preamble with the same tokens, the decks |
 
 `design/figures.py`, `design/plates.py`, `design/figures/` and `assets/plates/` belong to the earlier
 design and are no longer used.
@@ -61,7 +62,8 @@ in the middle. What is written on the back of a card must match the code.
 ## Type
 
 Unbounded for headings, numerals and the name: 800 in the header, 700 for section headings, 600 for
-small titles. Mona Sans for everything else. No serif, no italics except titles of works.
+small titles. Mona Sans for everything else. JetBrains Mono for code, with its ligatures off so that
+`!=` stays `!=`. No serif, no italics except titles of works.
 
 ## Layout
 
@@ -82,6 +84,23 @@ cannot run it, the still picture stays. Cards turn when someone clicks them.
 
 Three dots, two dots, one dot, with every link present and every arrow pointing back. `logo-mark` on
 light, `logo-mark-dark` on dark, `logo-badge` for icons, `logo-landscape` for large uses.
+
+## Slides
+
+The slides of a session follow the same rules, at 1920 × 1080. They are built locally: Marp for the
+slides, LaTeX for the formulas and the figures, SVG for every picture. The theme, the build, the
+LaTeX preamble and the decks are in [`slides/`](slides/README.md).
+
+- The grid: 120px margins on all four sides, and twelve columns of 118px with 24px gutters. Every
+  card, picture and figure starts and ends on a column edge; `make check` flags one that does not.
+
+- The cover is the header: the landscape, with the title over it in `--on-art`. Each part opens the
+  way a section does: the picture card, then the heading beside it.
+- The current part is a pistachio tag at the top of each slide; the source is a quiet line at the
+  bottom.
+- Cards sit on `--card`; one card in a row may be butter. Tables sit on quiet bands, without rules.
+- Formulas are LaTeX, typeset into SVG. Figures are LaTeX (TikZ) drawn at slide size with the same
+  colours and faces, turned into SVG with their letters as outlines.
 
 ## A new session
 
@@ -135,3 +154,4 @@ light, `logo-mark-dark` on dark, `logo-badge` for icons, `logo-landscape` for la
 | 2026-12-15 | At night the page goes dark and the pictures keep their colours, a little softer. Darker versions of the pictures were tried and looked muddy | Claude, for review |
 | 2026-12-16 | Session 01 is "An Introduction to Neurosymbolics and Verification in AI Systems". The heading of Sessions is the name of the series, in place of "How do we know an answer is right?" | Prabakaran |
 | 2026-12-16 | The networks behind the header and the Sessions picture have 1,009 weights in three hidden layers (before: 151 and 337, in two). The view of the header was turned so that its valleys do not look like a face | Prabakaran; compared and built by Claude |
+| 2026-12-20 | Slides follow this file: a Marp theme, a LaTeX preamble with the same tokens, JetBrains Mono for code, and a twelve-column grid. Session decks are built locally, in `slides/`, instead of in Claude Slides | Prabakaran; built by Claude |

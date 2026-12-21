@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="604" viewBox="0 0 1680 604">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0d3b38"/></marker>
+    <style>
+      .h { font: 600 24px "Unbounded"; fill: #0d3b38; letter-spacing: -0.5px; }
+      .n { font: 600 24px "Unbounded"; fill: #587471; letter-spacing: -0.5px; }
+      .k { font: 500 20px "Mona Sans"; fill: #3b5956; }
+      .t { font: 600 21px "Mona Sans"; fill: #0d3b38; }
+      .q { font: 400 19px "Mona Sans"; fill: #3b5956; }
+      .i { font: 400 21px "Mona Sans"; fill: #0d3b38; }
+      .e { font: 500 17px "Mona Sans"; fill: #587471; }
+      .eg { font: 500 19px "Mona Sans"; fill: #0d3b38; }
+      .l { font: 500 19px "Mona Sans"; fill: #587471; }
+      .ar { stroke: #0d3b38; stroke-width: 3; fill: none; marker-end: url(#a); }
+      .bk { stroke: #0d3b38; stroke-width: 3; fill: none; marker-end: url(#a); stroke-dasharray: 8 7; }
+      .learned { fill: #c6e3f7; }
+      .written { fill: #ddefb4; }
+      .loop { fill: #f4f7ec; }
+      .cell { fill: #ffffff; }
+    </style>
+  </defs>
+
+  <!-- 5 Loop: the moments of one step, in the same columns as the checks below -->
+  <rect class="loop" x="0" y="0" width="1680" height="118" rx="28"/>
+  <text x="28" y="62"><tspan class="n">5</tspan><tspan class="h" dx="14">Loop</tspan></text>
+  <text x="28" y="92" class="k">e.g. Claude Code, Codex</text>
+
+  <path class="bk" d="M1269 40 L1269 30 Q1269 18 1257 18 L751 18 Q739 18 739 30 L739 36"/>
+  <rect class="loop" x="790" y="4" width="428" height="28"/>
+  <text x="1004" y="25" text-anchor="middle" class="l">fail: repair it, or sample again and select</text>
+
+  <rect x="355.5" y="41.5" width="238" height="63" rx="18" fill="none" stroke="#587471" stroke-width="2" stroke-dasharray="7 6"/>
+  <text x="372" y="68" class="t">Before use</text>
+  <text x="372" y="93" class="q">the model is trained</text>
+
+  <rect class="cell" x="619" y="40" width="241" height="66" rx="18"/>
+  <text x="636" y="68" class="t">Propose</text>
+  <text x="636" y="93" class="q">the model writes a step</text>
+  <line class="ar" x1="862" y1="73" x2="881" y2="73"/>
+
+  <rect class="cell" x="884" y="40" width="241" height="66" rx="18"/>
+  <text x="901" y="68" class="t">Act</text>
+  <text x="901" y="93" class="q">a tool runs it</text>
+  <line class="ar" x1="1127" y1="73" x2="1146" y2="73"/>
+
+  <rect class="cell" x="1149" y="40" width="241" height="66" rx="18"/>
+  <text x="1166" y="68" class="t">Observe</text>
+  <text x="1166" y="93" class="q">read the result</text>
+  <line class="ar" x1="1392" y1="73" x2="1411" y2="73"/>
+
+  <rect class="cell" x="1414" y="40" width="241" height="66" rx="18"/>
+  <text x="1431" y="68" class="t">Finish</text>
+  <text x="1431" y="93" class="q">result, and its trace</text>
+
+  <!-- 4 Checks: one per moment -->
+  <rect class="written" x="0" y="134" width="1680" height="158" rx="28"/>
+  <text x="28" y="206"><tspan class="n">4</tspan><tspan class="h" dx="14">Checks</tspan></text>
+  <text x="28" y="236" class="k">outside the model</text>
+
+  <rect class="cell" x="354" y="146" width="241" height="134" rx="18"/>
+  <text x="371" y="176" class="t">Training time</text>
+  <text x="371" y="204" class="q">pass or fail becomes</text>
+  <text x="371" y="228" class="q">the reward (RLVR)</text>
+  <text x="371" y="262" class="e">RL environments, TRL</text>
+
+  <rect class="cell" x="619" y="146" width="241" height="134" rx="18"/>
+  <text x="636" y="176" class="t">Decoding time</text>
+  <text x="636" y="204" class="q">a schema or grammar</text>
+  <text x="636" y="228" class="q">masks invalid tokens</text>
+  <text x="636" y="262" class="e">structured outputs</text>
+
+  <rect class="cell" x="884" y="146" width="241" height="134" rx="18"/>
+  <text x="901" y="176" class="t">Action time</text>
+  <text x="901" y="204" class="q">a guard allows or</text>
+  <text x="901" y="228" class="q">denies the tool call</text>
+  <text x="901" y="262" class="e">Cedar, auto mode</text>
+
+  <rect class="cell" x="1149" y="146" width="241" height="134" rx="18"/>
+  <text x="1166" y="176" class="t">Step time</text>
+  <text x="1166" y="204" class="q">tests, compilers, type</text>
+  <text x="1166" y="228" class="q">checkers, solvers</text>
+  <text x="1166" y="262" class="e">pytest, Lean kernel, Z3</text>
+
+  <rect class="cell" x="1414" y="146" width="241" height="134" rx="18"/>
+  <text x="1431" y="176" class="t">Review time</text>
+  <text x="1431" y="204" class="q">LLM judges, people,</text>
+  <text x="1431" y="228" class="q">held-out tests</text>
+  <text x="1431" y="262" class="e">evals, code review</text>
+
+  <!-- 3 Tools and solvers -->
+  <rect class="written" x="0" y="308" width="1680" height="88" rx="28"/>
+  <text x="28" y="346"><tspan class="n">3</tspan><tspan class="h" dx="14">Tools and solvers</tspan></text>
+  <text x="28" y="376" class="k">exact computation</text>
+  <text x="354" y="345" class="i">Code interpreter · SQL engine · SAT and SMT solvers (Z3, cvc5) · model checkers (nuXmv)</text>
+  <text x="354" y="374" class="i">Planners · proof assistants (Lean, Isabelle) · formal languages: SMT-LIB, TLA+, Dafny</text>
+  <rect class="cell" x="1414" y="330" width="241" height="44" rx="22"/>
+  <text x="1534.5" y="359" text-anchor="middle" class="eg">e.g. Z3 in AWS Zelkova</text>
+
+  <!-- 2 Knowledge -->
+  <rect class="written" x="0" y="412" width="1680" height="88" rx="28"/>
+  <text x="28" y="450"><tspan class="n">2</tspan><tspan class="h" dx="14">Knowledge</tspan></text>
+  <text x="28" y="480" class="k">written out</text>
+  <text x="354" y="449" class="i">Schemas and types · ontologies (OWL, checked with SHACL) · knowledge graphs</text>
+  <text x="354" y="478" class="i">Metrics in a semantic layer · policies as code (Cedar) · specifications</text>
+  <rect class="cell" x="1414" y="434" width="241" height="44" rx="22"/>
+  <text x="1534.5" y="463" text-anchor="middle" class="eg">e.g. SNOMED CT codes</text>
+
+  <!-- 1 Model -->
+  <rect class="learned" x="0" y="516" width="1680" height="88" rx="28"/>
+  <text x="28" y="554"><tspan class="n">1</tspan><tspan class="h" dx="14">Model</tspan></text>
+  <text x="28" y="584" class="k">learned</text>
+  <text x="354" y="553" class="i">An LLM or other network: reads messy input, proposes the next step</text>
+  <text x="354" y="582" class="i">Trained with feedback: preferences, outcome and process rewards, verifiable rewards</text>
+  <rect class="cell" x="1414" y="538" width="241" height="44" rx="22"/>
+  <text x="1534.5" y="567" text-anchor="middle" class="eg">e.g. Claude, GPT, Qwen</text>
+</svg>

@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="310" viewBox="0 0 1680 310">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0d3b38"/></marker>
+    <style>
+      .h { font: 600 22px "Unbounded"; fill: #0d3b38; letter-spacing: -0.4px; }
+      .q { font: 400 21px "Mona Sans"; fill: #587471; }
+      .b { font: 600 20px "Mona Sans"; fill: #0d3b38; }
+      .l { font: 600 21px "Mona Sans"; fill: #0d3b38; }
+    </style>
+  </defs>
+  <rect x="0" y="0" width="402" height="250" rx="28" fill="#f4f7ec"/>
+  <text x="28" y="44" class="h">Testing</text>
+  <circle cx="45" cy="78" r="6" fill="#d3dcc4"/>
+  <circle cx="45" cy="112" r="9" fill="#0d3b38"/>
+  <circle cx="45" cy="146" r="6" fill="#d3dcc4"/>
+  <circle cx="45" cy="180" r="6" fill="#d3dcc4"/>
+  <circle cx="45" cy="214" r="6" fill="#d3dcc4"/>
+  <circle cx="84" cy="78" r="6" fill="#d3dcc4"/>
+  <circle cx="84" cy="112" r="6" fill="#d3dcc4"/>
+  <circle cx="84" cy="146" r="6" fill="#d3dcc4"/>
+  <circle cx="84" cy="180" r="9" fill="#0d3b38"/>
+  <circle cx="84" cy="214" r="6" fill="#d3dcc4"/>
+  <circle cx="123" cy="78" r="9" fill="#0d3b38"/>
+  <circle cx="123" cy="112" r="6" fill="#d3dcc4"/>
+  <circle cx="123" cy="146" r="6" fill="#d3dcc4"/>
+  <circle cx="123" cy="180" r="6" fill="#d3dcc4"/>
+  <circle cx="123" cy="214" r="9" fill="#0d3b38"/>
+  <circle cx="162" cy="78" r="6" fill="#d3dcc4"/>
+  <circle cx="162" cy="112" r="6" fill="#d3dcc4"/>
+  <circle cx="162" cy="146" r="9" fill="#0d3b38"/>
+  <circle cx="162" cy="180" r="6" fill="#d3dcc4"/>
+  <circle cx="162" cy="214" r="6" fill="#d3dcc4"/>
+  <circle cx="201" cy="78" r="6" fill="#d3dcc4"/>
+  <circle cx="201" cy="112" r="6" fill="#d3dcc4"/>
+  <circle cx="201" cy="146" r="6" fill="#d3dcc4"/>
+  <circle cx="201" cy="180" r="6" fill="#d3dcc4"/>
+  <circle cx="201" cy="214" r="9" fill="#0d3b38"/>
+  <circle cx="240" cy="78" r="6" fill="#d3dcc4"/>
+  <circle cx="240" cy="112" r="9" fill="#0d3b38"/>
+  <circle cx="240" cy="146" r="6" fill="#d3dcc4"/>
+  <circle cx="240" cy="180" r="12" fill="#fbe48a" stroke="#0d3b38" stroke-width="3"/>
+  <circle cx="240" cy="214" r="6" fill="#d3dcc4"/>
+  <circle cx="279" cy="78" r="6" fill="#d3dcc4"/>
+  <circle cx="279" cy="112" r="9" fill="#0d3b38"/>
+  <circle cx="279" cy="146" r="6" fill="#d3dcc4"/>
+  <circle cx="279" cy="180" r="9" fill="#0d3b38"/>
+  <circle cx="279" cy="214" r="6" fill="#d3dcc4"/>
+  <circle cx="318" cy="78" r="9" fill="#0d3b38"/>
+  <circle cx="318" cy="112" r="6" fill="#d3dcc4"/>
+  <circle cx="318" cy="146" r="6" fill="#d3dcc4"/>
+  <circle cx="318" cy="180" r="6" fill="#d3dcc4"/>
+  <circle cx="318" cy="214" r="6" fill="#d3dcc4"/>
+  <circle cx="357" cy="78" r="6" fill="#d3dcc4"/>
+  <circle cx="357" cy="112" r="6" fill="#d3dcc4"/>
+  <circle cx="357" cy="146" r="9" fill="#0d3b38"/>
+  <circle cx="357" cy="180" r="6" fill="#d3dcc4"/>
+  <circle cx="357" cy="214" r="6" fill="#d3dcc4"/>
+  <text x="201" y="300" text-anchor="middle" class="q">11 inputs tried; the bug sits between them</text>
+  <g transform="translate(426 0)">
+  <rect x="0" y="0" width="402" height="250" rx="28" fill="#a0dcbb"/>
+  <text x="28" y="44" class="h">Proof</text>
+  <rect x="22" y="58" width="358" height="176" rx="20" fill="none" stroke="#0d3b38" stroke-width="3" stroke-dasharray="8 7"/>
+  <circle cx="45" cy="78" r="9" fill="#0d3b38"/>
+  <circle cx="45" cy="112" r="9" fill="#0d3b38"/>
+  <circle cx="45" cy="146" r="9" fill="#0d3b38"/>
+  <circle cx="45" cy="180" r="9" fill="#0d3b38"/>
+  <circle cx="45" cy="214" r="9" fill="#0d3b38"/>
+  <circle cx="84" cy="78" r="9" fill="#0d3b38"/>
+  <circle cx="84" cy="112" r="9" fill="#0d3b38"/>
+  <circle cx="84" cy="146" r="9" fill="#0d3b38"/>
+  <circle cx="84" cy="180" r="9" fill="#0d3b38"/>
+  <circle cx="84" cy="214" r="9" fill="#0d3b38"/>
+  <circle cx="123" cy="78" r="9" fill="#0d3b38"/>
+  <circle cx="123" cy="112" r="9" fill="#0d3b38"/>
+  <circle cx="123" cy="146" r="9" fill="#0d3b38"/>
+  <circle cx="123" cy="180" r="9" fill="#0d3b38"/>
+  <circle cx="123" cy="214" r="9" fill="#0d3b38"/>
+  <circle cx="162" cy="78" r="9" fill="#0d3b38"/>
+  <circle cx="162" cy="112" r="9" fill="#0d3b38"/>
+  <circle cx="162" cy="146" r="9" fill="#0d3b38"/>
+  <circle cx="162" cy="180" r="9" fill="#0d3b38"/>
+  <circle cx="162" cy="214" r="9" fill="#0d3b38"/>
+  <circle cx="201" cy="78" r="9" fill="#0d3b38"/>
+  <circle cx="201" cy="112" r="9" fill="#0d3b38"/>
+  <circle cx="201" cy="146" r="9" fill="#0d3b38"/>
+  <circle cx="201" cy="180" r="9" fill="#0d3b38"/>
+  <circle cx="201" cy="214" r="9" fill="#0d3b38"/>
+  <circle cx="240" cy="78" r="9" fill="#0d3b38"/>
+  <circle cx="240" cy="112" r="9" fill="#0d3b38"/>
+  <circle cx="240" cy="146" r="9" fill="#0d3b38"/>
+  <circle cx="240" cy="180" r="9" fill="#0d3b38"/>
+  <circle cx="240" cy="214" r="9" fill="#0d3b38"/>
+  <circle cx="279" cy="78" r="9" fill="#0d3b38"/>
+  <circle cx="279" cy="112" r="9" fill="#0d3b38"/>
+  <circle cx="279" cy="146" r="9" fill="#0d3b38"/>
+  <circle cx="279" cy="180" r="9" fill="#0d3b38"/>
+  <circle cx="279" cy="214" r="9" fill="#0d3b38"/>
+  <circle cx="318" cy="78" r="9" fill="#0d3b38"/>
+  <circle cx="318" cy="112" r="9" fill="#0d3b38"/>
+  <circle cx="318" cy="146" r="9" fill="#0d3b38"/>
+  <circle cx="318" cy="180" r="9" fill="#0d3b38"/>
+  <circle cx="318" cy="214" r="9" fill="#0d3b38"/>
+  <circle cx="357" cy="78" r="9" fill="#0d3b38"/>
+  <circle cx="357" cy="112" r="9" fill="#0d3b38"/>
+  <circle cx="357" cy="146" r="9" fill="#0d3b38"/>
+  <circle cx="357" cy="180" r="9" fill="#0d3b38"/>
+  <circle cx="357" cy="214" r="9" fill="#0d3b38"/>
+  <text x="201" y="300" text-anchor="middle" class="q">every input the specification allows</text>
+  </g>
+  <rect x="852.0" y="160" width="150" height="90" rx="20" fill="#f4f7ec"/>
+  <text x="868.0" y="194" class="l">Human</text>
+  <text x="868.0" y="220" class="b" style="font-weight:400;fill:#3b5956">review</text>
+  <rect x="1021.5" y="120" width="150" height="130" rx="20" fill="#f4f7ec"/>
+  <text x="1037.5" y="154" class="l">LLM</text>
+  <text x="1037.5" y="180" class="b" style="font-weight:400;fill:#3b5956">judge</text>
+  <rect x="1191.0" y="80" width="150" height="170" rx="20" fill="#c6e3f7"/>
+  <text x="1207.0" y="114" class="l">Test</text>
+  <text x="1207.0" y="140" class="b" style="font-weight:400;fill:#3b5956">suites</text>
+  <rect x="1360.5" y="40" width="150" height="210" rx="20" fill="#ddefb4"/>
+  <text x="1376.5" y="74" class="l">Types and</text>
+  <text x="1376.5" y="100" class="b" style="font-weight:400;fill:#3b5956">schemas</text>
+  <rect x="1530.0" y="0" width="150" height="250" rx="20" fill="#fbe48a"/>
+  <text x="1546.0" y="34" class="l">Solvers and</text>
+  <text x="1546.0" y="60" class="b" style="font-weight:400;fill:#3b5956">proof</text>
+  <text x="1546.0" y="86" class="b" style="font-weight:400;fill:#3b5956">checkers</text>
+  <line x1="852" y1="268" x2="1672" y2="268" stroke="#0d3b38" stroke-width="3" marker-end="url(#a)"/>
+  <text x="852" y="300" class="q">evidence: what was looked at</text>
+  <text x="1660" y="300" text-anchor="end" class="q">guarantee: within the specification</text>
+</svg>
