@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="276" viewBox="0 0 1680 276">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0d3b38"/></marker>
+    <style>
+      .h { font: 600 24px "Unbounded"; fill: #0d3b38; letter-spacing: -0.5px; }
+      .n { font: 600 24px "Unbounded"; fill: #587471; letter-spacing: -0.5px; }
+      .k { font: 500 20px "Mona Sans"; fill: #3b5956; }
+      .t { font: 600 21px "Mona Sans"; fill: #0d3b38; }
+      .q { font: 400 19px "Mona Sans"; fill: #3b5956; }
+      .f { font: 500 21px "Mona Sans"; fill: #0d3b38; }
+      .ar { stroke: #0d3b38; stroke-width: 3; fill: none; marker-end: url(#a); }
+      .panel { fill: #f4f7ec; }
+      .cell { fill: #ffffff; }
+      .learned { fill: #c6e3f7; }
+      .written { fill: #ddefb4; }
+    </style>
+  </defs>
+
+  <!-- (a) Reference material: formalised once -->
+  <rect class="panel" x="0" y="0" width="828" height="276" rx="28"/>
+  <text x="28" y="50"><tspan class="n">a</tspan><tspan class="h" dx="14">Reference material</tspan></text>
+  <text x="28" y="84" class="k">laws, tax code, policies, standards, API contracts</text>
+
+  <rect class="cell" x="28" y="108" width="232" height="110" rx="20"/>
+  <text x="48" y="146" class="t">The text</text>
+  <text x="48" y="174" class="q">written for people,</text>
+  <text x="48" y="198" class="q">changed now and then</text>
+  <line class="ar" x1="264" y1="163" x2="292" y2="163"/>
+
+  <rect class="learned" x="298" y="108" width="232" height="110" rx="20"/>
+  <text x="318" y="146" class="t">Translate once</text>
+  <text x="318" y="174" class="q">a model drafts the</text>
+  <text x="318" y="198" class="q">formal version</text>
+  <line class="ar" x1="534" y1="163" x2="562" y2="163"/>
+
+  <rect class="written" x="568" y="108" width="232" height="110" rx="20"/>
+  <text x="588" y="146" class="t">Formal rules</text>
+  <text x="588" y="174" class="q">reviewed by experts,</text>
+  <text x="588" y="198" class="q">versioned, reused</text>
+
+  <text x="28" y="250" class="f">Formalise once, review with experts, reuse for every case.</text>
+
+  <!-- (b) Live inputs: translated every time -->
+  <rect class="panel" x="852" y="0" width="828" height="276" rx="28"/>
+  <text x="880" y="50"><tspan class="n">b</tspan><tspan class="h" dx="14">Live inputs</tspan></text>
+  <text x="880" y="84" class="k">requests, cases and documents from people and industry</text>
+
+  <rect class="cell" x="880" y="108" width="232" height="110" rx="20"/>
+  <text x="900" y="146" class="t">One case</text>
+  <text x="900" y="174" class="q">a request, a form,</text>
+  <text x="900" y="198" class="q">a contract to sign</text>
+  <line class="ar" x1="1116" y1="163" x2="1144" y2="163"/>
+
+  <rect class="learned" x="1150" y="108" width="232" height="110" rx="20"/>
+  <text x="1170" y="146" class="t">Translate each time</text>
+  <text x="1170" y="174" class="q">a model writes the</text>
+  <text x="1170" y="198" class="q">facts as symbols</text>
+  <line class="ar" x1="1386" y1="163" x2="1414" y2="163"/>
+
+  <rect class="written" x="1420" y="108" width="232" height="110" rx="20"/>
+  <text x="1440" y="146" class="t">Checker</text>
+  <text x="1440" y="174" class="q">applies the rules (a):</text>
+  <text x="1440" y="198" class="q">pass, or fail and why</text>
+
+  <text x="880" y="250" class="f">Translated every time, so errors happen per case: check them too.</text>
+</svg>

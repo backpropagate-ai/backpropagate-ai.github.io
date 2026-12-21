@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="230" viewBox="0 0 1680 230">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0d3b38"/></marker>
+    <style>
+      .t { font: 600 22px "Mona Sans"; fill: #0d3b38; }
+      .q { font: 500 19px "Mona Sans"; fill: #587471; }
+      .m { font: 500 18px "JetBrains Mono"; fill: #0d3b38; }
+      .ms { font: 500 18px "JetBrains Mono"; fill: #587471; }
+      .ar { stroke: #0d3b38; stroke-width: 3; fill: none; marker-end: url(#a); }
+      .nn { fill: #c6e3f7; }
+      .sy { fill: #ddefb4; }
+    </style>
+  </defs>
+
+  <!-- 1 Translate, then solve -->
+  <g>
+    <rect x="0" y="0" width="402" height="230" rx="28" fill="#f4f7ec"/>
+    <text x="94" y="44" text-anchor="middle" class="q">question</text>
+    <line class="ar" x1="94" y1="54" x2="94" y2="80"/>
+    <rect class="nn" x="24" y="88" width="140" height="60" rx="30"/>
+    <text x="94" y="126" text-anchor="middle" class="t">Model</text>
+    <text x="201" y="106" text-anchor="middle" class="q">code</text>
+    <line class="ar" x1="168" y1="118" x2="232" y2="118"/>
+    <rect class="sy" x="238" y="88" width="140" height="60" rx="10"/>
+    <text x="308" y="126" text-anchor="middle" class="t">Solver</text>
+    <line class="ar" x1="308" y1="152" x2="308" y2="178"/>
+    <text x="308" y="206" text-anchor="middle" class="t">exact answer</text>
+  </g>
+
+  <!-- 2 Neural-guided search -->
+  <g transform="translate(426 0)">
+    <rect x="0" y="0" width="402" height="230" rx="28" fill="#f4f7ec"/>
+    <rect class="nn" x="20" y="86" width="120" height="60" rx="30"/>
+    <text x="80" y="124" text-anchor="middle" class="t">Model</text>
+    <text x="80" y="176" text-anchor="middle" class="q">scores</text>
+    <path class="ar" d="M140 116 C 170 116, 186 122, 206 126" stroke-dasharray="6 6"/>
+    <g stroke="#0d3b38" fill="none">
+      <line x1="290" y1="48" x2="220" y2="120" stroke-width="2" opacity=".35"/>
+      <line x1="290" y1="48" x2="290" y2="120" stroke-width="5"/>
+      <line x1="290" y1="48" x2="360" y2="120" stroke-width="2" opacity=".35"/>
+      <line x1="290" y1="120" x2="250" y2="190" stroke-width="2" opacity=".35"/>
+      <line x1="290" y1="120" x2="330" y2="190" stroke-width="5"/>
+    </g>
+    <rect class="sy" x="272" y="30" width="36" height="36" rx="8"/>
+    <rect class="sy" x="202" y="102" width="36" height="36" rx="8"/>
+    <rect x="272" y="102" width="36" height="36" rx="8" fill="#0d3b38"/>
+    <rect class="sy" x="342" y="102" width="36" height="36" rx="8"/>
+    <rect class="sy" x="232" y="172" width="36" height="36" rx="8"/>
+    <rect x="312" y="172" width="36" height="36" rx="8" fill="#0d3b38"/>
+  </g>
+
+  <!-- 3 Constrained decoding -->
+  <g transform="translate(852 0)">
+    <rect x="0" y="0" width="402" height="230" rx="28" fill="#f4f7ec"/>
+    <rect class="nn" x="24" y="24" width="140" height="56" rx="28"/>
+    <text x="94" y="60" text-anchor="middle" class="t">Model</text>
+    <line class="ar" x1="94" y1="84" x2="94" y2="106"/>
+    <rect x="24" y="112" width="170" height="44" rx="10" fill="#ffffff"/>
+    <text x="38" y="141" class="m">{"amount":</text>
+    <rect class="sy" x="24" y="170" width="140" height="44" rx="10"/>
+    <text x="94" y="199" text-anchor="middle" class="t">Schema</text>
+    <line class="ar" x1="168" y1="192" x2="214" y2="192"/>
+    <rect class="sy" x="230" y="28" width="148" height="44" rx="10"/>
+    <text x="304" y="57" text-anchor="middle" class="m">42.50</text>
+    <rect x="230" y="96" width="148" height="44" rx="10" fill="#ffffff"/>
+    <text x="304" y="125" text-anchor="middle" class="ms">"hello"</text>
+    <line x1="246" y1="118" x2="362" y2="118" stroke="#0d3b38" stroke-width="3"/>
+    <rect x="230" y="164" width="148" height="44" rx="10" fill="#ffffff"/>
+    <text x="304" y="193" text-anchor="middle" class="ms">}</text>
+    <line x1="246" y1="186" x2="362" y2="186" stroke="#0d3b38" stroke-width="3"/>
+  </g>
+
+  <!-- 4 Symbolic training signal -->
+  <g transform="translate(1278 0)">
+    <rect x="0" y="0" width="402" height="230" rx="28" fill="#fbe48a"/>
+    <rect class="nn" x="24" y="44" width="140" height="60" rx="30"/>
+    <text x="94" y="82" text-anchor="middle" class="t">Model</text>
+    <text x="201" y="62" text-anchor="middle" class="q">output</text>
+    <line class="ar" x1="168" y1="74" x2="232" y2="74"/>
+    <rect class="sy" x="238" y="44" width="140" height="60" rx="10"/>
+    <text x="308" y="82" text-anchor="middle" class="t">Rules</text>
+    <path class="ar" d="M308 108 L308 150 Q308 162 296 162 L106 162 Q94 162 94 150 L94 114"/>
+    <text x="201" y="204" text-anchor="middle" class="t">loss or reward</text>
+  </g>
+</svg>

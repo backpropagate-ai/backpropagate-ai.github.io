@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="686" height="290" viewBox="0 0 686 290">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0d3b38"/></marker>
+    <style>
+      .h { font: 600 23px "Unbounded"; fill: #0d3b38; letter-spacing: -0.5px; }
+      .q { font: 400 21px "Mona Sans"; fill: #3b5956; }
+      .l { font: 500 21px "Mona Sans"; fill: #587471; }
+      .ar { stroke: #0d3b38; stroke-width: 3; fill: none; marker-end: url(#a); }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="300" height="110" rx="28" fill="#c6e3f7"/>
+  <text x="150" y="48" text-anchor="middle" class="h">Model</text>
+  <text x="150" y="82" text-anchor="middle" class="q">writes many programs</text>
+
+  <line class="ar" x1="306" y1="55" x2="378" y2="55"/>
+
+  <rect x="386" y="0" width="300" height="110" rx="28" fill="#ddefb4"/>
+  <text x="536" y="48" text-anchor="middle" class="h">Evaluator</text>
+  <text x="536" y="82" text-anchor="middle" class="q">checks and scores each</text>
+
+  <path class="ar" d="M536 116 C 536 170, 520 200, 470 214"/>
+
+  <rect x="193" y="180" width="300" height="110" rx="28" fill="#fbe48a"/>
+  <text x="343" y="228" text-anchor="middle" class="h">Best so far</text>
+  <text x="343" y="262" text-anchor="middle" class="q">goes into the next prompt</text>
+
+  <path class="ar" d="M216 214 C 166 200, 150 170, 150 120"/>
+  <text x="343" y="150" text-anchor="middle" class="l">repeat</text>
+</svg>

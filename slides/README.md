@@ -6,7 +6,7 @@ without a network: the fonts are in `fonts/`.
 
 | Deck | What it is |
 |---|---|
-| `session-01.md` | Session 01, An Introduction to Neurosymbolics and Verification in AI Systems. 60 minutes in four parts. Section 1 (the group) is written; Sections 2, 3 and 4 are outlines for review |
+| `session-01.md` | Session 01, An Introduction to Neurosymbolics and Verification in AI Systems. 60 slides: the main talk (cover, three sections and the closing slide "Next session: a deep dive and hands-on workshop") and an appendix with a glossary, background slides, worked flows and numbered references. The cover and dividers use `_paginate: skip`, so page numbers count content slides only. A PDF of the deck is in `pdf/` |
 
 ## Build and present
 
@@ -24,8 +24,8 @@ Needs Node, TeX Live with `xelatex`, `pdftocairo` (Poppler), Python 3 with Playw
 
 Every slide is 1920 × 1080 with 120px margins on all four sides, so content sits in 1680 × 840. It
 has twelve columns of 118px with 24px gutters, and the same 24px between rows. Every card, picture
-and figure starts and ends on a column edge. The part tag, the source line and the page number sit
-in the margins.
+and figure starts and ends on a column edge. The part tag, the source line, the wordmark and the page
+number sit in the margins.
 
 | To place | Write |
 |---|---|

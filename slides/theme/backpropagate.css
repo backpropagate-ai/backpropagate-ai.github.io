@@ -92,6 +92,12 @@ section::after {
   font: 400 22px/30px var(--sans); color: var(--quiet);
 }
 section[data-marpit-pagination]::after { content: attr(data-marpit-pagination); }
+/* The wordmark, quiet, in the bottom margin: right of the footer (which ends at 1516px), left of the page number */
+section:not(.cover)::before {
+  content: ""; position: absolute; right: 176px; bottom: 49px; width: 180px; height: 24px; margin: 0;
+  background: url("art/logo-wordmark.svg") right center / contain no-repeat; opacity: .75;
+}
+section.divider::before, section:not([data-marpit-pagination])::before { right: 120px; }
 
 /* 6 · Cards and columns ------------------------------------------------------------------------------ */
 .cols { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--gap); align-items: stretch; }

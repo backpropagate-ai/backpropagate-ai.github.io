@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="440" viewBox="0 0 1680 440">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0d3b38"/></marker>
+    <style>
+      .n { font: 700 24px "Unbounded"; fill: #0d3b38; }
+      .k { font: 600 23px "Mona Sans"; fill: #0d3b38; }
+      .h { font: 600 30px "Unbounded"; fill: #0d3b38; letter-spacing: -0.6px; }
+      .hs { font: 600 26px "Unbounded"; fill: #0d3b38; letter-spacing: -0.5px; }
+      .q { font: 400 23px "Mona Sans"; fill: #3b5956; }
+      .l { font: 500 21px "Mona Sans"; fill: #587471; }
+      .p { font: 600 22px "Mona Sans"; fill: #0d3b38; }
+      .ar { stroke: #0d3b38; stroke-width: 3; fill: none; marker-end: url(#a); }
+      .bk { stroke: #0d3b38; stroke-width: 3; fill: none; marker-end: url(#a); stroke-dasharray: 8 7; }
+    </style>
+  </defs>
+
+  <!-- Top row: written-out knowledge, the specification, the colour key -->
+  <rect x="0" y="0" width="470" height="150" rx="28" fill="#ddefb4"/>
+  <text x="32" y="66" class="hs">Written-out knowledge</text>
+  <text x="32" y="106" class="q">facts, tools, rules on its output</text>
+
+  <rect x="605" y="0" width="470" height="150" rx="28" fill="#ddefb4"/>
+  <text x="32" y="48" transform="translate(605 0)"><tspan class="n">2</tspan><tspan class="k" dx="14">What counts as right?</tspan></text>
+  <text x="637" y="94" class="h">A specification</text>
+  <text x="637" y="130" class="q">written out: the hard part</text>
+
+  <rect x="1210" y="34" width="64" height="36" rx="18" fill="#c6e3f7"/>
+  <text x="1292" y="60" class="l">learned</text>
+  <rect x="1210" y="88" width="64" height="36" rx="8" fill="#ddefb4"/>
+  <text x="1292" y="114" class="l">written out</text>
+
+  <line class="ar" x1="235" y1="156" x2="235" y2="196"/>
+  <line class="ar" x1="840" y1="156" x2="840" y2="196"/>
+
+  <!-- Middle row: the model proposes, the checker decides -->
+  <rect x="0" y="204" width="470" height="164" rx="56" fill="#c6e3f7"/>
+  <text x="40" y="250"><tspan class="n">1</tspan><tspan class="k" dx="14">Who proposes?</tspan></text>
+  <text x="40" y="296" class="h">A learned model</text>
+  <text x="40" y="334" class="q">flexible, approximate</text>
+
+  <text x="537" y="272" text-anchor="middle" class="l">candidate</text>
+  <line class="ar" x1="476" y1="286" x2="597" y2="286"/>
+
+  <rect x="605" y="204" width="470" height="164" rx="28" fill="#ddefb4"/>
+  <text x="637" y="250"><tspan class="n">3</tspan><tspan class="k" dx="14">Who checks, and how strongly?</tspan></text>
+  <text x="637" y="296"><tspan class="h">A checker</tspan><tspan class="q" dx="14">outside the model</tspan></text>
+  <text x="637" y="334" class="q">tests → solvers → proof checkers</text>
+
+  <text x="1142" y="272" text-anchor="middle" class="l">pass</text>
+  <line class="ar" x1="1081" y1="286" x2="1202" y2="286"/>
+
+  <rect x="1210" y="231" width="470" height="110" rx="28" fill="#f4f7ec"/>
+  <text x="1242" y="278" class="hs">Accept</text>
+  <text x="1242" y="314" class="q">it meets the specification</text>
+
+  <!-- Return lane: what goes back to the model -->
+  <path class="bk" d="M840 374 L840 400 Q840 414 826 414 L249 414 Q235 414 235 400 L235 378"/>
+  <rect x="296" y="392" width="216" height="44" rx="22" fill="#f4f7ec"/>
+  <text x="404" y="422" text-anchor="middle" class="p">Feed back errors</text>
+  <rect x="536" y="392" width="228" height="44" rx="22" fill="#ddefb4"/>
+  <text x="650" y="422" text-anchor="middle" class="p">Train on verdicts</text>
+</svg>

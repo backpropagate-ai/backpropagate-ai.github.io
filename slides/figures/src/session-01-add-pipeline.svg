@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="252" viewBox="0 0 1680 252">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0d3b38"/></marker>
+    <style>
+      .h { font: 600 24px "Unbounded"; fill: #0d3b38; letter-spacing: -0.5px; }
+      .q { font: 400 21px "Mona Sans"; fill: #3b5956; }
+      .m { font: 500 17px "JetBrains Mono"; fill: #0d3b38; }
+      .l { font: 500 21px "Mona Sans"; fill: #587471; }
+      .ar { stroke: #0d3b38; stroke-width: 3; fill: none; marker-end: url(#a); }
+      .bk { stroke: #0d3b38; stroke-width: 3; fill: none; marker-end: url(#a); stroke-dasharray: 8 7; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="300" height="160" rx="28" fill="#f4f7ec" stroke="#c9d3bf" stroke-width="2"/>
+  <text x="28" y="44" class="h">Documents</text>
+  <text x="28" y="82" class="q">an HR handbook,</text>
+  <text x="28" y="108" class="q">a statute, a manual;</text>
+  <text x="28" y="134" class="q">plain language</text>
+
+  <line class="ar" x1="304" y1="80" x2="339" y2="80"/>
+
+  <rect x="345" y="0" width="300" height="160" rx="28" fill="#ddefb4"/>
+  <text x="373" y="44" class="h">Symbols</text>
+  <text x="373" y="82" class="q">variables and types</text>
+  <text x="373" y="112" class="m">isFullTime: BOOL</text>
+  <text x="373" y="136" class="m">tenureMonths: INT</text>
+
+  <line class="ar" x1="649" y1="80" x2="684" y2="80"/>
+
+  <rect x="690" y="0" width="300" height="160" rx="28" fill="#ddefb4"/>
+  <text x="718" y="44" class="h">Logic</text>
+  <text x="718" y="78" class="q">rules in SMT-LIB</text>
+  <text x="718" y="106" class="m">(=&gt; (and isFullTime</text>
+  <text x="718" y="128" class="m">  (&gt; tenureMonths 12))</text>
+  <text x="718" y="150" class="m">  eligible)</text>
+
+  <line class="ar" x1="994" y1="80" x2="1029" y2="80"/>
+
+  <rect x="1035" y="0" width="300" height="160" rx="28" fill="#ddefb4"/>
+  <text x="1063" y="44" class="h">Solver</text>
+  <text x="1063" y="82" class="q">an SMT solver checks</text>
+  <text x="1063" y="108" class="q">the answer’s claims</text>
+  <text x="1063" y="134" class="q">against every rule</text>
+
+  <line class="ar" x1="1339" y1="80" x2="1374" y2="80"/>
+
+  <rect x="1380" y="0" width="300" height="160" rx="28" fill="#fbe48a"/>
+  <text x="1408" y="44" class="h">Result</text>
+  <text x="1408" y="82" class="q">valid or invalid,</text>
+  <text x="1408" y="108" class="q">the rules it used,</text>
+  <text x="1408" y="134" class="q">a scenario</text>
+
+  <rect x="0" y="172" width="300" height="40" rx="20" fill="#c6e3f7"/>
+  <text x="150" y="199" text-anchor="middle" class="q">each answer: LLMs translate</text>
+
+  <rect x="345" y="172" width="645" height="40" rx="20" fill="#c6e3f7"/>
+  <text x="667" y="199" text-anchor="middle" class="q">built once: an LLM drafts, an expert reviews</text>
+
+  <path class="bk" d="M1530 166 L1530 222 Q1530 236 1516 236 L164 236 Q150 236 150 222 L150 220"/>
+  <rect x="560" y="220" width="560" height="32" fill="#ffffff"/>
+  <text x="840" y="243" text-anchor="middle" class="l">invalid: the failed rules go back to the agent to rewrite</text>
+</svg>
