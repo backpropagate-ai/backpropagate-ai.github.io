@@ -1,0 +1,17 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//backpropagate.ai//Sessions//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:session-02@backpropagate.ai
+SEQUENCE:0
+DTSTAMP:20261222T000000Z
+DTSTART:20261228T170000Z
+DTEND:20261228T183000Z
+SUMMARY:backpropagate.ai Session 02: AI Roundup 2026
+DESCRIPTION:Online. Registration and link: https://luma.com/iblleqdg
+LOCATION:https://luma.com/iblleqdg
+URL:https://luma.com/iblleqdg
+END:VEVENT
+END:VCALENDAR
