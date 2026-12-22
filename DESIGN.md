@@ -105,7 +105,7 @@ LaTeX preamble and the decks are in [`slides/`](slides/README.md).
 ## A new session
 
 1. Write its picture as a function in `design/art.py`, add it to `PICTURES`, and run the file.
-2. In `index.html`, change the card and its back, the event, the objectives and readings, and the months.
+2. In `index.html`, move the last session into Previous sessions; then change the card and its back, the event, the objectives and readings, and the months.
 3. In `design/cards.html`, change the title, the photo, the name and the picture; run `design/render.py`.
 4. Update `assets/events/`, the link preview texts and the structured data in `index.html`.
 5. Upload the poster to Luma. The Luma page is the source of truth for the date.
@@ -122,7 +122,7 @@ LaTeX preamble and the decks are in [`slides/`](slides/README.md).
 
 ## Still open
 
-- The months of Sessions 02 and 03, and whether Session 02 takes an open problem from Session 01.
+- The dates of Sessions 03 and 04, and whether Session 03 takes an open problem from Session 01.
 - Whether sessions are in person, online or both. Luma says in person; the structured data in
   `index.html` says both.
 - A form for people who want to hear about later sessions. An earlier one is in git history
@@ -155,3 +155,4 @@ LaTeX preamble and the decks are in [`slides/`](slides/README.md).
 | 2026-12-16 | Session 01 is "An Introduction to Neurosymbolics and Verification in AI Systems". The heading of Sessions is the name of the series, in place of "How do we know an answer is right?" | Prabakaran |
 | 2026-12-16 | The networks behind the header and the Sessions picture have 1,009 weights in three hidden layers (before: 151 and 337, in two). The view of the header was turned so that its valleys do not look like a face | Prabakaran; compared and built by Claude |
 | 2026-12-20 | Slides follow this file: a Marp theme, a LaTeX preamble with the same tokens, JetBrains Mono for code, and a twelve-column grid. Session decks are built locally, in `slides/`, instead of in Claude Slides | Prabakaran; built by Claude |
+| 2026-12-22 | Session 02 is AI Roundup 2026, on 28 December; the open problem from Session 01 moves to Session 03. Past sessions close into rows under Previous sessions, with their objectives and readings kept | Prabakaran; built by Claude |

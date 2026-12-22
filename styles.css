@@ -54,7 +54,7 @@
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--bar) + 24px); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/28px var(--sans); -webkit-font-smoothing: antialiased; }
-h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; padding: 0; }
+h1, h2, h3, h4, p, ol, ul, dl, dd, figure { margin: 0; padding: 0; }
 ol, ul { list-style: none; }
 img, svg, canvas { display: block; max-width: 100%; }
 button { font: inherit; color: inherit; }
@@ -182,6 +182,19 @@ p a:hover, dd a:hover, li a:hover { text-decoration-thickness: 3px; }
 .poster img { width: 100%; height: 100%; object-fit: cover; }
 .aims { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 40px; }
 .who { margin-top: 36px; }
+/* The three parts of a session, and the archive: one closed row for each past session */
+.topics { margin-top: var(--gap); }
+.topics .label { margin-bottom: 4px; }
+.past { margin-top: 56px; }
+.past > h3 { margin-bottom: 20px; }
+.past details + details { margin-top: var(--gap); }
+.past summary { display: grid; grid-template-columns: 170px 1fr 28px; gap: 24px; align-items: center; list-style: none; cursor: pointer; }
+.past summary::-webkit-details-marker { display: none; }
+.past summary::after { content: "+"; color: var(--ink); font: 600 26px/28px var(--block); text-align: right; }
+.past [open] summary::after { content: "–"; }
+.past summary:focus-visible { border-radius: var(--r); }
+.past [open] summary { margin-bottom: var(--gap); }
+.past summary b { font-weight: 560; }
 .hour { display: grid; grid-template-columns: 25fr 20fr 15fr; gap: var(--gap); }
 .hour b { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; font-size: 17px; line-height: 26px; }
 .hour b span { font-weight: 450; white-space: nowrap; }
@@ -251,6 +264,8 @@ p a:hover, dd a:hover, li a:hover { text-decoration-thickness: 3px; }
   .pair, .three, .hour, .aims, .ways { grid-template-columns: 1fr; }
   .aims, .ways { gap: 24px; }
   .card, .event { padding: 24px 20px; }
+  .past summary { grid-template-columns: 1fr 24px; gap: 4px 16px; }
+  .past summary > span { grid-column: 1 / -1; }
   .month > li { grid-template-columns: 34px 1fr; column-gap: 0; }
   .month > li > span + span { grid-column: 2; }
   .facts > div { grid-template-columns: 56px 1fr; }
