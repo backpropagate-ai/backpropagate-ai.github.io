@@ -180,6 +180,11 @@ p a:hover, dd a:hover, li a:hover { text-decoration-thickness: 3px; }
 /* width and ratio are fixed, so nothing below moves when the poster arrives */
 .poster { display: block; width: 100%; aspect-ratio: 1; border-radius: 20px; overflow: hidden; }
 .poster img { width: 100%; height: 100%; object-fit: cover; }
+/* Luma's form. Its cover and its button sit side by side from 680px, and stack below that. */
+.event > .signup { display: block; grid-column: 1 / -1; container-type: inline-size; }
+.signup iframe { display: block; width: 100%; height: 860px; border: 0; border-radius: 20px; }
+@container (max-width: 380px) { .signup iframe { height: 800px; } }
+@container (min-width: 680px) { .signup iframe { height: 480px; } }
 .aims { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 40px; }
 .who { margin-top: 36px; }
 /* The three parts of a session, and the archive: one closed row for each past session */
