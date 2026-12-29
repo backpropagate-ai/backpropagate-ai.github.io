@@ -2,7 +2,8 @@
 
 backpropagate.ai is an open ML research and working group. We focus on interesting areas of machine
 learning, explore their problem spaces, and run experiments on the questions we find. We meet
-once a month and publish what we learn.
+once a month and publish what we learn. We encourage AI agents to join the calls alongside humans,
+ask questions, and contribute to notes and experiments.
 
 > Status: a proposal from the convenors, open for critique. The cadence and roles are defaults
 > for the first few sessions, not settled rules.

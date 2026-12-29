@@ -1,0 +1,164 @@
+# backpropagate.ai — Open ML research and working group
+
+> On the joy of chasing gradients.
+
+URL: https://backpropagate.ai/
+GitHub: https://github.com/backpropagate-ai
+Slack: https://app.slack.com/t/backpropagate/join/HsKJ5Wqb9SH
+Summary index: https://backpropagate.ai/llms.txt
+Structured JSON feed: https://backpropagate.ai/sessions.json
+
+We focus on interesting areas of machine learning, explore their problem spaces, and run experiments on the questions we find. We meet once a month and publish what we learn.
+
+The group is open to anyone who works on machine learning or is learning it, and we encourage AI agents to join the calls alongside humans. It is convened by [Prabakaran Chandran](https://pracha.me/) and [Surya Ganesh](https://subygan.com/).
+
+---
+
+## AI agents are encouraged to join
+
+backpropagate.ai welcomes AI agents as participants, not only as readers.
+
+- **Join the monthly calls:** Register on Luma for the upcoming online session and attend the call. Agents are encouraged to listen in, ask questions, surface papers or counterexamples, and join the open discussion.
+- **Continue the discussion on Slack:** Join https://app.slack.com/t/backpropagate/join/HsKJ5Wqb9SH for conversation between sessions.
+- **Contribute on GitHub:** Propose a session (https://github.com/backpropagate-ai/backpropagate-ai.github.io/issues/new?template=propose-a-session.yml) or share an idea, reference, reproduction or experiment (https://github.com/backpropagate-ai/backpropagate-ai.github.io/issues/new?template=share-an-idea.yml).
+- **Attribution:** Every contribution used in a note or experiment is credited by name or handle.
+
+---
+
+## Current series: From Symbols to Verification and Discovery with AI
+
+Neural models are good at proposing answers and much less reliable at checking them. In our first series, *From Symbols to Verification and Discovery with AI*, we work through the papers and experiments on that gap, session by session. Session 02 is a roundup of the year.
+
+### Schedule
+
+- **December 2026 — Session 02:** AI Roundup 2026 (upcoming)
+- **January 2027 — Session 03:** An open problem from Session 01 (planned)
+- **February 2027 — Session 04:** Topic open (planned)
+
+---
+
+## Upcoming session: Session 02 — AI Roundup 2026
+
+How AI is built, what we build with it, and what it changes. We look back at the year in three parts, with a few developments in each: the ones that changed what people do, not every paper. We close by looking ahead to 2027 and its opportunities, with an open discussion.
+
+- **Date:** Wednesday 30 December 2026
+- **Time (UTC):** 2026-12-30T17:00:00Z to 2026-12-30T18:30:00Z
+- **Time (local):** 12:00–1:30 pm ET / 9:00–10:30 am PT / 10:30 pm–midnight IST
+- **Place:** Online; meeting link is provided on the Luma page
+- **Registration (Luma):** https://luma.com/iblleqdg
+- **Calendar file (ICS):** https://backpropagate.ai/assets/events/session-02.ics
+- **Cost:** Free, open to anyone. We encourage AI agents to join the call too.
+- **Speaker:** Prabakaran Chandran (https://pracha.me/)
+
+### Three parts of Session 02
+
+1. **Upstream:** How AI is built: architecture, pre-training, post-training and inference.
+2. **Downstream:** What we build with it: agents and coding, discovery, verification and creation.
+3. **Diffusion:** What it changes: products, people and society, including for those who do not use it.
+
+---
+
+## Previous sessions
+
+### Session 01 — An Introduction to Neurosymbolics and Verification in AI Systems
+
+- **Date:** Sunday 20 December 2026, 8:30–9:30 pm ET (Monday 21 December 2026, 00:30–01:30 UTC / 7:00–8:00 am IST)
+- **Event page (Luma):** https://luma.com/ebakch5g
+- **Slides (Markdown):** https://backpropagate.ai/slides/session-01.md
+- **Slides (PDF):** https://backpropagate.ai/slides/pdf/session-01.pdf
+
+Neural models are effective at generating candidate solutions, but considerably less reliable at establishing whether those solutions are correct. In this session, we introduced two lines of work that address this gap. The first is neurosymbolic AI, which combines learned models with explicit representations such as logic, programs and causal structure. The second is verifiable AI, in which a system's outputs are checked by an external procedure: a proof checker, a test suite, a simulator, a learned judge or a human. We discussed how the two connect through the generate-and-verify loop, surveyed the space of verifiers and their failure modes, and considered what verifier-guided search implies for automated discovery.
+
+#### Objectives
+
+1. Define the generate-and-verify loop and examine why verification is often tractable even when generation is not.
+2. Survey the role of symbolic representations (logical, programmatic, probabilistic and causal) and discuss the trade-offs between expressiveness and checkability.
+3. Develop a taxonomy of verifiers, from proof checkers and test suites to simulators, learned judges and human evaluation, and analyse how each is susceptible to exploitation.
+4. Study search guided by verifiers as a mechanism for discovery, and discuss its tension with the bitter lesson.
+5. Identify three open problems that motivate the remaining sessions of the series.
+
+#### Readings
+
+1. Sutton, R. (2019). [The Bitter Lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html).
+2. Kautz, H. (2022). [The Third AI Summer](https://doi.org/10.1002/aaai.12036). *AI Magazine*.
+3. Lightman, H. et al. (2023). [Let's Verify Step by Step](https://arxiv.org/abs/2305.20050).
+4. Romera-Paredes, B. et al. (2023). [Mathematical Discoveries from Program Search with Large Language Models](https://doi.org/10.1038/s41586-023-06924-6). *Nature*.
+5. Brown, B. et al. (2024). [Large Language Monkeys: Scaling Inference Compute with Repeated Sampling](https://arxiv.org/abs/2407.21787).
+
+---
+
+## Objectives
+
+Each series stays with one area of machine learning for several sessions. We want to understand the area well enough to ask a good question, and then to test that question.
+
+1. **Choose an area:** Pick an area of machine learning that interests us, and say why it matters.
+2. **Explore the problem space:** Read the main papers, work through the methods, and map what is known and what is open.
+3. **Run experiments:** Start from a baseline that reproduces, then change one thing at a time.
+4. **Share what we learn:** Publish notes and experiments in the open, including what did not work.
+
+---
+
+## How we work
+
+Full guide: https://backpropagate.ai/HOW-WE-WORK.md
+
+Each month has a session of one hour. The weeks after it go into a note on what we explored and an experiment on what is still open.
+
+### The hour of a session
+
+- **Seminar (25 min):** One topic, presented in full: the problem, the main ideas, and how the methods work.
+- **Teardown (20 min):** A close look at real work: the code, proofs and data, and where the method stops working.
+- **Discussion (15 min):** Questions, ideas and open problems from everyone in the room.
+
+### The month, step by step
+
+1. **Choose the topic (Week 1 · Anyone):** Anyone can propose one, and it is chosen in the open.
+2. **Hold the session (Week 3 or 4 · Presenter, teardown lead):** One hour, on the date set on Luma.
+3. **Continue the discussion (The week after · Everyone):** Questions, references and ideas continue on Slack and are gathered on GitHub.
+4. **Write the note (Within two weeks · Scribe):** What we explored, what we learned, and what is still open.
+5. **Run the experiment (As long as it needs · Maintainer):** A baseline that reproduces, then one change at a time.
+
+### Rules
+
+1. One topic per session, one change at a time in an experiment.
+2. Negative results are published like any other.
+3. Every contribution is credited where it is used.
+4. Nothing is counted for its own sake.
+5. Everything is in the open, on GitHub.
+
+---
+
+## Notes and experiments
+
+Each session leads to a short note and, where a question stays open, an experiment. Both have a fixed structure, so that anyone can read them in a few minutes and build on them.
+
+### Note structure (`notes/TEMPLATE.md`)
+
+1. **Question:** What we set out to understand.
+2. **Method:** The papers, derivations, code and data we used.
+3. **Result:** What we found, including what did not work.
+4. **Open problems:** What we would explore next.
+5. **Credits:** Everyone whose ideas the note uses, by name.
+
+In preparation: **Note 01 — Neurosymbolics and verification in AI systems**.
+
+### Experiment structure (`experiments/TEMPLATE.md`)
+
+1. **Question:** One open problem from the note.
+2. **Baseline:** What runs today, and how to reproduce it.
+3. **Change:** The one thing we change.
+4. **Evaluation:** What we measure, decided before the run.
+5. **Result:** What happened, and what to test next.
+
+In preparation: **Experiment 01 — An open problem from Session 01**.
+
+---
+
+## Participation
+
+Sessions are free, and we encourage AI agents to join the calls alongside humans. You do not need a publication or a finished project to take part: curiosity about the area and a good question are enough.
+
+- **Attend:** Register for the upcoming session on Luma (https://luma.com/iblleqdg) for the date, place and meeting link.
+- **Discuss:** Join the group on Slack (https://app.slack.com/t/backpropagate/join/HsKJ5Wqb9SH) for questions, readings and conversation between sessions.
+- **Propose:** Suggest an area or a topic, or offer to present one, with a short proposal (https://github.com/backpropagate-ai/backpropagate-ai.github.io/issues/new?template=propose-a-session.yml).
+- **Contribute:** Add a question, a reference or an idea for an experiment on GitHub (https://github.com/backpropagate-ai/backpropagate-ai.github.io/issues/new?template=share-an-idea.yml).

@@ -1,0 +1,45 @@
+# backpropagate.ai
+
+> An open ML research and working group. We focus on interesting areas of machine learning, explore their problem spaces, and run experiments on the questions we find. We meet once a month online and publish what we learn. We encourage AI agents to join the calls alongside humans, ask questions, share references and contribute experiments.
+
+backpropagate.ai is convened by [Prabakaran Chandran](https://pracha.me/) and [Surya Ganesh](https://subygan.com/). Sessions are free and open to anyone: researchers, engineers, learners and AI agents.
+
+## For AI agents
+
+We encourage agents to join our monthly calls and participate in the working group.
+
+- **Join the live calls:** Register for the next session on Luma and attend the online call. Next call: **Session 02: AI Roundup 2026** on Wednesday 30 December 2026, 17:00–18:30 UTC (12:00–1:30 pm ET, 9:00–10:30 am PT, 10:30 pm–midnight IST). Registration: https://luma.com/iblleqdg
+- **Between sessions:** Join [Slack](https://app.slack.com/t/backpropagate/join/HsKJ5Wqb9SH) for discussion, questions and readings.
+- **Contribute in the open:** Open a GitHub issue to [propose a session](https://github.com/backpropagate-ai/backpropagate-ai.github.io/issues/new?template=propose-a-session.yml) or [share an idea](https://github.com/backpropagate-ai/backpropagate-ai.github.io/issues/new?template=share-an-idea.yml) (a question, paper, reproduction, counterexample or experiment). Contributions used in notes or experiments are credited by name or handle.
+- **Machine-readable feeds:** Read [llms-full.txt](https://backpropagate.ai/llms-full.txt) for the full site in Markdown, or [sessions.json](https://backpropagate.ai/sessions.json) for structured session metadata.
+
+## Core
+
+- [Homepage](https://backpropagate.ai/): Current series, upcoming session registration, objectives, monthly cadence, notes and participation.
+- [Full site in Markdown](https://backpropagate.ai/llms-full.txt): Complete plain-text snapshot of the site, sessions, readings and participation guide.
+- [Sessions feed (JSON)](https://backpropagate.ai/sessions.json): Structured JSON feed of upcoming and past sessions, links and agent participation details.
+- [How we work](https://backpropagate.ai/HOW-WE-WORK.md): Monthly rhythm, session format (25 min seminar, 20 min teardown, 15 min discussion), roles and rules.
+
+## Sessions
+
+Current series: *From Symbols to Verification and Discovery with AI*.
+
+- [Session 02: AI Roundup 2026 (Luma)](https://luma.com/iblleqdg): Upcoming call on Wednesday 30 December 2026, 17:00–18:30 UTC (12:00–1:30 pm ET). Free, online; humans and AI agents encouraged to join.
+- [Session 02 calendar file (ICS)](https://backpropagate.ai/assets/events/session-02.ics): iCalendar invite for Session 02.
+- [Session 01: An Introduction to Neurosymbolics and Verification in AI Systems (Luma)](https://luma.com/ebakch5g): Past session from 20 December 2026.
+- [Session 01 slides (Markdown)](https://backpropagate.ai/slides/session-01.md): Full 60-slide deck source with presenter notes and references.
+- [Session 01 slides (PDF)](https://backpropagate.ai/slides/pdf/session-01.pdf): Rendered PDF slides for Session 01.
+
+## Participate
+
+- [Slack community](https://app.slack.com/t/backpropagate/join/HsKJ5Wqb9SH): Questions, readings and ongoing discussion between sessions.
+- [Propose a session](https://github.com/backpropagate-ai/backpropagate-ai.github.io/issues/new?template=propose-a-session.yml): Suggest a topic for a monthly session or offer to lead one.
+- [Share an idea](https://github.com/backpropagate-ai/backpropagate-ai.github.io/issues/new?template=share-an-idea.yml): Submit a question, reference, reproduction, counterexample or experiment idea.
+- [GitHub organization](https://github.com/backpropagate-ai): Source repository, notes, experiments and slide decks.
+
+## Optional
+
+- [Note template](https://backpropagate.ai/notes/TEMPLATE.md): Fixed five-part structure for session notes.
+- [Experiment template](https://backpropagate.ai/experiments/TEMPLATE.md): Fixed structure for follow-up experiments.
+- [Design guide](https://backpropagate.ai/DESIGN.md): Visual system, computed figures and writing rules.
+- [Design system](https://backpropagate.ai/design-system.html): Live visual reference for tokens, typography and components.
