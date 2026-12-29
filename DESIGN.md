@@ -72,7 +72,7 @@ small titles. Mona Sans for everything else. JetBrains Mono for code, with its l
   heading and a short text beside it. Anything long follows at full width.
 - One corner radius (`--r`, 28px) for pictures and cards, and round buttons. No outlines, rules or shadows.
 - The bar stays at the top. Nothing else sticks while the page scrolls.
-- Below 1180px the section links move into a menu; below 860px the sections stack; below 700px
+- Below 1240px the section links move into a menu; below 860px the sections stack; below 700px
   everything is one column. A phone held sideways gets a header that fits one screen.
 
 ## Motion
