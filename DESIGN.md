@@ -15,6 +15,7 @@ Everything else is quiet, so that the pictures and the words carry the page.
 | File | What it is |
 |---|---|
 | `index.html`, `404.html` | The pages. Plain HTML, no build step |
+| `llms.txt`, `llms-full.txt`, `llm.txt`, `sessions.json` | Machine-readable site index, full Markdown snapshot and structured sessions feed for AI agents |
 | `styles.css` | Colours, type, layout, day and night |
 | `site.js` | The menu, the current section in the bar, the cards that turn |
 | `landscape.js` | The moving header |
@@ -107,7 +108,7 @@ LaTeX preamble and the decks are in [`slides/`](slides/README.md).
 1. Write its picture as a function in `design/art.py`, add it to `PICTURES`, and run the file.
 2. In `index.html`, move the last session into Previous sessions; then change the card and its back, the event, the objectives and readings, and the months.
 3. In `design/cards.html`, change the title, the photo, the name and the picture; run `design/render.py`.
-4. Update `assets/events/`, the link preview texts and the structured data in `index.html`.
+4. Update `assets/events/`, `llms.txt`, `llms-full.txt`, `llm.txt`, `sessions.json`, `sitemap.xml`, the link preview texts and the structured data in `index.html`.
 5. Upload the poster to Luma. The Luma page is the source of truth for the date.
 
 ## How we write

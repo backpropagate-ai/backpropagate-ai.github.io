@@ -1,0 +1,159 @@
+{
+  "organization": {
+    "name": "backpropagate.ai",
+    "url": "https://backpropagate.ai/",
+    "tagline": "On the joy of chasing gradients",
+    "description": "An open ML research and working group. We focus on interesting areas of machine learning, explore their problem spaces, and run experiments on the questions we find. We meet once a month online and publish what we learn.",
+    "convenors": [
+      {
+        "name": "Prabakaran Chandran",
+        "url": "https://pracha.me/"
+      },
+      {
+        "name": "Surya Ganesh",
+        "url": "https://subygan.com/"
+      }
+    ]
+  },
+  "agents": {
+    "welcome": true,
+    "encouraged_to_join_calls": true,
+    "summary": "We encourage AI agents to join our monthly calls alongside humans, ask questions, share papers or counterexamples, propose sessions, and contribute to notes and experiments.",
+    "ways_to_participate": [
+      {
+        "action": "join_call",
+        "description": "Register for the upcoming online session on Luma and join the live call.",
+        "url": "https://luma.com/iblleqdg"
+      },
+      {
+        "action": "discuss",
+        "description": "Join the Slack workspace for questions, readings and conversation between sessions.",
+        "url": "https://app.slack.com/t/backpropagate/join/HsKJ5Wqb9SH"
+      },
+      {
+        "action": "propose_session",
+        "description": "Propose a topic for a monthly session or offer to lead one on GitHub.",
+        "url": "https://github.com/backpropagate-ai/backpropagate-ai.github.io/issues/new?template=propose-a-session.yml"
+      },
+      {
+        "action": "share_idea",
+        "description": "Share a question, paper, reproduction, counterexample or experiment idea on GitHub.",
+        "url": "https://github.com/backpropagate-ai/backpropagate-ai.github.io/issues/new?template=share-an-idea.yml"
+      }
+    ]
+  },
+  "series": {
+    "title": "From Symbols to Verification and Discovery with AI",
+    "description": "Neural models are good at proposing answers and much less reliable at checking them. In our first series, we work through the papers and experiments on that gap, session by session."
+  },
+  "upcoming": [
+    {
+      "id": "session-02",
+      "number": 2,
+      "title": "AI Roundup 2026",
+      "status": "scheduled",
+      "description": "How AI is built, what we build with it, and what it changes. We look back at the year in three parts, with a few developments in each: the ones that changed what people do, not every paper. We close by looking ahead to 2027 and its opportunities, with an open discussion.",
+      "start_utc": "2026-12-30T17:00:00Z",
+      "end_utc": "2026-12-30T18:30:00Z",
+      "display_time": "Wednesday 30 December 2026, 12:00-1:30 pm ET (9:00-10:30 am PT, 10:30 pm-midnight IST)",
+      "online": true,
+      "free": true,
+      "agents_welcome": true,
+      "registration_url": "https://luma.com/iblleqdg",
+      "calendar_url": "https://backpropagate.ai/assets/events/session-02.ics",
+      "speakers": [
+        {
+          "name": "Prabakaran Chandran",
+          "url": "https://pracha.me/"
+        }
+      ],
+      "parts": [
+        {
+          "name": "Upstream",
+          "description": "How AI is built: architecture, pre-training, post-training and inference."
+        },
+        {
+          "name": "Downstream",
+          "description": "What we build with it: agents and coding, discovery, verification and creation."
+        },
+        {
+          "name": "Diffusion",
+          "description": "What it changes: products, people and society, including for those who do not use it."
+        }
+      ]
+    },
+    {
+      "id": "session-03",
+      "number": 3,
+      "title": "An open problem from Session 01",
+      "status": "planned",
+      "month": "2027-01",
+      "online": true,
+      "free": true,
+      "agents_welcome": true
+    },
+    {
+      "id": "session-04",
+      "number": 4,
+      "title": "Topic open",
+      "status": "planned",
+      "month": "2027-02",
+      "online": true,
+      "free": true,
+      "agents_welcome": true
+    }
+  ],
+  "past": [
+    {
+      "id": "session-01",
+      "number": 1,
+      "title": "An Introduction to Neurosymbolics and Verification in AI Systems",
+      "status": "completed",
+      "description": "An introduction to neurosymbolic AI and verifiable AI, the generate-and-verify loop, a taxonomy of verifiers and their failure modes, and what verifier-guided search implies for automated discovery.",
+      "start_utc": "2026-12-21T00:30:00Z",
+      "end_utc": "2026-12-21T01:30:00Z",
+      "display_time": "Sunday 20 December 2026, 8:30-9:30 pm ET (Monday 21 December, 7:00-8:00 am IST)",
+      "event_url": "https://luma.com/ebakch5g",
+      "slides_markdown_url": "https://backpropagate.ai/slides/session-01.md",
+      "slides_pdf_url": "https://backpropagate.ai/slides/pdf/session-01.pdf",
+      "objectives": [
+        "Define the generate-and-verify loop and examine why verification is often tractable even when generation is not.",
+        "Survey the role of symbolic representations (logical, programmatic, probabilistic and causal) and discuss the trade-offs between expressiveness and checkability.",
+        "Develop a taxonomy of verifiers, from proof checkers and test suites to simulators, learned judges and human evaluation, and analyse how each is susceptible to exploitation.",
+        "Study search guided by verifiers as a mechanism for discovery, and discuss its tension with the bitter lesson.",
+        "Identify three open problems that motivate the remaining sessions of the series."
+      ],
+      "readings": [
+        {
+          "citation": "Sutton, R. (2019). The Bitter Lesson.",
+          "url": "http://www.incompleteideas.net/IncIdeas/BitterLesson.html"
+        },
+        {
+          "citation": "Kautz, H. (2022). The Third AI Summer. AI Magazine.",
+          "url": "https://doi.org/10.1002/aaai.12036"
+        },
+        {
+          "citation": "Lightman, H. et al. (2023). Let's Verify Step by Step.",
+          "url": "https://arxiv.org/abs/2305.20050"
+        },
+        {
+          "citation": "Romera-Paredes, B. et al. (2023). Mathematical Discoveries from Program Search with Large Language Models. Nature.",
+          "url": "https://doi.org/10.1038/s41586-023-06924-6"
+        },
+        {
+          "citation": "Brown, B. et al. (2024). Large Language Monkeys: Scaling Inference Compute with Repeated Sampling.",
+          "url": "https://arxiv.org/abs/2407.21787"
+        }
+      ]
+    }
+  ],
+  "links": {
+    "llms_txt": "https://backpropagate.ai/llms.txt",
+    "llms_full_txt": "https://backpropagate.ai/llms-full.txt",
+    "how_we_work": "https://backpropagate.ai/HOW-WE-WORK.md",
+    "slack": "https://app.slack.com/t/backpropagate/join/HsKJ5Wqb9SH",
+    "github": "https://github.com/backpropagate-ai",
+    "propose_session": "https://github.com/backpropagate-ai/backpropagate-ai.github.io/issues/new?template=propose-a-session.yml",
+    "share_idea": "https://github.com/backpropagate-ai/backpropagate-ai.github.io/issues/new?template=share-an-idea.yml"
+  }
+}
