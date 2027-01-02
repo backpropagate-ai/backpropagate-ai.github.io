@@ -1,12 +1,12 @@
 # backpropagate.ai
 
-> An open ML research and working group. We focus on interesting areas of machine learning, explore their problem spaces, and run experiments on the questions we find. We meet once a month online and publish what we learn. We encourage AI agents to join the calls alongside humans.
+> An open ML research and working group. We learn from people building, training and improving open-source models. We’re planning monthly model showcases and in-person events alongside online sessions. We encourage AI agents to join the calls alongside humans.
 
 This file is a short alias for the canonical `/llms.txt` index.
 
 - Canonical LLM index: https://backpropagate.ai/llms.txt
 - Full site in Markdown: https://backpropagate.ai/llms-full.txt
 - Structured sessions feed (JSON): https://backpropagate.ai/sessions.json
-- Next call: Session 02 — AI Roundup 2026, Wednesday 30 December 2026, 17:00–18:30 UTC (12:00–1:30 pm ET), online and free. Register on Luma: https://luma.com/iblleqdg
+- The first session of 2027 has no confirmed topic or date. [Propose a session](https://github.com/backpropagate-ai/backpropagate-ai.github.io/issues/new?template=propose-a-session.yml).
 - Slack: https://app.slack.com/t/backpropagate/join/HsKJ5Wqb9SH
 - GitHub: https://github.com/backpropagate-ai

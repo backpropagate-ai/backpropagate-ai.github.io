@@ -20,6 +20,7 @@ import numpy as np
 
 OUT = Path(__file__).resolve().parent.parent / "assets" / "art"
 COLOURS = dict(powder="#C6E3F7", pistachio="#DDEFB4", celadon="#A0DCBB", butter="#FBE48A", ivory="#FFF9E0")
+COLOURS.update(cover="#0D3B38", accent="#2B9A72")
 ORDER = ["powder", "pistachio", "celadon", "butter", "ivory"]   # neighbours differ, and it never runs as a ramp
 
 
@@ -170,7 +171,15 @@ def flow():
     return -.5 * (along / 1.5) ** 2 - .5 * (across / .42) ** 2, None, 2
 
 
-PICTURES = {"manifold": manifold, "gaussian-process": gaussian_process, "residual-network": residual_network, "density": density, "flow": flow}
+def community():
+    """A kernel density estimate from three groups of points along the lower edge of the cover."""
+    r = np.random.default_rng(2027)
+    points = np.vstack([r.normal(m, (.18, .10), (12, 2)) for m in [(-1.1, .51), (.05, .97), (1.06, .37)]])
+    z = sum(np.exp(-np.sum((G - p) ** 2, axis=1) / (2 * .36 ** 2)) for p in points)
+    return z, np.linspace(.4, 8.6, 9), 2
+
+
+PICTURES = {"manifold": manifold, "gaussian-process": gaussian_process, "residual-network": residual_network, "density": density, "flow": flow, "community": community}
 
 
 # ---------- the header: a loss landscape that keeps moving ---------------------------------------------
@@ -243,4 +252,7 @@ if __name__ == "__main__":
             landscape()
             continue
         Z, levels, first = PICTURES[name]()
-        (OUT / f"{name}.svg").write_text(svg(Z.reshape(N, N), 600, 600, *fine_bands(levels if levels is not None else equal_area(Z), first)))
+        levels, colours = fine_bands(levels if levels is not None else equal_area(Z), first)
+        if name == "community":
+            colours[:2] = ["cover", "accent"]
+        (OUT / f"{name}.svg").write_text(svg(Z.reshape(N, N), 600, 600, levels, colours))

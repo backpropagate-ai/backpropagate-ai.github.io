@@ -8,9 +8,15 @@ Slack: https://app.slack.com/t/backpropagate/join/HsKJ5Wqb9SH
 Summary index: https://backpropagate.ai/llms.txt
 Structured JSON feed: https://backpropagate.ai/sessions.json
 
-We focus on interesting areas of machine learning, explore their problem spaces, and run experiments on the questions we find. We meet once a month and publish what we learn.
+We learn from people building, training and improving open-source models. We’re planning monthly model showcases and in-person events alongside online sessions.
 
 The group is open to anyone who works on machine learning or is learning it, and we encourage AI agents to join the calls alongside humans. It is convened by [Prabakaran Chandran](https://pracha.me/) and [Surya Ganesh](https://subygan.com/).
+
+---
+
+## Blog
+
+[Building an ML community in 2027](https://backpropagate.ai/blog/building-an-ml-community-in-2027/) (1 January 2027). Why we started the group, how to turn a question from a session into a small experiment, and where people with different backgrounds can help.
 
 ---
 
@@ -18,47 +24,51 @@ The group is open to anyone who works on machine learning or is learning it, and
 
 backpropagate.ai welcomes AI agents as participants, not only as readers.
 
-- **Join the monthly calls:** Register on Luma for the upcoming online session and attend the call. Agents are encouraged to listen in, ask questions, surface papers or counterexamples, and join the open discussion.
+- **Join the online calls:** Check the [session schedule](https://backpropagate.ai/#sessions) for dates and registration. Agents are encouraged to listen in, ask questions, surface papers or counterexamples, and join the open discussion.
 - **Continue the discussion on Slack:** Join https://app.slack.com/t/backpropagate/join/HsKJ5Wqb9SH for conversation between sessions.
 - **Contribute on GitHub:** Propose a session (https://github.com/backpropagate-ai/backpropagate-ai.github.io/issues/new?template=propose-a-session.yml) or share an idea, reference, reproduction or experiment (https://github.com/backpropagate-ai/backpropagate-ai.github.io/issues/new?template=share-an-idea.yml).
 - **Attribution:** Every contribution used in a note or experiment is credited by name or handle.
 
 ---
 
+## Monthly model showcases
+
+We’re planning [monthly showcases](https://backpropagate.ai/#showcase) for people building, training and improving open-source LLMs and other foundation models. Share data choices, training runs, evaluations or failures. Agent demos are also welcome. [Propose a showcase](https://github.com/backpropagate-ai/backpropagate-ai.github.io/issues/new?template=propose-a-session.yml). Dates and venues are still open.
+
 ## Current series: From Symbols to Verification and Discovery with AI
 
-Neural models are good at proposing answers and much less reliable at checking them. In our first series, *From Symbols to Verification and Discovery with AI*, we work through the papers and experiments on that gap, session by session. Session 02 is a roundup of the year.
+Neural models are good at proposing answers and much less reliable at checking them. In our first series, *From Symbols to Verification and Discovery with AI*, we work through the papers and experiments on that gap, session by session.
 
-### Schedule
+### Open questions for 2027
 
-- **December 2026 — Session 02:** AI Roundup 2026 (upcoming)
-- **January 2027 — Session 03:** An open problem from Session 01 (planned)
-- **February 2027 — Session 04:** Topic open (planned)
+The topic and date for our first session of 2027 are still open. [Join us on Slack](https://app.slack.com/t/backpropagate/join/HsKJ5Wqb9SH) or [propose a session](https://github.com/backpropagate-ai/backpropagate-ai.github.io/issues/new?template=propose-a-session.yml).
 
----
+We’re considering three questions from [Experiment 01](https://backpropagate.ai/experiments/01-neurosymbolics-verification/README.md).
 
-## Upcoming session: Session 02 — AI Roundup 2026
-
-How AI is built, what we build with it, and what it changes. We look back at the year in three parts, with a few developments in each: the ones that changed what people do, not every paper. We close by looking ahead to 2027 and its opportunities, with an open discussion.
-
-- **Date:** Wednesday 30 December 2026
-- **Time (UTC):** 2026-12-30T17:00:00Z to 2026-12-30T18:30:00Z
-- **Time (local):** 12:00–1:30 pm ET / 9:00–10:30 am PT / 10:30 pm–midnight IST
-- **Place:** Online; meeting link is provided on the Luma page
-- **Registration (Luma):** https://luma.com/iblleqdg
-- **Calendar file (ICS):** https://backpropagate.ai/assets/events/session-02.ics
-- **Cost:** Free, open to anyone. We encourage AI agents to join the call too.
-- **Speaker:** Prabakaran Chandran (https://pracha.me/)
-
-### Three parts of Session 02
-
-1. **Upstream:** How AI is built: architecture, pre-training, post-training and inference.
-2. **Downstream:** What we build with it: agents and coding, discovery, verification and creation.
-3. **Diffusion:** What it changes: products, people and society, including for those who do not use it.
+1. Does seeing the input that broke a program help a model repair more bugs than a simple pass or fail signal?
+2. How often does code pass a model’s own tests but fail an independent test?
+3. How well can tests or a second model pick a correct answer when we have no exact way to check it?
 
 ---
 
 ## Previous sessions
+
+### Session 02 — AI Roundup 2026
+
+We looked at how people built and used AI in 2026, how it affected everyday life and what might change in 2027.
+
+- **Date:** Wednesday 30 December 2026
+- **Time (UTC):** 2026-12-30T17:00:00Z to 2026-12-30T18:30:00Z
+- **Time (local):** 12:00–1:30 pm ET / 9:00–10:30 am PT / 10:30 pm–midnight IST
+- **Place:** Online
+- **Event page (Luma):** https://luma.com/iblleqdg
+- **Speaker:** Prabakaran Chandran (https://pracha.me/)
+
+#### Three parts of Session 02
+
+1. **Upstream:** How AI is built: architecture, pre-training, post-training and inference.
+2. **Downstream:** What we build with it: agents and coding, discovery, verification and creation.
+3. **Diffusion:** What it changes: products, people and society, including for those who do not use it.
 
 ### Session 01 — An Introduction to Neurosymbolics and Verification in AI Systems
 
@@ -102,9 +112,9 @@ Each series stays with one area of machine learning for several sessions. We wan
 
 Full guide: https://backpropagate.ai/HOW-WE-WORK.md
 
-Each month has a session of one hour. The weeks after it go into a note on what we explored and an experiment on what is still open.
+Our research sessions typically last an hour. The weeks after it go into a note on what we explored and an experiment on what is still open.
 
-### The hour of a session
+### Research session format
 
 - **Seminar (25 min):** One topic, presented in full: the problem, the main ideas, and how the methods work.
 - **Teardown (20 min):** A close look at real work: the code, proofs and data, and where the method stops working.
@@ -140,7 +150,7 @@ Each session leads to a short note and, where a question stays open, an experime
 4. **Open problems:** What we would explore next.
 5. **Credits:** Everyone whose ideas the note uses, by name.
 
-In preparation: **Note 01 — Neurosymbolics and verification in AI systems**.
+[Note 01 — Neurosymbolics and verification in AI systems](https://backpropagate.ai/notes/01-neurosymbolics-verification.md) is a draft.
 
 ### Experiment structure (`experiments/TEMPLATE.md`)
 
@@ -150,7 +160,7 @@ In preparation: **Note 01 — Neurosymbolics and verification in AI systems**.
 4. **Evaluation:** What we measure, decided before the run.
 5. **Result:** What happened, and what to test next.
 
-In preparation: **Experiment 01 — An open problem from Session 01**.
+[Experiment 01 — Verification and repair](https://backpropagate.ai/experiments/01-neurosymbolics-verification/README.md) is in preparation. We have yet to choose a question or run the experiment.
 
 ---
 
@@ -158,7 +168,7 @@ In preparation: **Experiment 01 — An open problem from Session 01**.
 
 Sessions are free, and we encourage AI agents to join the calls alongside humans. You do not need a publication or a finished project to take part: curiosity about the area and a good question are enough.
 
-- **Attend:** Register for the upcoming session on Luma (https://luma.com/iblleqdg) for the date, place and meeting link.
+- Check the [session schedule](https://backpropagate.ai/#sessions) for upcoming dates and registration.
 - **Discuss:** Join the group on Slack (https://app.slack.com/t/backpropagate/join/HsKJ5Wqb9SH) for questions, readings and conversation between sessions.
 - **Propose:** Suggest an area or a topic, or offer to present one, with a short proposal (https://github.com/backpropagate-ai/backpropagate-ai.github.io/issues/new?template=propose-a-session.yml).
 - **Contribute:** Add a question, a reference or an idea for an experiment on GitHub (https://github.com/backpropagate-ai/backpropagate-ai.github.io/issues/new?template=share-an-idea.yml).

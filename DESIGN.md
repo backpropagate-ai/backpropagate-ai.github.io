@@ -16,6 +16,8 @@ Everything else is quiet, so that the pictures and the words carry the page.
 |---|---|
 | `index.html`, `404.html` | The pages. Plain HTML, no build step |
 | `llms.txt`, `llms-full.txt`, `llm.txt`, `sessions.json` | Machine-readable site index, full Markdown snapshot and structured sessions feed for AI agents |
+| `blog/building-an-ml-community-in-2027/` | First blog post and its link preview. The homepage feature and Blog links go directly to the post |
+| `blog/post.css` | Article layout and interactive example |
 | `styles.css` | Colours, type, layout, day and night |
 | `site.js` | The menu, the current section in the bar, the cards that turn |
 | `landscape.js` | The moving header |
@@ -33,6 +35,7 @@ design and are no longer used.
 | Where | Picture | Function |
 |---|---|---|
 | Header | `landscape` | The loss of a small network on a flat slice of its weights, moving through six trained solutions |
+| Blog cover | `community` | Kernel density of three groups of twelve points drawn with seed 2027 |
 | Sessions | `manifold` | Each point's position along a rolled-up curve, learned by a network |
 | Objectives | `gaussian-process` | One draw from a Gaussian process |
 | How we work | `residual-network` | An untrained residual network |
@@ -124,8 +127,7 @@ LaTeX preamble and the decks are in [`slides/`](slides/README.md).
 ## Still open
 
 - The dates of Sessions 03 and 04, and whether Session 03 takes an open problem from Session 01.
-- Whether sessions are in person, online or both. Luma says in person; the structured data in
-  `index.html` says both.
+- The dates and venues for in-person meetups and monthly model showcases.
 - A form for people who want to hear about later sessions. An earlier one is in git history
   (`index.html` at `1d5bf2a`).
 

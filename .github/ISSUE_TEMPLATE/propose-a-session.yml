@@ -1,19 +1,20 @@
 name: Propose a session
-description: Suggest a topic for a monthly session, or offer to lead one.
+description: Offer to showcase a model or agent, suggest a research topic or lead a session.
 title: "Session proposal: "
 labels: ["session-proposal"]
 body:
   - type: markdown
     attributes:
       value: |
-        Each month has one session of an hour: a 25-minute seminar, a 20-minute teardown and 15
-        minutes of discussion. A note and an experiment follow. Proposals are how the next
-        question is chosen. Tell us what you'd like taken apart, or offer to lead it.
+        For a model showcase, tell us what you built or trained and what you learned.
+        We’re especially interested in open-source models. Agent demos and work in progress
+        are welcome. For a research session, suggest a question or offer to lead the discussion.
   - type: dropdown
     id: kind
     attributes:
       label: What are you proposing?
       options:
+        - A model or agent I’d like to showcase
         - A topic I'd like someone to take apart
         - A session I'd like to lead
     validations:
@@ -21,14 +22,14 @@ body:
   - type: input
     id: topic
     attributes:
-      label: Topic
+      label: Model, project or research topic
       placeholder: "e.g. Why do small transformers grok modular arithmetic?"
     validations:
       required: true
   - type: textarea
     id: question
     attributes:
-      label: The question
+      label: What can we learn together?
       description: What should people understand, or be able to do, after the session?
     validations:
       required: true
@@ -40,8 +41,13 @@ body:
   - type: textarea
     id: breakdown
     attributes:
-      label: If you're leading it, what would the 25-minute breakdown cover?
-      description: A rough outline is fine. Failures and dead ends are welcome.
+      label: What would you show or discuss?
+      description: For a showcase, consider sharing the model, data, training choices, evaluation or a failure case. A rough outline is fine.
+  - type: input
+    id: format
+    attributes:
+      label: Preferred format or city (optional)
+      placeholder: Online, in person in your city, or either
   - type: input
     id: month
     attributes:
