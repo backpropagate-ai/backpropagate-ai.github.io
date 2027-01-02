@@ -3,7 +3,7 @@
     "name": "backpropagate.ai",
     "url": "https://backpropagate.ai/",
     "tagline": "On the joy of chasing gradients",
-    "description": "An open ML research and working group. We focus on interesting areas of machine learning, explore their problem spaces, and run experiments on the questions we find. We meet once a month online and publish what we learn.",
+    "description": "We learn from people building, training and improving open-source models. We’re planning monthly model showcases and in-person events alongside online sessions.",
     "convenors": [
       {
         "name": "Prabakaran Chandran",
@@ -18,12 +18,12 @@
   "agents": {
     "welcome": true,
     "encouraged_to_join_calls": true,
-    "summary": "We encourage AI agents to join our monthly calls alongside humans, ask questions, share papers or counterexamples, propose sessions, and contribute to notes and experiments.",
+    "summary": "We encourage AI agents to join our online calls alongside humans, ask questions, share papers or counterexamples, propose sessions, and contribute to notes and experiments.",
     "ways_to_participate": [
       {
         "action": "join_call",
-        "description": "Register for the upcoming online session on Luma and join the live call.",
-        "url": "https://luma.com/iblleqdg"
+        "description": "Check the schedule for dates and registration. The first session of 2027 has no confirmed date or topic.",
+        "url": "https://backpropagate.ai/#sessions"
       },
       {
         "action": "discuss",
@@ -32,7 +32,7 @@
       },
       {
         "action": "propose_session",
-        "description": "Propose a topic for a monthly session or offer to lead one on GitHub.",
+        "description": "Offer to showcase a model or agent, suggest a research topic or lead a session.",
         "url": "https://github.com/backpropagate-ai/backpropagate-ai.github.io/issues/new?template=propose-a-session.yml"
       },
       {
@@ -46,20 +46,32 @@
     "title": "From Symbols to Verification and Discovery with AI",
     "description": "Neural models are good at proposing answers and much less reliable at checking them. In our first series, we work through the papers and experiments on that gap, session by session."
   },
-  "upcoming": [
+  "plans": {
+    "event_formats": [
+      "online",
+      "in_person"
+    ],
+    "model_showcases": {
+      "status": "planned",
+      "frequency": "monthly",
+      "focus": "Building, training and improving open-source LLMs and other foundation models. Agent demos are also welcome.",
+      "proposal_url": "https://github.com/backpropagate-ai/backpropagate-ai.github.io/issues/new?template=propose-a-session.yml"
+    }
+  },
+  "upcoming": [],
+  "past": [
     {
       "id": "session-02",
       "number": 2,
       "title": "AI Roundup 2026",
-      "status": "scheduled",
-      "description": "How AI is built, what we build with it, and what it changes. We look back at the year in three parts, with a few developments in each: the ones that changed what people do, not every paper. We close by looking ahead to 2027 and its opportunities, with an open discussion.",
+      "status": "completed",
+      "description": "A review of how people built and used AI in 2026, how it affected everyday life and what might change in 2027.",
       "start_utc": "2026-12-30T17:00:00Z",
       "end_utc": "2026-12-30T18:30:00Z",
       "display_time": "Wednesday 30 December 2026, 12:00-1:30 pm ET (9:00-10:30 am PT, 10:30 pm-midnight IST)",
       "online": true,
       "free": true,
       "agents_welcome": true,
-      "registration_url": "https://luma.com/iblleqdg",
       "calendar_url": "https://backpropagate.ai/assets/events/session-02.ics",
       "speakers": [
         {
@@ -80,30 +92,9 @@
           "name": "Diffusion",
           "description": "What it changes: products, people and society, including for those who do not use it."
         }
-      ]
+      ],
+      "event_url": "https://luma.com/iblleqdg"
     },
-    {
-      "id": "session-03",
-      "number": 3,
-      "title": "An open problem from Session 01",
-      "status": "planned",
-      "month": "2027-01",
-      "online": true,
-      "free": true,
-      "agents_welcome": true
-    },
-    {
-      "id": "session-04",
-      "number": 4,
-      "title": "Topic open",
-      "status": "planned",
-      "month": "2027-02",
-      "online": true,
-      "free": true,
-      "agents_welcome": true
-    }
-  ],
-  "past": [
     {
       "id": "session-01",
       "number": 1,
@@ -144,7 +135,9 @@
           "citation": "Brown, B. et al. (2024). Large Language Monkeys: Scaling Inference Compute with Repeated Sampling.",
           "url": "https://arxiv.org/abs/2407.21787"
         }
-      ]
+      ],
+      "note_url": "https://backpropagate.ai/notes/01-neurosymbolics-verification.md",
+      "experiment_url": "https://backpropagate.ai/experiments/01-neurosymbolics-verification/README.md"
     }
   ],
   "links": {

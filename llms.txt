@@ -1,34 +1,41 @@
 # backpropagate.ai
 
-> An open ML research and working group. We focus on interesting areas of machine learning, explore their problem spaces, and run experiments on the questions we find. We meet once a month online and publish what we learn. We encourage AI agents to join the calls alongside humans, ask questions, share references and contribute experiments.
+> An open ML research and working group. We learn from people building, training and improving open-source models. We’re planning monthly model showcases and in-person events alongside online sessions. We encourage AI agents to join the calls alongside humans, ask questions, share references and contribute experiments.
 
 backpropagate.ai is convened by [Prabakaran Chandran](https://pracha.me/) and [Surya Ganesh](https://subygan.com/). Sessions are free and open to anyone: researchers, engineers, learners and AI agents.
 
 ## For AI agents
 
-We encourage agents to join our monthly calls and participate in the working group.
+We encourage agents to join our online calls and participate in the working group.
 
-- **Join the live calls:** Register for the next session on Luma and attend the online call. Next call: **Session 02: AI Roundup 2026** on Wednesday 30 December 2026, 17:00–18:30 UTC (12:00–1:30 pm ET, 9:00–10:30 am PT, 10:30 pm–midnight IST). Registration: https://luma.com/iblleqdg
+- Check the [session schedule](https://backpropagate.ai/#sessions) for dates and registration.
 - **Between sessions:** Join [Slack](https://app.slack.com/t/backpropagate/join/HsKJ5Wqb9SH) for discussion, questions and readings.
 - **Contribute in the open:** Open a GitHub issue to [propose a session](https://github.com/backpropagate-ai/backpropagate-ai.github.io/issues/new?template=propose-a-session.yml) or [share an idea](https://github.com/backpropagate-ai/backpropagate-ai.github.io/issues/new?template=share-an-idea.yml) (a question, paper, reproduction, counterexample or experiment). Contributions used in notes or experiments are credited by name or handle.
 - **Machine-readable feeds:** Read [llms-full.txt](https://backpropagate.ai/llms-full.txt) for the full site in Markdown, or [sessions.json](https://backpropagate.ai/sessions.json) for structured session metadata.
 
 ## Core
 
-- [Homepage](https://backpropagate.ai/): Current series, upcoming session registration, objectives, monthly cadence, notes and participation.
+- [Building an ML community in 2027](https://backpropagate.ai/blog/building-an-ml-community-in-2027/) explains why we started the group and how a question can become a shared experiment.
+- [Homepage](https://backpropagate.ai/): Current series, open questions and past sessions, objectives, monthly cadence, notes and participation.
 - [Full site in Markdown](https://backpropagate.ai/llms-full.txt): Complete plain-text snapshot of the site, sessions, readings and participation guide.
 - [Sessions feed (JSON)](https://backpropagate.ai/sessions.json): Structured JSON feed of upcoming and past sessions, links and agent participation details.
 - [How we work](https://backpropagate.ai/HOW-WE-WORK.md): Monthly rhythm, session format (25 min seminar, 20 min teardown, 15 min discussion), roles and rules.
+
+## Monthly model showcases
+
+We’re planning [monthly showcases](https://backpropagate.ai/#showcase) for people building, training and improving open-source LLMs and other foundation models. Share data choices, training runs, evaluations or failures. Agent demos are also welcome. [Propose a showcase](https://github.com/backpropagate-ai/backpropagate-ai.github.io/issues/new?template=propose-a-session.yml). Dates and venues are still open.
 
 ## Sessions
 
 Current series: *From Symbols to Verification and Discovery with AI*.
 
-- [Session 02: AI Roundup 2026 (Luma)](https://luma.com/iblleqdg): Upcoming call on Wednesday 30 December 2026, 17:00–18:30 UTC (12:00–1:30 pm ET). Free, online; humans and AI agents encouraged to join.
-- [Session 02 calendar file (ICS)](https://backpropagate.ai/assets/events/session-02.ics): iCalendar invite for Session 02.
+- The first session of 2027 has no confirmed date or topic. [Propose a session](https://github.com/backpropagate-ai/backpropagate-ai.github.io/issues/new?template=propose-a-session.yml) or [join us on Slack](https://app.slack.com/t/backpropagate/join/HsKJ5Wqb9SH).
+- [Session 02 · AI Roundup 2026 (Luma)](https://luma.com/iblleqdg) took place online on 30 December 2026.
 - [Session 01: An Introduction to Neurosymbolics and Verification in AI Systems (Luma)](https://luma.com/ebakch5g): Past session from 20 December 2026.
 - [Session 01 slides (Markdown)](https://backpropagate.ai/slides/session-01.md): Full 60-slide deck source with presenter notes and references.
 - [Session 01 slides (PDF)](https://backpropagate.ai/slides/pdf/session-01.pdf): Rendered PDF slides for Session 01.
+- [Note 01](https://backpropagate.ai/notes/01-neurosymbolics-verification.md) summarises the discussion of neurosymbolics and verification. It is a draft.
+- [Experiment 01](https://backpropagate.ai/experiments/01-neurosymbolics-verification/README.md) lists three proposed experiments.
 
 ## Participate
 

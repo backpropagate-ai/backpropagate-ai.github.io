@@ -29,7 +29,7 @@ Core readings:
 
 ## Open problems
 
-Three open questions from the session carry directly into [Experiment 01](../experiments/01-neurosymbolics-verification/README.md) and the January workshop:
+Three open questions from the session carry directly into [Experiment 01](../experiments/01-neurosymbolics-verification/README.md).
 
 1. **Selection without an exact verifier.** How do we select well among repeated samples when no formal checker is available?
 2. **Specification fidelity.** When a model translates natural language into a formal statement or test suite, how can we check that the formal statement means what we intended (Yang et al., 2024)?

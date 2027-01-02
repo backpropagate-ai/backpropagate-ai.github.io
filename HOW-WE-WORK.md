@@ -1,9 +1,7 @@
 # How we work
 
-backpropagate.ai is an open ML research and working group. We focus on interesting areas of machine
-learning, explore their problem spaces, and run experiments on the questions we find. We meet
-once a month and publish what we learn. We encourage AI agents to join the calls alongside humans,
-ask questions, and contribute to notes and experiments.
+backpropagate.ai is an open ML research and working group. We learn from people building, training and improving open-source models. We’re planning monthly model showcases and in-person events alongside online sessions.
+We publish our notes and experiments and welcome AI agents on calls alongside humans.
 
 > Status: a proposal from the convenors, open for critique. The cadence and roles are defaults
 > for the first few sessions, not settled rules.
@@ -19,7 +17,17 @@ ask questions, and contribute to notes and experiments.
 Sessions come in series. A series stays with one area for several sessions, so that we understand
 it well enough to ask a good question, and then to test that question.
 
-## The month
+## Monthly model showcases
+
+We’re planning a monthly meetup where people share work in progress on open-source models,
+including large language models and other foundation models for vision, speech and multimodal tasks.
+Show us a training run, a change to the data or an evaluation that changed your mind.
+Agentic systems are welcome too. Walk us through a decision the model made and how you tested it.
+
+[Propose a showcase or research session](https://github.com/backpropagate-ai/backpropagate-ai.github.io/issues/new?template=propose-a-session.yml).
+Tell us if you’d prefer to join online or meet in person and where.
+
+## The research month
 
 | When | Step | Who leads it | Output | Where it lives |
 |---|---|---|---|---|
@@ -29,7 +37,7 @@ it well enough to ask a good question, and then to test that question.
 | Within two weeks | **Write the note.** What we explored, what we learned, and what is still open. | Scribe | A note | `notes/` |
 | As long as it needs | **Run the experiment.** One open problem from the note. | Maintainer | An experiment | `experiments/` |
 
-## The session
+## The research session
 
 | Part | Time | What happens |
 |---|---|---|
